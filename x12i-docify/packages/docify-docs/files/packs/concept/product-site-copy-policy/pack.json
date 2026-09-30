@@ -1,0 +1,13 @@
+{
+  "id": "concept/product-site-copy-policy",
+  "type": "concept",
+  "title": "Product-site copy is derived, then approved",
+  "summary": "Marketing copy is a projection of existing docs truth — never invented — and only approved copy is publishable.",
+  "markdownPath": "concepts/product-site-copy-policy.md",
+  "files": [
+    "concepts/product-site-copy-policy.md"
+  ],
+  "related": [
+    "explicit-authoring"
+  ]
+}

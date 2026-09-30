@@ -1,0 +1,14 @@
+{
+  "id": "concept/relationship-definitions",
+  "type": "concept",
+  "title": "Relationship definitions",
+  "summary": "A relationship definition is metadata describing allowed links — not a stored edge on a record.",
+  "markdownPath": "concepts/relationship-definitions.md",
+  "files": [
+    "concepts/relationship-definitions.md"
+  ],
+  "related": [
+    "relationship-references",
+    "traversal"
+  ]
+}

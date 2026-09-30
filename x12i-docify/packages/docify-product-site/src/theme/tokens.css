@@ -1,0 +1,15 @@
+/* Docify product-site design tokens (defaults; overridden by product-site.json brand) */
+:root {
+  --bg:        #0A0B0E;
+  --surface:   #111318;
+  --surface2:  #1A1F2A;
+  --border:    #232830;
+  --text:      #E8EAED;
+  --muted:     #6B7280;
+  --accent:    #00D4AA;
+  --accent-dim:#004D3D;
+  --red:       #FF6B6B;
+  --amber:     #F59E0B;
+  --mono:      'JetBrains Mono', ui-monospace, monospace;
+  --sans:      Inter, system-ui, sans-serif;
+}

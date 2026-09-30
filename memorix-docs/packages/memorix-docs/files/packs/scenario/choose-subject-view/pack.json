@@ -1,0 +1,11 @@
+{
+  "id": "scenario/choose-subject-view",
+  "type": "scenario",
+  "title": "A caller needs a subject view",
+  "summary": "Choose raw, composition, or abstract based on fidelity needs.",
+  "markdownPath": "scenarios/choose-subject-view.md",
+  "files": [
+    "scenarios/choose-subject-view.md"
+  ],
+  "related": []
+}

@@ -1,0 +1,14 @@
+{
+  "id": "guide/first-revision-safe-write",
+  "type": "guide",
+  "title": "Perform a first revision-safe read/write",
+  "summary": "Read a record, write with expected revision, verify.",
+  "markdownPath": "guides/first-revision-safe-write.md",
+  "files": [
+    "guides/first-revision-safe-write.md"
+  ],
+  "related": [
+    "record-revisions",
+    "record-revisions"
+  ]
+}

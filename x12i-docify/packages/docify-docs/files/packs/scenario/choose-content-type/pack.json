@@ -1,0 +1,11 @@
+{
+  "id": "scenario/choose-content-type",
+  "type": "scenario",
+  "title": "Choose the right Docify content type",
+  "summary": "Pick Concept (What is…), Guide (How to…), scenario, journey, tutorial, example, or reference from the reader goal.",
+  "markdownPath": "scenarios/choose-content-type.md",
+  "files": [
+    "scenarios/choose-content-type.md"
+  ],
+  "related": []
+}

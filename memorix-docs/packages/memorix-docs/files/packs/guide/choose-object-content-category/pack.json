@@ -1,0 +1,16 @@
+{
+  "id": "guide/choose-object-content-category",
+  "type": "guide",
+  "title": "Choose object type, content type, and data category",
+  "summary": "Pick the three identity axes without collapsing them.",
+  "markdownPath": "guides/choose-object-content-category.md",
+  "files": [
+    "guides/choose-object-content-category.md"
+  ],
+  "related": [
+    "object-content-category",
+    "raw-records",
+    "object-content-category",
+    "raw-records"
+  ]
+}

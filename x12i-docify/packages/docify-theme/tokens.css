@@ -1,0 +1,21 @@
+:root {
+  --ink: oklch(18% 0.01 260);
+  --ink-muted: oklch(40% 0.012 260);
+  --ink-faint: oklch(50% 0.01 260);
+  --surface: oklch(98% 0.003 260);
+  --surface-dim: oklch(96% 0.006 260);
+  --border: oklch(88% 0.006 260);
+  --border-strong: oklch(80% 0.008 260);
+  --accent: oklch(55% 0.15 260);
+  --accent-alt: oklch(60% 0.15 40);
+  --on-accent: #fff;
+  --on-accent-alt: #fff;
+  --accent-soft: oklch(94% 0.03 260);
+  --accent-alt-soft: oklch(94% 0.03 40);
+  --radius: 6px;
+  --radius-lg: 8px;
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --shadow: none;
+  --pad-x: clamp(24px, 5vw, 64px);
+}

@@ -1,0 +1,13 @@
+{
+  "id": "concept/resolved-unresolved",
+  "type": "concept",
+  "title": "Resolved and unresolved relationships",
+  "summary": "Unresolved targets are retained and shown — not silently dropped.",
+  "markdownPath": "concepts/resolved-unresolved.md",
+  "files": [
+    "concepts/resolved-unresolved.md"
+  ],
+  "related": [
+    "relationship-references"
+  ]
+}

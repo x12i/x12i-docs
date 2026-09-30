@@ -1,0 +1,13 @@
+{
+  "id": "concept/traversal",
+  "type": "concept",
+  "title": "Forward and inverse traversal",
+  "summary": "Traversal follows definitions forward or inverse, optionally expanding targets.",
+  "markdownPath": "concepts/traversal.md",
+  "files": [
+    "concepts/traversal.md"
+  ],
+  "related": [
+    "resolved-unresolved"
+  ]
+}

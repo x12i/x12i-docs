@@ -1,0 +1,200 @@
+{
+  "diagrams": [
+    {
+      "id": "memorix-central-journey",
+      "type": "journey",
+      "title": "Memorix central product journey",
+      "summary": "Conceptual path from scope through metadata, records, relationships, analysis, and decisions.",
+      "why": "Orients every concept page in the same mental model.",
+      "howToRead": "Left to right is conceptual learning order — not an auto-discovered runtime trace.",
+      "textAlternative": "Scope leads to explicit metadata and an effective model, then to concrete/raw data, composition and abstracts, relationships, analysis, and decisions/operation.",
+      "keyTakeaways": ["Conceptual journey", "Each stage links to concepts", "Not a discovered trace"],
+      "nodes": [
+        { "id": "scope", "label": "Scope", "conceptId": "org-agent-scope" },
+        { "id": "metadata", "label": "Explicit metadata", "conceptId": "explicit-metadata-installation" },
+        { "id": "effective", "label": "Effective model", "conceptId": "effective-metadata" },
+        { "id": "raw", "label": "Raw/concrete", "conceptId": "raw-records" },
+        { "id": "compose", "label": "Composition/abstracts", "conceptId": "composition" },
+        { "id": "rels", "label": "Relationships", "conceptId": "relationship-definitions" },
+        { "id": "analysis", "label": "Analysis", "conceptId": "analysis-objects" },
+        { "id": "decisions", "label": "Decisions", "conceptId": "decisions-content" }
+      ],
+      "edges": [
+        { "from": "scope", "to": "metadata", "label": "select" },
+        { "from": "metadata", "to": "effective", "label": "install/resolve" },
+        { "from": "effective", "to": "raw", "label": "shape data" },
+        { "from": "raw", "to": "compose", "label": "project" },
+        { "from": "compose", "to": "rels", "label": "link" },
+        { "from": "rels", "to": "analysis", "label": "evaluate" },
+        { "from": "analysis", "to": "decisions", "label": "commit" }
+      ],
+      "audiences": ["developers", "builders"],
+      "tags": ["overview"]
+    },
+    {
+      "id": "agent-inheritance",
+      "type": "hierarchy",
+      "title": "Agent inheritance",
+      "summary": "Parent and child agents resolve into effective definitions.",
+      "why": "Explains why Studio shows effective results, not only local files.",
+      "howToRead": "Parents contribute first; children may replace or add.",
+      "textAlternative": "Parent agent definitions flow to a child agent; the effective model is what runtime uses after resolution.",
+      "nodes": [
+        { "id": "parent", "label": "Parent agent", "conceptId": "agents-inheritance" },
+        { "id": "child", "label": "Child agent", "conceptId": "agents-inheritance" },
+        { "id": "effective", "label": "Effective definitions", "conceptId": "effective-metadata" }
+      ],
+      "edges": [
+        { "from": "parent", "to": "child", "label": "inherit" },
+        { "from": "child", "to": "effective", "label": "resolve" }
+      ]
+    },
+    {
+      "id": "metadata-lifecycle",
+      "type": "flow",
+      "title": "Metadata lifecycle",
+      "summary": "Pack → optional save/stage version → validate → explicit install → effective resolution → runtime; proposals stage then install explicitly.",
+      "why": "Separates proposal, stage, approval, optional pack snapshot, installation, and use.",
+      "howToRead": "Follow the solid path; save/stage version is a side snapshot (not live); proposals stage then join install only with confirm.",
+      "textAlternative": "A metadata pack may be saved or staged as a non-live version, then validated and explicitly installed, resolved into the effective model, and consumed at runtime. Intelligence proposals stage a Magit version then require explicit install — never auto-install. Save/stage alone does not change effective metadata. Multi-agent publish shares a release name and rolls back on failure.",
+      "nodes": [
+        { "id": "pack", "label": "Pack", "conceptId": "explicit-metadata-installation" },
+        { "id": "saveVersion", "label": "Save version", "conceptId": "pack-versioning" },
+        { "id": "stage", "label": "Stage proposal", "conceptId": "pack-versioning" },
+        { "id": "validate", "label": "Validate" },
+        { "id": "install", "label": "Explicit install" },
+        { "id": "publish", "label": "Publish release set", "conceptId": "pack-versioning" },
+        { "id": "effective", "label": "Effective", "conceptId": "effective-metadata" },
+        { "id": "runtime", "label": "Runtime" },
+        { "id": "proposal", "label": "Intelligence proposal", "conceptId": "intelligence-proposals" }
+      ],
+      "edges": [
+        { "from": "pack", "to": "saveVersion", "label": "snapshot, not live" },
+        { "from": "pack", "to": "validate", "label": "check" },
+        { "from": "validate", "to": "install", "label": "confirm" },
+        { "from": "install", "to": "effective", "label": "resolve" },
+        { "from": "effective", "to": "runtime", "label": "use" },
+        { "from": "proposal", "to": "stage", "label": "stage ≠ install" },
+        { "from": "stage", "to": "validate", "label": "review" },
+        { "from": "saveVersion", "to": "publish", "label": "named release" },
+        { "from": "publish", "to": "install", "label": "atomic multi-agent" }
+      ]
+    },
+    {
+      "id": "record-content-model",
+      "type": "entity-relationship",
+      "title": "Record and content model",
+      "summary": "Record identity relates to object type, content type, category, raw, snapshots, and composition.",
+      "why": "Keeps identity and payload axes distinct.",
+      "howToRead": "Center on the record; spokes are model axes and views.",
+      "textAlternative": "A record identity has an object type, content type, and data category. Raw content and snapshots are content instances that can be composed for the same subject.",
+      "nodes": [
+        { "id": "record", "label": "Record identity", "conceptId": "raw-records" },
+        { "id": "object", "label": "Object type", "conceptId": "object-content-category" },
+        { "id": "content", "label": "Content type" },
+        { "id": "category", "label": "Data category" },
+        { "id": "raw", "label": "Raw" },
+        { "id": "snap", "label": "Snapshot" },
+        { "id": "compose", "label": "Composition", "conceptId": "composition" }
+      ],
+      "edges": [
+        { "from": "record", "to": "object" },
+        { "from": "record", "to": "content" },
+        { "from": "record", "to": "category" },
+        { "from": "record", "to": "raw" },
+        { "from": "record", "to": "snap" },
+        { "from": "raw", "to": "compose" },
+        { "from": "snap", "to": "compose" }
+      ]
+    },
+    {
+      "id": "people-union-diagram",
+      "type": "relationship-map",
+      "title": "People abstract union",
+      "summary": "Employees and contractors bind into the People abstract projection.",
+      "why": "Shows virtual union without stored merged rows.",
+      "howToRead": "Concrete types feed bindings into People.",
+      "textAlternative": "Employees and contractors are bound into the People abstract. Combined reads return concrete members under the People projection.",
+      "nodes": [
+        { "id": "employees", "label": "employees" },
+        { "id": "contractors", "label": "contractors" },
+        { "id": "bindings", "label": "Bindings", "conceptId": "abstracts-bindings" },
+        { "id": "people", "label": "People", "conceptId": "people-union" }
+      ],
+      "edges": [
+        { "from": "employees", "to": "bindings" },
+        { "from": "contractors", "to": "bindings" },
+        { "from": "bindings", "to": "people", "label": "project" }
+      ]
+    },
+    {
+      "id": "relationship-traversal",
+      "type": "flow",
+      "title": "Relationship definition to traversal",
+      "summary": "Definition versus stored reference; forward/inverse; resolved versus unresolved.",
+      "why": "Prevents treating definitions as edges.",
+      "howToRead": "Definition enables references; traversal yields resolved or unresolved targets.",
+      "textAlternative": "A relationship definition enables stored references. Traversal may go forward or inverse and can return resolved or unresolved targets.",
+      "nodes": [
+        { "id": "def", "label": "Definition", "conceptId": "relationship-definitions" },
+        { "id": "ref", "label": "Stored ref", "conceptId": "relationship-references" },
+        { "id": "fwd", "label": "Forward", "conceptId": "traversal" },
+        { "id": "inv", "label": "Inverse" },
+        { "id": "resolved", "label": "Resolved", "conceptId": "resolved-unresolved" },
+        { "id": "unresolved", "label": "Unresolved" }
+      ],
+      "edges": [
+        { "from": "def", "to": "ref" },
+        { "from": "ref", "to": "fwd" },
+        { "from": "ref", "to": "inv" },
+        { "from": "fwd", "to": "resolved" },
+        { "from": "fwd", "to": "unresolved" }
+      ]
+    },
+    {
+      "id": "revision-safe-write",
+      "type": "state",
+      "title": "Revision-safe write flow",
+      "summary": "Load, write with expected revision, success or conflict with reload/retry.",
+      "why": "Makes stale-write recovery explicit.",
+      "howToRead": "Conflict path returns to reload; success updates revision.",
+      "textAlternative": "Load a record and its revision. Write with that expected revision. On success the revision advances. On conflict, reload and retry or escalate; the record was not changed by the failed write.",
+      "nodes": [
+        { "id": "load", "label": "Load", "conceptId": "record-revisions" },
+        { "id": "write", "label": "Write + expected rev" },
+        { "id": "ok", "label": "Success" },
+        { "id": "conflict", "label": "Conflict" },
+        { "id": "reload", "label": "Reload/retry" }
+      ],
+      "edges": [
+        { "from": "load", "to": "write" },
+        { "from": "write", "to": "ok", "label": "match" },
+        { "from": "write", "to": "conflict", "label": "stale" },
+        { "from": "conflict", "to": "reload" },
+        { "from": "reload", "to": "write" }
+      ]
+    },
+    {
+      "id": "intelligence-journey",
+      "type": "flow",
+      "title": "Intelligence journey",
+      "summary": "Evidence can yield analysis, decision, and proposals that still require explicit install.",
+      "why": "Keeps human confirmation on runtime-changing actions.",
+      "howToRead": "Proposals do not skip the install confirmation gate.",
+      "textAlternative": "Source and content evidence can produce analysis and a decision. An intelligence proposal may follow but requires explicit human-controlled installation or operational action.",
+      "nodes": [
+        { "id": "evidence", "label": "Evidence" },
+        { "id": "analysis", "label": "Analysis", "conceptId": "analysis-objects" },
+        { "id": "decision", "label": "Decision", "conceptId": "decisions-content" },
+        { "id": "proposal", "label": "Proposal", "conceptId": "intelligence-proposals" },
+        { "id": "install", "label": "Explicit action", "conceptId": "explicit-metadata-installation" }
+      ],
+      "edges": [
+        { "from": "evidence", "to": "analysis" },
+        { "from": "analysis", "to": "decision" },
+        { "from": "decision", "to": "proposal" },
+        { "from": "proposal", "to": "install", "label": "confirm" }
+      ]
+    }
+  ]
+}

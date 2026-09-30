@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "orient-docify",
+      "title": "Orient on x12i-docify",
+      "summary": "Understand the dual-audience platform and where product libraries fit.",
+      "path": "use-cases/orient-docify.md"
+    },
+    {
+      "id": "map-packages",
+      "title": "Map the @x12i/docify-* packages",
+      "summary": "Know which package owns schemas, theme, render, export, SDK, web, and screenshots.",
+      "path": "use-cases/map-packages.md"
+    },
+    {
+      "id": "wire-product-library",
+      "title": "Wire a product docs library",
+      "summary": "Add books, data/*.json, site-pages, and build scripts in another monorepo without forking theme or web.",
+      "path": "use-cases/wire-product-library.md"
+    },
+    {
+      "id": "ship-human-site",
+      "title": "Ship the human web app",
+      "summary": "Build and serve dist/web with roles, use cases, catalog, and chapter reader.",
+      "path": "use-cases/ship-human-site.md"
+    },
+    {
+      "id": "ship-agent-packs",
+      "title": "Ship agent markdown and knowledge SDK",
+      "summary": "Export MD packs, agent-manifest.json, and a product @…-docs package for npm i -D.",
+      "path": "use-cases/ship-agent-packs.md"
+    },
+    {
+      "id": "keep-one-design",
+      "title": "Keep one design system",
+      "summary": "Change product naming and content only — never fork theme or invent a competing palette.",
+      "path": "use-cases/keep-one-design.md"
+    }
+  ]
+}

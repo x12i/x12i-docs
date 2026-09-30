@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "product": "magit-sdk-usecase",
+  "productName": "Magit SDK use case",
+  "tagline": "Memorix shows how to embed Magit as a packaging SDK",
+  "description": "Reference integration: Memorix Service wraps @x12i/magit for a typed global package catalog — publish once, install many, channel pointers and release sets — without exposing Magit tokens or store selectors to Studio.",
+  "logoText": "magit sdk",
+  "knowledgePackage": "@x12i/magit-sdk-usecase-docs",
+  "docsUrl": "https://sdk-usecase.magit.x12i.com",
+  "primaryCta": {
+    "label": "Read the embed guide",
+    "href": "/why"
+  },
+  "secondaryCta": {
+    "label": "Install knowledge pack",
+    "href": "/install"
+  },
+  "nav": [
+    { "label": "Why", "href": "/why" },
+    { "label": "Features", "href": "/features" },
+    { "label": "Install", "href": "/install" },
+    { "label": "FAQ", "href": "/faq" },
+    { "label": "Guides", "href": "/guides" }
+  ],
+  "footerLinks": [
+    { "label": "Memorix docs", "href": "https://docs.memorix.x12i.com" },
+    { "label": "Magit app", "href": "https://magit.x12i.com" },
+    { "label": "GitHub", "href": "https://github.com/x12i/memorix-mono-repo" }
+  ],
+  "brand": {
+    "accent": "#14B8A6",
+    "accentDim": "#0F766E",
+    "bg": "#0A0F0E",
+    "surface": "#111816",
+    "surface2": "#1A2421",
+    "border": "#24302C",
+    "text": "#E8EAED",
+    "muted": "#6B7280",
+    "danger": "#FF6B6B",
+    "warning": "#F59E0B",
+    "fontSans": "\"Source Sans 3\", system-ui, sans-serif",
+    "fontMono": "'IBM Plex Mono', ui-monospace, monospace"
+  },
+  "publish": {
+    "enabled": true,
+    "provider": "cloudflare-pages",
+    "projectName": "magit-sdk-usecase-site",
+    "baseDomain": "x12i.com",
+    "subdomain": "sdk-usecase.magit",
+    "hostname": "sdk-usecase.magit.x12i.com"
+  },
+  "seo": {
+    "titleTemplate": "{page} — {productName}",
+    "defaultTitle": "{productName} — {tagline}"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "guide/save-pack-version",
+  "type": "guide",
+  "title": "Save a pack version without installing",
+  "summary": "Record an org pack snapshot with a message; confirm live metadata is unchanged.",
+  "markdownPath": "guides/save-pack-version.md",
+  "files": [
+    "guides/save-pack-version.md"
+  ],
+  "related": [
+    "pack-versioning",
+    "explicit-metadata-installation",
+    "pack-versioning",
+    "explicit-metadata-installation"
+  ]
+}

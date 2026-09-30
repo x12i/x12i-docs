@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ebook library</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/extras.css">
+</head>
+<body>
+<div id="topbar-slot"></div>
+<main>
+ <div class="hero">
+ <div class="kicker" id="hero-kicker">ebook library</div>
+ <h1 id="hero-title">Pick how you'll be reading</h1>
+ <p class="lead" id="hero-lead">Choose your audience path — then browse use cases or the full catalog.</p>
+ </div>
+ <div class="role-grid" id="role-grid"></div>
+ <p style="text-align:center;margin:-40px 0 60px;">
+ <a class="btn btn-secondary" href="/use-cases">Browse use cases</a>
+ </p>
+</main>
+<footer class="site-footer" id="footer"></footer>
+<script src="/app.js"></script>
+<script>
+ const ROLE_ACCENTS = { developers: "#16324f", builders: "#1f6e5c" };
+ Promise.all([loadCatalog(), loadSite()]).then(([catalog, site]) => {
+ document.title = site.brand;
+ document.getElementById("hero-kicker").textContent = site.product + " field guides";
+ document.getElementById("footer").innerHTML = renderSiteFooter(site);
+ document.getElementById("topbar-slot").innerHTML = renderTopbar(site.brand, site.brandAccent);
+ document.getElementById("role-grid").innerHTML = catalog.roles.map((role) => `
+ <a class="role-card" style="--tab-color:${ROLE_ACCENTS[role.id] || "#16324f"}"
+ href="/catalog?role=${encodeURIComponent(role.id)}">
+ <span class="tag">${escapeHtml(role.tagline || role.label)}</span>
+ <h2>${escapeHtml(role.label)}</h2>
+ <p>${escapeHtml(role.description)}</p>
+ <span class="enter">Browse as ${escapeHtml(role.label)}</span>
+ </a>
+ `).join("");
+ }).catch((err) => {
+ document.getElementById("role-grid").innerHTML =
+ `<p style="color:#b14a2c;padding:24px;">Couldn't load catalog (${escapeHtml(err.message)}). Serve a built content bundle with ebooks-web.</p>`;
+ });
+</script>
+</body>
+</html>

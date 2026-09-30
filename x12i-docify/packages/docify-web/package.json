@@ -1,0 +1,28 @@
+{
+  "name": "@x12i/docify-web",
+  "version": "1.4.0",
+  "description": "Shareable x12i docify web app shell — serve a content bundle with product site + docs UI.",
+  "type": "module",
+  "bin": {
+    "docify-web": "./bin/docify-web.js"
+  },
+  "exports": {
+    "./public/*": "./public/*"
+  },
+  "files": [
+    "public",
+    "bin",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node -e \"console.log('ok')\""
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "license": "exellix-license"
+}

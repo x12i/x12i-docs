@@ -1,0 +1,13 @@
+{
+  "id": "tutorial/relationships-lab",
+  "type": "tutorial",
+  "title": "Define, store, and traverse relationships",
+  "summary": "Hands-on relationship definition and traversal.",
+  "markdownPath": "tutorials/relationships-lab.md",
+  "files": [
+    "tutorials/relationships-lab.md"
+  ],
+  "related": [
+    "traversal"
+  ]
+}

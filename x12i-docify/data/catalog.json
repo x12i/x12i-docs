@@ -1,0 +1,119 @@
+{
+  "roles": [
+    {
+      "id": "developers",
+      "label": "Developers",
+      "tagline": "Wire the platform",
+      "description": "Engineers who depend on @x12i/docify-* packages, ship product docs libraries, and publish knowledge SDKs."
+    },
+    {
+      "id": "builders",
+      "label": "Builders",
+      "tagline": "Author the library",
+      "description": "Content authors who write BOOK.md, site-pages, catalog entries, and use-case paths — without forking theme or web UI."
+    }
+  ],
+  "families": [
+    {
+      "id": "docify",
+      "name": "x12i-docify",
+      "tagline": "Product site + docs + knowledge packs — one design system across monorepos.",
+      "description": "Shared platform packages and this dogfooded docs library that documents them.",
+      "color": "#16324f"
+    }
+  ],
+  "books": [
+    {
+      "id": "00-platform-overview",
+      "familyId": "docify",
+      "audiences": ["developers", "builders"],
+      "status": "available",
+      "kicker": "CASE FILE · DOC-00",
+      "title": "Platform Overview",
+      "subtitle": "Humans and agents, one library",
+      "blurb": "What x12i-docify is, who it serves, and how product libraries plug in without forking UI.",
+      "tags": ["platform", "start-here", "overview"],
+      "color": "#16324f",
+      "dir": "00-platform-overview"
+    },
+    {
+      "id": "01-packages",
+      "familyId": "docify",
+      "audiences": ["developers"],
+      "status": "available",
+      "kicker": "CASE FILE · DOC-01",
+      "title": "Packages",
+      "subtitle": "The @x12i/docify-* map",
+      "blurb": "Core, theme, render, export, SDK, web, and screenshots — what each package owns.",
+      "tags": ["packages", "npm", "platform"],
+      "color": "#1f6e5c",
+      "dir": "01-packages"
+    },
+    {
+      "id": "02-authoring",
+      "familyId": "docify",
+      "audiences": ["developers", "builders"],
+      "status": "available",
+      "kicker": "CASE FILE · DOC-02",
+      "title": "Authoring a Library",
+      "subtitle": "Books, data, site-pages, build",
+      "blurb": "Recipe to ship a product docs library: BOOK.md layout, data/*.json, site-pages, and the build pipeline.",
+      "tags": ["authoring", "content", "getting-started"],
+      "color": "#a5710f",
+      "dir": "02-authoring"
+    },
+    {
+      "id": "03-for-humans",
+      "familyId": "docify",
+      "audiences": ["developers", "builders"],
+      "status": "available",
+      "kicker": "CASE FILE · DOC-03",
+      "title": "For Humans",
+      "subtitle": "The web app path",
+      "blurb": "How people use @x12i/docify-web — roles, use cases, catalog, chapter reader, downloads.",
+      "tags": ["humans", "web", "reader"],
+      "color": "#b14a2c",
+      "dir": "03-for-humans",
+      "buildersPrimary": true
+    },
+    {
+      "id": "04-for-agents",
+      "familyId": "docify",
+      "audiences": ["developers"],
+      "status": "available",
+      "kicker": "CASE FILE · DOC-04",
+      "title": "For Agents",
+      "subtitle": "Markdown + knowledge SDK",
+      "blurb": "MD packs, chapter indexes, agent-manifest.json, and createEbooksSdk — install knowledge as a devDependency.",
+      "tags": ["agents", "sdk", "markdown"],
+      "color": "#5b3d8f",
+      "dir": "04-for-agents"
+    },
+    {
+      "id": "05-design",
+      "familyId": "docify",
+      "audiences": ["developers", "builders"],
+      "status": "available",
+      "kicker": "CASE FILE · DOC-05",
+      "title": "Design System",
+      "subtitle": "One look across monorepos",
+      "blurb": "Shared theme tokens and surfaces — products change naming and content only.",
+      "tags": ["design", "theme", "brand"],
+      "color": "#16324f",
+      "dir": "05-design"
+    },
+    {
+      "id": "06-getting-started-and-tutorials",
+      "familyId": "docify",
+      "audiences": ["developers", "builders"],
+      "status": "available",
+      "kicker": "CASE FILE · DOC-06",
+      "title": "Getting Started & Tutorials",
+      "subtitle": "Install, run, author, publish",
+      "blurb": "Start here — why agents install @x12i/docify as a devDependency, the authoring order, and hands-on tutorials.",
+      "tags": ["getting-started", "tutorials", "install", "start-here"],
+      "color": "#1f6e5c",
+      "dir": "06-getting-started-and-tutorials"
+    }
+  ]
+}

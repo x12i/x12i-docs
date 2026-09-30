@@ -1,0 +1,23 @@
+{
+  "product": "magit-sdk-usecase",
+  "brand": "magit · sdk use case",
+  "brandAccent": "sdk",
+  "siteUrl": "https://sdk-usecase.magit.x12i.com",
+  "knowledgePackage": "@x12i/magit-sdk-usecase-docs",
+  "footer": "sdk-usecase.magit.x12i.com",
+  "accent": "oklch(52% 0.12 165)",
+  "accentAlt": "oklch(48% 0.10 240)",
+  "productUrl": "https://sdk-usecase.magit.x12i.com",
+  "nav": [
+    { "label": "Getting started", "href": "/getting-started" },
+    { "label": "Use cases", "href": "/use-cases" },
+    { "label": "Catalog", "href": "/catalog" },
+    { "label": "Agents/SDK", "href": "/agents" }
+  ],
+  "footerLinks": [
+    { "label": "Use-case site", "href": "https://sdk-usecase.magit.x12i.com" },
+    { "label": "Memorix docs", "href": "https://docs.memorix.x12i.com" },
+    { "label": "Magit app", "href": "https://magit.x12i.com" },
+    { "label": "GitHub monorepo", "href": "https://github.com/x12i/memorix-mono-repo" }
+  ]
+}

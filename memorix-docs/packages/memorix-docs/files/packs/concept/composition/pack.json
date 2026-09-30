@@ -1,0 +1,13 @@
+{
+  "id": "concept/composition",
+  "type": "concept",
+  "title": "Same-subject composition",
+  "summary": "Multiple content instances can belong to one subject when composition is explicit.",
+  "markdownPath": "concepts/composition.md",
+  "files": [
+    "concepts/composition.md"
+  ],
+  "related": [
+    "people-union"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "apis": [
+    {
+      "id": "memorix-records",
+      "title": "Memorix records API",
+      "summary": "Read and conditionally write Memorix records with revision preconditions.",
+      "why": "Agents and services need exact revision-safe operations.",
+      "audiences": ["developers"],
+      "basePaths": ["/api/records"],
+      "authExplanation": "Uses the product's configured auth; never embed secrets in docs.",
+      "operations": [
+        {
+          "id": "get-record",
+          "title": "Get record",
+          "summary": "Read a record envelope and content.",
+          "method": "GET",
+          "path": "/api/records/{id}",
+          "whenToUse": "Need current revision and payload",
+          "conceptIds": ["raw-records", "record-revisions"]
+        },
+        {
+          "id": "patch-record",
+          "title": "Patch record",
+          "summary": "Conditionally update a record with expected revision.",
+          "method": "PATCH",
+          "path": "/api/records/{id}",
+          "whenToUse": "Safe write",
+          "whenNotToUse": "When you do not know the current revision",
+          "exampleIds": ["revision-safe-write"],
+          "conceptIds": ["record-revisions"]
+        }
+      ],
+      "related": ["record-revisions", "first-revision-safe-write"]
+    }
+  ]
+}

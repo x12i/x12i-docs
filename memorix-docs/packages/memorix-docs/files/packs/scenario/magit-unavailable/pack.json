@@ -1,0 +1,11 @@
+{
+  "id": "scenario/magit-unavailable",
+  "type": "scenario",
+  "title": "Pack versioning returns MAGIT_UNAVAILABLE",
+  "summary": "POST|GET /api/metadata/versions returns 503; install still works without Magit lineage.",
+  "markdownPath": "scenarios/magit-unavailable.md",
+  "files": [
+    "scenarios/magit-unavailable.md"
+  ],
+  "related": []
+}

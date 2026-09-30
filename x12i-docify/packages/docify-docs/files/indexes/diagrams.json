@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "docify-dual-audience",
+      "title": "One library, two consumption surfaces",
+      "summary": "Explicitly authored content becomes a human website and an agent knowledge package.",
+      "path": "diagrams/docify-dual-audience.md"
+    },
+    {
+      "id": "auth-flow",
+      "title": "Authentication flow (PlantUML)",
+      "summary": "Sequence showing client login and JWT return.",
+      "path": "diagrams/auth-flow.md"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "guide/define-traverse-relationship",
+  "type": "guide",
+  "title": "Define and traverse a relationship",
+  "summary": "Author a definition, store a reference, traverse forward/inverse.",
+  "markdownPath": "guides/define-traverse-relationship.md",
+  "files": [
+    "guides/define-traverse-relationship.md"
+  ],
+  "related": [
+    "relationship-definitions",
+    "traversal",
+    "relationship-definitions",
+    "traversal"
+  ]
+}

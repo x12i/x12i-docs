@@ -1,0 +1,13 @@
+{
+  "id": "concept/agents-inheritance",
+  "type": "concept",
+  "title": "Agents and inheritance",
+  "summary": "Child agents inherit definitions; Studio shows the effective result.",
+  "markdownPath": "concepts/agents-inheritance.md",
+  "files": [
+    "concepts/agents-inheritance.md"
+  ],
+  "related": [
+    "effective-metadata"
+  ]
+}

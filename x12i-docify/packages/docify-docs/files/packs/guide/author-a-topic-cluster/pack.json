@@ -1,0 +1,16 @@
+{
+  "id": "guide/author-a-topic-cluster",
+  "type": "guide",
+  "title": "Author a What-is / How-to topic cluster",
+  "summary": "Create Concept + Guide + Example and link them as one documented thing.",
+  "markdownPath": "guides/author-a-topic-cluster.md",
+  "files": [
+    "guides/author-a-topic-cluster.md"
+  ],
+  "related": [
+    "what-is-how-to-cluster",
+    "scaffold-concept",
+    "what-is-how-to-cluster",
+    "guide-vs-scenario"
+  ]
+}

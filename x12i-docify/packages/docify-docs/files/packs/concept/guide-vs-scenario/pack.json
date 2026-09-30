@@ -1,0 +1,14 @@
+{
+  "id": "concept/guide-vs-scenario",
+  "type": "concept",
+  "title": "Guides vs scenarios vs journeys",
+  "summary": "Guides are How-to procedures; scenarios branch on state; journeys compose an end-to-end outcome.",
+  "markdownPath": "concepts/guide-vs-scenario.md",
+  "files": [
+    "concepts/guide-vs-scenario.md"
+  ],
+  "related": [
+    "explicit-authoring",
+    "what-is-how-to-cluster"
+  ]
+}

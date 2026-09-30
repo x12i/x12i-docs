@@ -1,0 +1,345 @@
+{
+  "roles": [
+    {
+      "id": "developers",
+      "label": "Developers",
+      "tagline": "Build with Memorix",
+      "description": "HTTP and @x12i/* integrators \u2014 record format, data client, services, pipelines, and opx fixtures."
+    },
+    {
+      "id": "builders",
+      "label": "Builders",
+      "tagline": "Design & operate in Studio",
+      "description": "Power users and PMs working in Studio Design \u00b7 Operate \u00b7 Explore without living in the API."
+    }
+  ],
+  "families": [
+    {
+      "id": "memorix",
+      "name": "Memorix",
+      "tagline": "Records, metadata, memory, and the pipelines that fill them in.",
+      "description": "The entity-record platform: format, HTTP service, Studio, and opx acceptance narrative.",
+      "color": "#16324f"
+    }
+  ],
+  "books": [
+    {
+      "id": "00-platform-overview",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-00",
+      "title": "Platform Overview",
+      "subtitle": "Whole platform",
+      "blurb": "Surfaces, packages, hard rules, and where to start \u2014 developers and builders twins.",
+      "tags": [
+        "platform",
+        "start-here"
+      ],
+      "color": "#16324f",
+      "dir": "00-platform-overview"
+    },
+    {
+      "id": "01-format-for-dummies",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-01",
+      "title": "Format for Dummies",
+      "subtitle": "memorix-record/2 field guide",
+      "blurb": "Mental model of the record envelope \u2014 OT/CT, composition, discriminators, and what is not stored on the record.",
+      "tags": [
+        "format",
+        "record",
+        "envelope"
+      ],
+      "color": "#b14a2c",
+      "dir": "01-format-for-dummies"
+    },
+    {
+      "id": "02-runtime-data-client",
+      "familyId": "memorix",
+      "audiences": [
+        "developers"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-02",
+      "title": "Runtime Data Client",
+      "subtitle": "Read and write safely",
+      "blurb": "Connection, scope, exact reads, writes, compose, abstracts, and client anti-patterns through Memorix Service / OpenAPI.",
+      "tags": [
+        "http",
+        "client",
+        "data"
+      ],
+      "color": "#1f6e5c",
+      "dir": "02-runtime-data-client"
+    },
+    {
+      "id": "03-lists-queries-pagination",
+      "familyId": "memorix",
+      "audiences": [
+        "developers"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-03",
+      "title": "Lists, Queries, Pagination",
+      "subtitle": "Cursors and bulk access",
+      "blurb": "List contracts, query grammar, cursors, page size, and multi-resource listing without foot-guns.",
+      "tags": [
+        "lists",
+        "cursor",
+        "query"
+      ],
+      "color": "#a5710f",
+      "dir": "03-lists-queries-pagination"
+    },
+    {
+      "id": "04-data-access-patterns",
+      "familyId": "memorix",
+      "audiences": [
+        "developers"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-04",
+      "title": "Data Access Patterns",
+      "subtitle": "Which call for this job?",
+      "blurb": "Decision matrix \u2014 best / acceptable / forbidden access methods for real client tasks.",
+      "tags": [
+        "patterns",
+        "matrix",
+        "http"
+      ],
+      "color": "#16324f",
+      "dir": "04-data-access-patterns"
+    },
+    {
+      "id": "05-metadata-agents-abstracts",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-05",
+      "title": "Metadata, Agents, Abstracts & Mappings",
+      "subtitle": "Effective metadata",
+      "blurb": "Agents, OT/CT, virtual abstracts, mappings, install/publish \u2014 never auto-install from intelligence.",
+      "tags": [
+        "metadata",
+        "abstracts",
+        "agents"
+      ],
+      "color": "#b14a2c",
+      "dir": "05-metadata-agents-abstracts"
+    },
+    {
+      "id": "06-relationships-and-memory",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-06",
+      "title": "Relationships & Memory",
+      "subtitle": "Four-field links + source landing",
+      "blurb": "Exact Memory ingest and relationship engine links \u2014 never associated* payloads on records.",
+      "tags": [
+        "relationships",
+        "memory",
+        "links"
+      ],
+      "color": "#1f6e5c",
+      "dir": "06-relationships-and-memory"
+    },
+    {
+      "id": "07-services",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-07",
+      "title": "Building Services",
+      "subtitle": "Callable workers + HTTP kits",
+      "blurb": "When to build a service, handlers, pipeline invoke, and core-service / ports-manager / api-live-view.",
+      "tags": [
+        "services",
+        "ports",
+        "handlers"
+      ],
+      "color": "#a5710f",
+      "dir": "07-services"
+    },
+    {
+      "id": "08-pipelines",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-08",
+      "title": "Building Pipelines",
+      "subtitle": "Design, run, retry, evidence",
+      "blurb": "Pipeline definition, step kinds, AI fail-closed, operations, and the complete opx tutorial.",
+      "tags": [
+        "pipelines",
+        "steps",
+        "opx"
+      ],
+      "color": "#16324f",
+      "dir": "08-pipelines"
+    },
+    {
+      "id": "09-workflow-and-studio",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-09",
+      "title": "Workflow & Studio",
+      "subtitle": "Sole product UI",
+      "blurb": "Design \u00b7 Operate \u00b7 Explore \u2014 scope bar \u2261 headers, workflow siblings, embedding guidance. Builders primary.",
+      "tags": [
+        "studio",
+        "workflow",
+        "ui"
+      ],
+      "color": "#b14a2c",
+      "dir": "09-workflow-and-studio",
+      "buildersPrimary": true
+    },
+    {
+      "id": "10-intelligence",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-10",
+      "title": "Structural Intelligence",
+      "subtitle": "Propose, never auto-install",
+      "blurb": "Profile data, proposals with evidence, human install boundary.",
+      "tags": [
+        "intelligence",
+        "proposals"
+      ],
+      "color": "#1f6e5c",
+      "dir": "10-intelligence"
+    },
+    {
+      "id": "11-agent-packs-and-opx",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-11",
+      "title": "Agent Packs & OpX",
+      "subtitle": "Fixtures the OpX way",
+      "blurb": "Pack layout, harness, sandbox* acceptance, custom kinds, golden V2 validation.",
+      "tags": [
+        "opx-pack",
+        "fixtures",
+        "acceptance"
+      ],
+      "color": "#a5710f",
+      "dir": "11-agent-packs-and-opx"
+    },
+    {
+      "id": "12-knowx",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-12",
+      "title": "Building KnowX",
+      "subtitle": "Agent pack + services + pipeline",
+      "blurb": "First-party knowx agent: vocabulary, three services (extract / associate knowledge / associate entities), ingest-associate pipeline, Memorix contracts for implementers.",
+      "tags": [
+        "knowx",
+        "provenance",
+        "claims"
+      ],
+      "color": "#16324f",
+      "dir": "12-knowx"
+    },
+    {
+      "id": "13-migration-troubleshooting",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-13",
+      "title": "Migration & Troubleshooting",
+      "subtitle": "Present \u2192 v2 and failure matrix",
+      "blurb": "associated* rejection, stale revisions, HTTP failure matrix, escalate packets.",
+      "tags": [
+        "migration",
+        "troubleshooting",
+        "v2"
+      ],
+      "color": "#b14a2c",
+      "dir": "13-migration-troubleshooting"
+    },
+    {
+      "id": "14-getting-started-and-tutorials",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-14",
+      "title": "Getting Started & Tutorials",
+      "subtitle": "Zero to the core loop",
+      "blurb": "Start here \u2014 install @x12i/memorix-docs for agents, set scope, best-practice pipeline order, and hands-on tutorials.",
+      "tags": [
+        "getting-started",
+        "tutorials",
+        "install",
+        "start-here"
+      ],
+      "color": "#1f6e5c",
+      "dir": "14-getting-started-and-tutorials"
+    },
+    {
+      "id": "15-connector-framework",
+      "familyId": "memorix",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "status": "available",
+      "kicker": "CASE FILE \u00b7 MRX-15",
+      "title": "Connector Framework",
+      "subtitle": "defineConnector + Credorix + APS",
+      "blurb": "Author provider connectors with memorix-connector/1 — streams, workflows, collectStream, Credorix credentials, and APS certification.",
+      "tags": [
+        "connectors",
+        "memory",
+        "credorix",
+        "aps"
+      ],
+      "color": "#2a4a6b",
+      "dir": "15-connector-framework"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "memorix-docs-workspace",
+  "private": true,
+  "type": "module",
+  "description": "Memorix docs content library + knowledge SDK (uses root x12i-docify platform).",
+  "scripts": {
+    "docs": "node scripts/docs.mjs",
+    "docs:serve": "node scripts/docs.mjs --no-open",
+    "docs:rebuild": "node scripts/docs.mjs --rebuild",
+    "docs:shots": "node scripts/docs-shots.mjs status",
+    "docs:shots:placeholders": "node scripts/docs-shots.mjs placeholders",
+    "docs:shots:checklist": "node scripts/docs-shots.mjs checklist",
+    "build:platform": "npm run build --prefix ../x12i-docify",
+    "build:bundle": "node scripts/build-bundle.mjs",
+    "build:knowledge": "node scripts/build-knowledge.mjs && npm run build --prefix packages/memorix-docs",
+    "build": "npm run build:platform && EBOOKS_PDF=0 npm run build:bundle && npm run build:knowledge",
+    "docs:publish": "node scripts/publish-docs.mjs",
+    "docs:publish:preview": "node scripts/publish-docs.mjs publish --preview",
+    "docs:publish:status": "node scripts/publish-docs.mjs status",
+    "build:product-site": "DOCIFY_PLANTUML_STUB=1 node ../x12i-docify/packages/docify/dist/cli.js build product-site .",
+    "product-site": "DOCIFY_PLANTUML_STUB=1 node ../x12i-docify/packages/docify/dist/cli.js serve product-site .",
+    "product-site:publish": "node scripts/publish-product-site.mjs",
+    "product-site:publish:preview": "node scripts/publish-product-site.mjs deploy --preview",
+    "product-site:publish:status": "node scripts/publish-product-site.mjs status",
+    "dev:web": "node scripts/docs.mjs",
+    "test": "npm test --prefix ../x12i-docify && npm test --prefix packages/memorix-docs",
+    "ebooks": "node scripts/docs.mjs"
+  }
+}

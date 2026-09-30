@@ -1,0 +1,25 @@
+# guides
+
+- `apply-scope` — Select and apply organization/agent scope — Set the workspace scope before reading or writing.
+- `inspect-effective-metadata` — Inspect effective metadata before read/write — Confirm effective definitions before mutating records.
+- `choose-access-method` — Choose raw, composed, or abstract access — Pick the fidelity that matches the caller goal.
+- `first-revision-safe-write` — Perform a first revision-safe read/write — Read a record, write with expected revision, verify.
+- `reload-retry-conflict` — Reload, compare, and retry after a revision conflict — Recover safely when a stale write is rejected.
+- `validate-install-pack` — Validate and explicitly install a metadata pack — Validate first, then confirm installation; optionally save a version and verify install lineage.
+- `save-pack-version` — Save a pack version without installing — Record an org pack snapshot with a message; confirm live metadata is unchanged.
+- `stage-proposal` — Stage an intelligence proposal as a pack version — Save a Magit version from a proposal draft without changing live metadata; install explicitly afterward.
+- `compare-pack-versions` — Compare pack versions — Diff two Magit commits (or live/HEAD) and review kind/id/field changes before restore or publish.
+- `restore-pack-version` — Restore a previous pack version — Roll live metadata back to a saved Magit commit with explicit confirm.
+- `publish-pack-release` — Publish a named pack release set — Promote one Magit commit to live for one or more agents under a shared release name; failure rolls back applied agents.
+- `define-traverse-relationship` — Define and traverse a relationship — Author a definition, store a reference, traverse forward/inverse.
+- `diagnose-unresolved` — Diagnose an unresolved relationship target — Distinguish intentional unresolved from broken targets.
+- `compose-subject-ui` — Compose same-subject content for a UI — Load composition for a subject the UI will render.
+- `query-people-abstract` — Query the People abstract view — Read employees and contractors through People bindings.
+- `evidence-to-decision` — Move from evidence to analysis and a decision — Record analysis, then a distinct decision.
+- `inspect-agent-inheritance` — Inspect agent inheritance and effective definitions — Confirm parent contributions before relying on local agent files.
+- `trace-source-to-memory` — Trace content from a Source into Memory — Follow ingest from Source validation into a durable Memory record.
+- `choose-object-content-category` — Choose object type, content type, and data category — Pick the three identity axes without collapsing them.
+- `bind-abstract-view` — Bind an abstract view to underlying content — Configure abstract bindings so union/projection queries resolve.
+- `apply-mapping-transform` — Apply a mapping transform to content — Select and run a mapping so payload fields land in the target shape.
+- `inspect-relationship-reference` — Inspect a stored relationship reference — Read a relationship reference and distinguish it from the definition.
+- `review-intelligence-proposal` — Review an intelligence proposal without auto-install — Open a proposal, validate impact, and leave install explicit.

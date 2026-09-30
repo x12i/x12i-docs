@@ -1,0 +1,11 @@
+{
+  "id": "scenario/scope-mismatch",
+  "type": "scenario",
+  "title": "Scope does not match the intended workspace",
+  "summary": "Detected organization/agent scope differs from the task.",
+  "markdownPath": "scenarios/scope-mismatch.md",
+  "files": [
+    "scenarios/scope-mismatch.md"
+  ],
+  "related": []
+}

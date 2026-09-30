@@ -1,0 +1,1042 @@
+{
+  "useCases": [
+    {
+      "id": "start-from-zero",
+      "title": "Start Memorix from zero",
+      "goal": "Install docs for your agents, set scope, run the stack, and walk the tutorials to the core loop.",
+      "audiences": ["developers", "builders"],
+      "tags": ["getting-started", "tutorials", "start-here"],
+      "path": [
+        {
+          "bookId": "14-getting-started-and-tutorials",
+          "audience": "developers",
+          "chapters": [
+            "1-installation-for-agents",
+            "2-getting-started",
+            "3-best-practice-three-sides-and-authoring-order",
+            "4-tutorial-run-the-local-stack",
+            "5-tutorial-first-read-and-write"
+          ]
+        },
+        {
+          "bookId": "14-getting-started-and-tutorials",
+          "audience": "builders",
+          "chapters": [
+            "1-installation-for-agents",
+            "2-getting-started",
+            "3-best-practice-three-sides-and-authoring-order",
+            "4-tutorial-run-the-local-stack",
+            "7-tutorial-memory-to-pipeline"
+          ]
+        }
+      ],
+      "alsoSee": ["00-platform-overview", "11-agent-packs-and-opx"]
+    },
+    {
+      "id": "orient-platform",
+      "title": "Orient on Memorix",
+      "goal": "Understand surfaces, packages, hard rules, and which ebook to open next.",
+      "audiences": ["developers", "builders"],
+      "tags": ["platform", "start-here"],
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": [
+            "the-central-mental-model",
+            "2-architecture",
+            "8-hard-product-rules-integrator-checklist",
+            "10-decision-tree-which-ebook-next"
+          ]
+        }
+      ],
+      "alsoSee": ["00-platform-overview"]
+    },
+    {
+      "id": "learn-record-envelope",
+      "title": "Learn the memorix-record/2 envelope",
+      "goal": "Internalize OT/CT, composition, discriminators, and what must not live on the record.",
+      "audiences": ["developers"],
+      "tags": ["format", "record"],
+      "path": [
+        {
+          "bookId": "01-format-for-dummies",
+          "audience": "developers",
+          "chapters": [
+            "2-anatomy-of-memorix-record-2",
+            "4-object-type-content-type-and-data-category",
+            "9-composition-same-subject-different-content",
+            "10-discriminated-content-instances",
+            "12-relationships-are-not-record-content"
+          ]
+        }
+      ],
+      "alsoSee": ["01-format-for-dummies"]
+    },
+    {
+      "id": "client-first-read-write",
+      "title": "Product backend first safe read/write",
+      "goal": "Call /api/data (or @x12i/memorix-sdk/client Explore helpers) correctly with scope, revision preconditions, and explicit compose.",
+      "audiences": ["developers"],
+      "tags": ["http", "client", "data"],
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "2-connection-and-scope",
+            "4-exact-content-reads",
+            "6-explicit-composition",
+            "9-concrete-writes",
+            "10-patch-language"
+          ]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": ["2-master-decision-matrix"]
+        }
+      ],
+      "alsoSee": ["03-lists-queries-pagination"]
+    },
+    {
+      "id": "choose-access-method",
+      "title": "Choose the right access method",
+      "goal": "Map a task to best / acceptable / forbidden calls using the patterns matrix.",
+      "audiences": ["developers"],
+      "tags": ["patterns", "http"],
+      "path": [
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": [
+            "2-master-decision-matrix",
+            "5-exact-read-versus-list",
+            "25-decision-tree"
+          ]
+        }
+      ],
+      "alsoSee": ["02-runtime-data-client", "03-lists-queries-pagination"]
+    },
+    {
+      "id": "lists-cursors-pagination",
+      "title": "List, filter, and paginate correctly",
+      "goal": "Use cursors, pageInfo, and query grammar without inventing offsets.",
+      "audiences": ["developers"],
+      "tags": ["lists", "cursor", "http"],
+      "path": [
+        {
+          "bookId": "03-lists-queries-pagination",
+          "audience": "developers",
+          "chapters": [
+            "3-common-list-response-pageinfo-contract",
+            "8-cursor-contract",
+            "9-pagination-guarantees",
+            "21-client-side-iteration-patterns"
+          ]
+        }
+      ],
+      "alsoSee": ["02-runtime-data-client", "04-data-access-patterns"]
+    },
+    {
+      "id": "compose-for-ui",
+      "title": "Compose a subject for a UI view",
+      "goal": "Use explicit composition instead of N+1 gets for a subject screen.",
+      "audiences": ["developers"],
+      "tags": ["compose", "ui", "http"],
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": ["6-explicit-composition"]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": ["6-composition-versus-multiple-gets"]
+        }
+      ],
+      "alsoSee": ["01-format-for-dummies"]
+    },
+    {
+      "id": "abstract-people-list",
+      "title": "Multi-type abstract list (People)",
+      "goal": "List across concrete types via abstracts and reverse-map writes.",
+      "audiences": ["developers"],
+      "tags": ["abstracts", "metadata", "http"],
+      "path": [
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "5-abstracts-virtual-unions-only",
+            "7-views-writes-and-the-client-effective-metadata-pattern"
+          ]
+        },
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": ["7-abstract-reads", "12-abstract-writes"]
+        }
+      ],
+      "alsoSee": ["04-data-access-patterns"]
+    },
+    {
+      "id": "metadata-before-write",
+      "title": "Discover effective metadata before writing",
+      "goal": "Load views/writes from /api/metadata so clients do not invent shapes.",
+      "audiences": ["developers"],
+      "tags": ["metadata", "http"],
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": ["3-metadata-discovery-for-runtime-clients"]
+        },
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "7-views-writes-and-the-client-effective-metadata-pattern",
+            "9-install-and-publish-never-auto"
+          ]
+        }
+      ],
+      "alsoSee": ["10-intelligence"]
+    },
+    {
+      "id": "revision-stale-conflicts",
+      "title": "Handle revision / stale conflicts",
+      "goal": "Patch with revision preconditions and recover when another writer won.",
+      "audiences": ["developers"],
+      "tags": ["revisions", "conflicts", "http"],
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": ["10-patch-language", "18-error-catalog-client-facing"]
+        },
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "developers",
+          "chapters": ["4-failure-matrix-runtime-http"]
+        }
+      ],
+      "alsoSee": ["01-format-for-dummies"]
+    },
+    {
+      "id": "discriminated-content-writes",
+      "title": "Write analysis / decision / narrative content",
+      "goal": "Use discriminators correctly for sibling content types.",
+      "audiences": ["developers"],
+      "tags": ["discriminators", "writes", "http"],
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": ["11-discriminated-content-writes"]
+        },
+        {
+          "bookId": "01-format-for-dummies",
+          "audience": "developers",
+          "chapters": ["10-discriminated-content-instances"]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": ["15-workflow-analysis-and-decision-content"]
+        }
+      ],
+      "alsoSee": ["09-workflow-and-studio"]
+    },
+    {
+      "id": "memory-hourly-ingest",
+      "title": "Ingest an external system on a schedule",
+      "goal": "Land exact provider payloads in Memory, then map/write via pipeline.",
+      "audiences": ["developers"],
+      "tags": ["memory", "ingest", "pipelines"],
+      "path": [
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": ["2-memory-exact-source-landing"]
+        },
+        {
+          "bookId": "08-pipelines",
+          "audience": "developers",
+          "chapters": ["1-pipeline-definition", "13-complete-opx-tutorial"]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": ["13-memory-as-the-preferred-ingestion-mechanism"]
+        }
+      ],
+      "alsoSee": ["07-services", "15-connector-framework"]
+    },
+    {
+      "id": "implement-memorix-connector",
+      "title": "Implement a Memorix connector",
+      "goal": "Author a provider connector with @x12i/memorix-connector-sdk so operators can run one source-level Pull that lands exact raw with safe checkpoints.",
+      "audiences": ["developers"],
+      "tags": ["connectors", "memory", "sdk"],
+      "path": [
+        {
+          "bookId": "15-connector-framework",
+          "audience": "developers",
+          "chapters": [
+            "the-central-mental-model",
+            "1-packages-and-install",
+            "2-protocol-and-defineconnector",
+            "3-streams-workflow-collectstream",
+            "8-must-and-must-not"
+          ]
+        }
+      ],
+      "alsoSee": ["06-relationships-and-memory", "07-services"]
+    },
+    {
+      "id": "certify-connector-aps",
+      "title": "Certify a connector against API Simulator",
+      "goal": "Run APS named scenarios via startApsSession and prove pull/push evidence without a live provider estate.",
+      "audiences": ["developers"],
+      "tags": ["connectors", "aps", "certification"],
+      "path": [
+        {
+          "bookId": "15-connector-framework",
+          "audience": "developers",
+          "chapters": [
+            "6-reference-connectors",
+            "7-aps-certification"
+          ]
+        }
+      ],
+      "alsoSee": ["15-connector-framework"]
+    },
+    {
+      "id": "enable-studio-simulation",
+      "title": "Enable Studio simulation via API Simulator",
+      "goal": "Turn simulation on in Studio, advertise capabilities.simulation on connectors, and ship pack APS scenario assets — never a private mock server.",
+      "audiences": ["developers", "builders"],
+      "tags": ["simulation", "aps", "studio", "connectors"],
+      "path": [
+        {
+          "bookId": "15-connector-framework",
+          "audience": "developers",
+          "chapters": [
+            "7-aps-certification",
+            "10-studio-simulation-via-aps"
+          ]
+        },
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": [
+            "15-simulation-mode-for-services"
+          ]
+        }
+      ],
+      "alsoSee": ["15-connector-framework", "09-workflow-and-studio"]
+    },
+    {
+      "id": "operate-connector-source",
+      "title": "Operate a connector-backed source in Studio",
+      "goal": "Configure streams and run Memory Pulls without per-endpoint actions or pasted secrets.",
+      "audiences": ["builders"],
+      "tags": ["connectors", "studio", "memory"],
+      "path": [
+        {
+          "bookId": "15-connector-framework",
+          "audience": "builders",
+          "chapters": [
+            "the-central-idea",
+            "2-sources-streams-and-pulls",
+            "3-credentials-without-secrets-in-source-defs"
+          ]
+        }
+      ],
+      "alsoSee": ["06-relationships-and-memory", "09-workflow-and-studio"]
+    },
+    {
+      "id": "four-field-links",
+      "title": "Link subjects with four-field relationships",
+      "goal": "Define relationships, expand on read, never store associated* on records.",
+      "audiences": ["developers"],
+      "tags": ["relationships", "links"],
+      "path": [
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": [
+            "3-relationships-four-field-links-only",
+            "5-reads-virtual-expansion",
+            "9-hard-rules-relationships-memory"
+          ]
+        },
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": ["8-relationship-reads", "15-relationship-mutation-boundary"]
+        }
+      ],
+      "alsoSee": ["01-format-for-dummies"]
+    },
+    {
+      "id": "relationship-rebuild-verify",
+      "title": "Rebuild and verify relationship links",
+      "goal": "Run discover / verify / rebuild / cleanup through the relationship engine.",
+      "audiences": ["developers"],
+      "tags": ["relationships", "opx"],
+      "path": [
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": [
+            "4-engine-lifecycle-discover-verify-rebuild-cleanup",
+            "6-opx-narrative-walkthrough"
+          ]
+        }
+      ],
+      "alsoSee": ["11-agent-packs-and-opx"]
+    },
+    {
+      "id": "install-metadata-pack",
+      "title": "Author and install a metadata pack",
+      "goal": "Shape agents/OT/CT/abstracts and install/publish deliberately — never auto. Install is metadata only.",
+      "audiences": ["developers"],
+      "tags": ["metadata", "install"],
+      "path": [
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "2-pack-shape-memorix-metadata-1",
+            "3-agents-and-inheritance",
+            "9-install-and-publish-never-auto",
+            "11-hard-rules-for-metadata-authors"
+          ]
+        },
+        {
+          "bookId": "14-getting-started-and-tutorials",
+          "audience": "developers",
+          "chapters": ["2-getting-started"]
+        }
+      ],
+      "alsoSee": ["11-agent-packs-and-opx", "10-intelligence", "save-and-install-pack-version"]
+    },
+    {
+      "id": "save-and-install-pack-version",
+      "title": "Save a pack version then install with lineage",
+      "goal": "With pack versioning (default-on with durable Mongo; METADATA_MAGIT=0 disables), save or stage a non-live snapshot, install deliberately (optional versionMessage / proposalId), compare/restore/publish release sets, and verify lineage on /raw. Save/stage ≠ install; checksum ≠ magitCommit.",
+      "audiences": ["developers", "builders"],
+      "tags": ["metadata", "versions", "install", "magit"],
+      "path": [
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "1-packages-and-http-surface",
+            "9-install-and-publish-never-auto",
+            "11-hard-rules-for-metadata-authors"
+          ]
+        },
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "builders",
+          "chapters": ["3-builder-workflow-ops"]
+        }
+      ],
+      "alsoSee": [
+        "install-metadata-pack",
+        "11-agent-packs-and-opx",
+        "studio-design-types",
+        "10-intelligence"
+      ]
+    },
+    {
+      "id": "author-new-agent-pack",
+      "title": "Author a new agent pack (phased)",
+      "goal": "Add a child or domain agent with new object types and optional services — vocabulary first, pipeline last — then install on fresh sandbox*.",
+      "audiences": ["developers", "builders"],
+      "tags": ["agents", "packs", "object-types", "services", "getting-started"],
+      "path": [
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "developers",
+          "chapters": [
+            "4-author-a-new-agent-pack-phased",
+            "7-install-into-a-fresh-acceptance-org",
+            "8-child-agents-and-inheritance"
+          ]
+        },
+        {
+          "bookId": "14-getting-started-and-tutorials",
+          "audience": "developers",
+          "chapters": ["3-best-practice-three-sides-and-authoring-order"]
+        },
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "builders",
+          "chapters": ["4-author-a-new-agent-pack-phased", "2-install-checklist-fresh-sandbox"]
+        }
+      ],
+      "alsoSee": ["build-callable-service", "author-pipeline-e2e", "install-metadata-pack"]
+    },
+    {
+      "id": "custom-kind-descriptors",
+      "title": "Store custom UI kind descriptors",
+      "goal": "Use kindDeclarations / extensions for client-owned tabs without a new engine.",
+      "audiences": ["developers"],
+      "tags": ["metadata", "kinds", "ui"],
+      "path": [
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": ["8-built-in-vs-custom-kinds"]
+        },
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "developers",
+          "chapters": ["5-custom-kinds-in-a-pack"]
+        }
+      ],
+      "alsoSee": ["09-workflow-and-studio"]
+    },
+    {
+      "id": "build-callable-service",
+      "title": "Build a service Memorix pipelines invoke",
+      "goal": "Decide you need a service, define it, implement handlers, bind, and invoke from a step.",
+      "audiences": ["developers"],
+      "tags": ["services", "pipelines"],
+      "path": [
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": [
+            "1-do-i-need-a-service",
+            "2-one-model-roles-catalog",
+            "3-define-the-service",
+            "4-implement-the-handler",
+            "7-invoke-from-a-pipeline"
+          ]
+        }
+      ],
+      "alsoSee": ["08-pipelines"]
+    },
+    {
+      "id": "bi-dir-callable-service",
+      "title": "Build a bi-directional called service",
+      "goal": "Declare memorixAccess (explore|checkpoints|raw), receive CapabilityInvocation with HMAC grant, and call back via @x12i/memorix-sdk/client (fromInvokeContext) — Explore / checkpoints / raw / commitPage during internal multi-step work.",
+      "audiences": ["developers"],
+      "tags": ["services", "client", "checkpoints", "explore"],
+      "path": [
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": [
+            "4-implement-the-handler",
+            "6-bind-and-deploy",
+            "7-invoke-from-a-pipeline"
+          ]
+        },
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": ["2-connection-and-scope"]
+        },
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": ["2-memory-exact-source-landing"]
+        }
+      ],
+      "alsoSee": ["08-pipelines"]
+    },
+    {
+      "id": "source-checkpoints-reset",
+      "title": "Inspect and reset source checkpoints",
+      "goal": "See per-route pull positions in Studio, reset a checkpoint, and confirm the next pull starts from the beginning.",
+      "audiences": ["developers", "builders"],
+      "tags": ["memory", "checkpoints", "studio"],
+      "path": [
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": ["2-memory-exact-source-landing"]
+        }
+      ],
+      "alsoSee": ["07-services"]
+    },
+    {
+      "id": "http-process-compliance",
+      "title": "HTTP process compliance (ports / health / live)",
+      "goal": "Wire core-service, ports-manager, and api-live-view for any process that binds HTTP.",
+      "audiences": ["developers"],
+      "tags": ["ports", "core-service", "http"],
+      "path": [
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": ["14-reference", "6-bind-and-deploy"]
+        },
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": ["7-local-stack-quick-start"]
+        }
+      ],
+      "alsoSee": ["13-migration-troubleshooting"]
+    },
+    {
+      "id": "author-pipeline-e2e",
+      "title": "Author and run a pipeline end-to-end",
+      "goal": "Define steps, execute under sandbox*, and observe runs/artifacts.",
+      "audiences": ["developers"],
+      "tags": ["pipelines", "opx"],
+      "path": [
+        {
+          "bookId": "08-pipelines",
+          "audience": "developers",
+          "chapters": [
+            "1-pipeline-definition",
+            "2-execution-model",
+            "4-step-types-one-by-one",
+            "13-complete-opx-tutorial"
+          ]
+        }
+      ],
+      "alsoSee": ["07-services", "11-agent-packs-and-opx"]
+    },
+    {
+      "id": "ai-pipeline-fail-closed",
+      "title": "AI pipeline steps fail closed",
+      "goal": "Add AI steps without silent invention; keep validation and retries honest.",
+      "audiences": ["developers"],
+      "tags": ["pipelines", "ai"],
+      "path": [
+        {
+          "bookId": "08-pipelines",
+          "audience": "developers",
+          "chapters": ["8-ai-pipelines", "11-errors-catalog"]
+        },
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": ["9-secrets-validation-reliability"]
+        }
+      ],
+      "alsoSee": ["10-intelligence"]
+    },
+    {
+      "id": "pipeline-retry-evidence",
+      "title": "Retry a failed pipeline step with evidence",
+      "goal": "Operate failed attempts, retry safely, and keep artifacts for forensics.",
+      "audiences": ["developers"],
+      "tags": ["pipelines", "opx", "retry"],
+      "path": [
+        {
+          "bookId": "08-pipelines",
+          "audience": "developers",
+          "chapters": [
+            "10-operations",
+            "11-errors-catalog",
+            "14-antipatterns-and-troubleshooting"
+          ]
+        }
+      ],
+      "alsoSee": ["09-workflow-and-studio"]
+    },
+    {
+      "id": "embed-studio-host",
+      "title": "Embed Studio in a host app",
+      "goal": "Map scope bar to HTTP headers and embed the sole product UI correctly.",
+      "audiences": ["developers"],
+      "tags": ["studio", "embedding"],
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "developers",
+          "chapters": [
+            "1-studio-constraint-service-only-ui",
+            "3-scope-bar-http-headers",
+            "7-embedding-guidance-for-host-apps"
+          ]
+        }
+      ],
+      "alsoSee": ["00-platform-overview"]
+    },
+    {
+      "id": "workflow-sibling-api",
+      "title": "Work with workflow sibling content via API",
+      "goal": "Treat workflow as sibling content under /api/workflow, not a separate product.",
+      "audiences": ["developers"],
+      "tags": ["workflow", "http"],
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "developers",
+          "chapters": [
+            "4-workflow-is-sibling-content",
+            "5-workflow-http-api-workflow"
+          ]
+        },
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": ["16-workflow-clients"]
+        }
+      ],
+      "alsoSee": ["01-format-for-dummies"]
+    },
+    {
+      "id": "intelligence-propose-install",
+      "title": "Intelligence propose → human install",
+      "goal": "Profile and propose metadata, then install only via deliberate human action.",
+      "audiences": ["developers"],
+      "tags": ["intelligence", "metadata"],
+      "path": [
+        {
+          "bookId": "10-intelligence",
+          "audience": "developers",
+          "chapters": [
+            "2-deterministic-profile-first",
+            "3-propose-from-evidence",
+            "4-human-install-the-only-write-path",
+            "15-anti-patterns"
+          ]
+        },
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": ["9-install-and-publish-never-auto"]
+        }
+      ],
+      "alsoSee": ["04-data-access-patterns"]
+    },
+    {
+      "id": "opx-pack-fixtures",
+      "title": "Package opx fixtures and acceptance harness",
+      "goal": "Build or extend an agent pack with sandbox* acceptance, goldens, and harness commands.",
+      "audiences": ["developers"],
+      "tags": ["opx-pack", "fixtures", "acceptance"],
+      "path": [
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "developers",
+          "chapters": [
+            "2-pack-layout",
+            "3-harness-up-down-reset-accept",
+            "7-install-into-a-fresh-acceptance-org",
+            "6-golden-v2-validation"
+          ]
+        }
+      ],
+      "alsoSee": ["00-platform-overview"]
+    },
+    {
+      "id": "knowx-claims-review",
+      "title": "Build KnowX claims with extract → associate pipeline",
+      "goal": "Install the knowx agent pack, run ingest-associate, and review NODE/EDGE claims with provenance (no live AI required).",
+      "audiences": ["developers"],
+      "tags": ["knowx", "provenance", "services", "pipeline"],
+      "path": [
+        {
+          "bookId": "12-knowx",
+          "audience": "developers",
+          "chapters": [
+            "a-vocabulary",
+            "b-service-specs-memorix-contracts",
+            "c-pipeline-knowx-ingest-associate",
+            "d-install-and-sandbox-run",
+            "human-review-siblings"
+          ]
+        }
+      ],
+      "alsoSee": ["06-relationships-and-memory", "08-pipelines", "07-services"]
+    },
+    {
+      "id": "migrate-associated-star",
+      "title": "Migrate associated* present format to V2",
+      "goal": "Reject associated* payloads and migrate envelopes with memorix-format tooling.",
+      "audiences": ["developers"],
+      "tags": ["migration", "format"],
+      "path": [
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "developers",
+          "chapters": [
+            "1-present-memorix-record-2",
+            "2-associated-rejection-what-v2-forbids",
+            "12-associated-migration-table-detail",
+            "14-sample-migrate-cli-session"
+          ]
+        }
+      ],
+      "alsoSee": ["01-format-for-dummies"]
+    },
+    {
+      "id": "troubleshoot-http-matrix",
+      "title": "Troubleshoot runtime HTTP failures",
+      "goal": "Use the failure matrix and escalate packet when stuck.",
+      "audiences": ["developers"],
+      "tags": ["troubleshooting", "http"],
+      "path": [
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "developers",
+          "chapters": [
+            "4-failure-matrix-runtime-http",
+            "11-escalate-packet-for-humans-builders",
+            "13-end-to-end-repair-playbooks"
+          ]
+        }
+      ],
+      "alsoSee": ["02-runtime-data-client"]
+    },
+    {
+      "id": "trusted-in-process-embed",
+      "title": "Embed Memorix engines in a trusted host",
+      "goal": "Know when in-process packages are allowed vs remote HTTP-only clients.",
+      "audiences": ["developers"],
+      "tags": ["embedding", "packages"],
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": [
+            "5-packages-when-to-use-what",
+            "8-hard-product-rules-integrator-checklist"
+          ]
+        },
+        {
+          "bookId": "10-intelligence",
+          "audience": "developers",
+          "chapters": ["12-in-process-vs-http"]
+        }
+      ],
+      "alsoSee": ["07-services"]
+    },
+    {
+      "id": "data-journey-evidence",
+      "title": "Use data-journey matrix and evidence APIs",
+      "goal": "Drive Explore/evidence UIs via /api/data-journey without inventing coverage rules.",
+      "audiences": ["developers"],
+      "tags": ["data-journey", "evidence", "http"],
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": ["17-operational-clients"]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": ["19-observability", "2-master-decision-matrix"]
+        }
+      ],
+      "alsoSee": ["03-lists-queries-pagination"]
+    },
+    {
+      "id": "local-acceptance-sandbox",
+      "title": "Run local acceptance on sandbox*",
+      "goal": "Bring up the stack with opx-pack and prove the opx narrative in an isolated org.",
+      "audiences": ["developers"],
+      "tags": ["acceptance", "opx", "local"],
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": ["6-the-opx-mental-path-end-to-end", "7-local-stack-quick-start"]
+        },
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "developers",
+          "chapters": [
+            "3-harness-up-down-reset-accept",
+            "7-install-into-a-fresh-acceptance-org"
+          ]
+        },
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "developers",
+          "chapters": ["5-isolation-acceptance-orgs"]
+        }
+      ],
+      "alsoSee": ["13-migration-troubleshooting", "author-new-agent-pack"]
+    },
+    {
+      "id": "openapi-typed-client",
+      "title": "Orient on OpenAPI / typed clients",
+      "goal": "Find OpenAPI generation workflow and keep clients aligned with the service.",
+      "audiences": ["developers"],
+      "tags": ["openapi", "client"],
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "developers",
+          "chapters": [
+            "8-relation-to-data-plane-and-openapi",
+            "12-openapi-generation-workflow"
+          ]
+        },
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": ["4-api-families"]
+        }
+      ],
+      "alsoSee": ["02-runtime-data-client"]
+    },
+    {
+      "id": "studio-design-types",
+      "title": "Design object and content types in Studio",
+      "goal": "Change product shape in Design without shipping engine code.",
+      "audiences": ["builders"],
+      "tags": ["studio", "design", "metadata"],
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": ["1-scope-bar-first-always", "2-design"]
+        },
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "builders",
+          "chapters": ["2-design-screens-you-will-use", "3-builder-workflow-ops"]
+        }
+      ],
+      "alsoSee": ["01-format-for-dummies"]
+    },
+    {
+      "id": "studio-operate-pipelines",
+      "title": "Operate pipelines in Studio",
+      "goal": "Run, retry, and inspect pipeline health from Operate.",
+      "audiences": ["builders"],
+      "tags": ["studio", "pipelines", "operate"],
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": ["3-operate"]
+        },
+        {
+          "bookId": "08-pipelines",
+          "audience": "builders",
+          "chapters": [
+            "4-runs-attempts-and-artifacts",
+            "6-retry-etiquette",
+            "9-operate-checklist"
+          ]
+        }
+      ],
+      "alsoSee": ["07-services"]
+    },
+    {
+      "id": "studio-explore-subject",
+      "title": "Explore a composed subject in Studio",
+      "goal": "Read composition vs relationships visually in Explore.",
+      "audiences": ["builders"],
+      "tags": ["studio", "explore"],
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": ["4-explore"]
+        },
+        {
+          "bookId": "01-format-for-dummies",
+          "audience": "builders",
+          "chapters": ["1-what-you-see-in-explore", "2-composition-vs-relationship"]
+        }
+      ],
+      "alsoSee": ["06-relationships-and-memory"]
+    },
+    {
+      "id": "studio-review-intelligence",
+      "title": "Review intelligence proposals in Studio",
+      "goal": "Accept evidence, reject bad proposals, install only deliberately.",
+      "audiences": ["builders"],
+      "tags": ["studio", "intelligence"],
+      "path": [
+        {
+          "bookId": "10-intelligence",
+          "audience": "builders",
+          "chapters": [
+            "1-where-in-studio",
+            "2-what-good-evidence-looks-like",
+            "3-review-reject-install-checklist"
+          ]
+        }
+      ],
+      "alsoSee": ["05-metadata-agents-abstracts"]
+    },
+    {
+      "id": "studio-stale-conflict-ui",
+      "title": "Resolve stale conflicts from the UI",
+      "goal": "Recognize revision conflicts and recover without losing the other writer’s work blindly.",
+      "audiences": ["builders"],
+      "tags": ["studio", "conflicts"],
+      "path": [
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "builders",
+          "chapters": [
+            "2-stale-conflicts-what-you-should-do",
+            "4-symptom-where-to-click"
+          ]
+        },
+        {
+          "bookId": "01-format-for-dummies",
+          "audience": "builders",
+          "chapters": ["4-revision-why-saves-sometimes-conflict"]
+        }
+      ],
+      "alsoSee": ["09-workflow-and-studio"]
+    },
+    {
+      "id": "studio-scope-isolation",
+      "title": "Keep workspaces isolated via the scope bar",
+      "goal": "Never mix orgs/workspaces; treat scope as the product boundary.",
+      "audiences": ["builders"],
+      "tags": ["studio", "scope", "isolation"],
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": ["1-scope-bar-first-always", "6-operator-ux-rules"]
+        },
+        {
+          "bookId": "00-platform-overview",
+          "audience": "builders",
+          "chapters": ["6-rules-builders-enforce", "9-acceptance-workspace"]
+        }
+      ],
+      "alsoSee": ["11-agent-packs-and-opx"]
+    },
+    {
+      "id": "builder-acceptance-opx",
+      "title": "Acceptance tour on the opx narrative",
+      "goal": "Walk WI-100 / employees success path in Studio without API deep-dive.",
+      "audiences": ["builders"],
+      "tags": ["acceptance", "opx", "studio"],
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "builders",
+          "chapters": ["5-a-short-opx-tour-what-success-looks-like", "9-acceptance-workspace"]
+        },
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": ["7-short-opx-tour-acceptance"]
+        },
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "builders",
+          "chapters": ["1-what-you-should-see-after-a-good-install", "2-install-checklist-fresh-sandbox"]
+        }
+      ],
+      "alsoSee": ["08-pipelines"]
+    }
+  ]
+}

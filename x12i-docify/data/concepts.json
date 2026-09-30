@@ -1,0 +1,85 @@
+{
+  "concepts": [
+    {
+      "id": "explicit-authoring",
+      "title": "Explicit authoring",
+      "summary": "Docify only builds knowledge that authors declare — it never discovers product truth from source.",
+      "problem": "Auto-scanning repositories invents incomplete or wrong documentation.",
+      "why": "Accessibility requires intentional explanations, relationships, and confirmation boundaries.",
+      "mentalModel": "Authors understand; Docify packages and presents.",
+      "howItWorks": "Authors write concepts, guides, scenarios, and data files; validate → emit → human site + agent packs. Optional code maps (Graphify) may only suggest drafts.",
+      "audiences": ["developers", "builders"],
+      "whenItMatters": ["Starting a docs library", "Asking an agent to document a product"],
+      "prerequisites": [],
+      "related": ["open-markdown", "knowledge-relationships", "what-is-how-to-cluster", "code-map-vs-product-knowledge"],
+      "next": ["open-markdown"],
+      "guideIds": ["scaffold-concept", "author-a-topic-cluster"],
+      "exampleIds": ["topic-cluster-frontmatter"],
+      "tags": ["authoring", "boundary"]
+    },
+    {
+      "id": "open-markdown",
+      "title": "Open Markdown baseline",
+      "summary": "Every knowledge item ships as readable Markdown plus indexes — the SDK is optional.",
+      "problem": "Knowledge trapped in generated JS or HTML blocks offline and agent workflows.",
+      "why": "Agents and humans must grep, read, and pack the same facts without executing code.",
+      "mentalModel": "INDEX.md, SEARCH.json, and GRAPH.json are the door; Markdown files are the rooms.",
+      "howItWorks": "emitOpenKnowledge writes concepts/, guides/, INDEX.md, SEARCH.json, GRAPH.json, GRAPH_REPORT.md, and packs/ from authored records.",
+      "audiences": ["developers"],
+      "related": ["explicit-authoring", "what-is-how-to-cluster", "code-map-vs-product-knowledge"],
+      "next": ["guide-vs-scenario"],
+      "guideIds": ["scaffold-concept"],
+      "exampleIds": ["topic-cluster-frontmatter"],
+      "tags": ["agents", "packaging"]
+    },
+    {
+      "id": "guide-vs-scenario",
+      "title": "Guides vs scenarios vs journeys",
+      "summary": "Guides are How-to procedures; scenarios branch on state; journeys compose an end-to-end outcome.",
+      "problem": "Mixing learning, diagnosis, and production procedures confuses agents and operators.",
+      "why": "Clear types keep invariants and confirmation boundaries enforceable.",
+      "mentalModel": "Scenario chooses a guide; journey sequences several guides and decisions. Concept (What is) hubs the topic.",
+      "howItWorks": "Pick Concept for meaning, Guide for a bounded procedure, Scenario when state selects the path.",
+      "audiences": ["developers", "builders"],
+      "related": ["explicit-authoring", "what-is-how-to-cluster"],
+      "guideIds": ["author-a-topic-cluster"],
+      "exampleIds": ["topic-cluster-frontmatter"],
+      "tags": ["authoring"]
+    },
+    {
+      "id": "what-is-how-to-cluster",
+      "title": "What-is / How-to topic cluster",
+      "summary": "Every documented thing is a Concept (What is…) hub with related Guide (How to…) procedures and Examples.",
+      "problem": "Orphan concepts or guides leave agents without a complete path from meaning to action.",
+      "why": "Structured clusters make explanation tiered and procedures discoverable from the topic hub.",
+      "mentalModel": "Concept owns guideIds + exampleIds; Guide owns conceptIds; tiers go glance → what/why → mental model → depth → evidence → boundaries.",
+      "howItWorks": "Author Concept + Guide + Example; link with guideIds/conceptIds/exampleIds; run docify gaps and validate.",
+      "audiences": ["developers", "builders"],
+      "related": ["explicit-authoring", "guide-vs-scenario", "open-markdown"],
+      "guideIds": ["author-a-topic-cluster", "suggest-topics-from-code-map"],
+      "exampleIds": ["topic-cluster-frontmatter"],
+      "tags": ["authoring", "methodology"]
+    },
+    {
+      "id": "code-map-vs-product-knowledge",
+      "title": "Code map vs product knowledge",
+      "summary": "Authored GRAPH.json is product truth; optional Graphify code maps are an authoring sidecar only.",
+      "problem": "Collapsing repository topology into product docs invents incomplete or wrong explanations.",
+      "why": "Agents need a clear provenance boundary: published knowledge packages never auto-import inferred code edges.",
+      "mentalModel": "Product graph = declared concepts/guides/relationships. Code map = AST/doc topology for navigation while authoring.",
+      "howItWorks": "docify build emits GRAPH.json/GRAPH_REPORT.md with provenance authored. Optional docify graphify* shells to external graphifyy for extract/suggest drafts only.",
+      "audiences": ["developers", "builders"],
+      "whenItMatters": [
+        "Using Graphify or another code graph inside a Docify monorepo",
+        "Deciding what goes into a published @…-docs package"
+      ],
+      "whenNotToUse": [
+        "Replacing explicit authoring with scan-and-publish pipelines"
+      ],
+      "related": ["explicit-authoring", "open-markdown", "what-is-how-to-cluster"],
+      "guideIds": ["suggest-topics-from-code-map"],
+      "exampleIds": ["topic-cluster-frontmatter"],
+      "tags": ["authoring", "boundary", "agents", "graphify"]
+    }
+  ]
+}

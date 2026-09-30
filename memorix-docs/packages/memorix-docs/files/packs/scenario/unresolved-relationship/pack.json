@@ -1,0 +1,11 @@
+{
+  "id": "scenario/unresolved-relationship",
+  "type": "scenario",
+  "title": "A relationship target is unresolved",
+  "summary": "Traversal returns an unresolved target marker.",
+  "markdownPath": "scenarios/unresolved-relationship.md",
+  "files": [
+    "scenarios/unresolved-relationship.md"
+  ],
+  "related": []
+}

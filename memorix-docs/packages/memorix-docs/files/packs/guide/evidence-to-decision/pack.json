@@ -1,0 +1,16 @@
+{
+  "id": "guide/evidence-to-decision",
+  "type": "guide",
+  "title": "Move from evidence to analysis and a decision",
+  "summary": "Record analysis, then a distinct decision.",
+  "markdownPath": "guides/evidence-to-decision.md",
+  "files": [
+    "guides/evidence-to-decision.md"
+  ],
+  "related": [
+    "analysis-objects",
+    "decisions-content",
+    "analysis-objects",
+    "decisions-content"
+  ]
+}

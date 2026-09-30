@@ -1,0 +1,14 @@
+{
+  "id": "guide/reload-retry-conflict",
+  "type": "guide",
+  "title": "Reload, compare, and retry after a revision conflict",
+  "summary": "Recover safely when a stale write is rejected.",
+  "markdownPath": "guides/reload-retry-conflict.md",
+  "files": [
+    "guides/reload-retry-conflict.md"
+  ],
+  "related": [
+    "record-revisions",
+    "record-revisions"
+  ]
+}

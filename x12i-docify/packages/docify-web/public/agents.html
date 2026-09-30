@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/extras.css">
+</head>
+<body data-page="agents">
+<div class="page-shell">
+<div id="topbar-slot"></div>
+<main>
+ <section class="hero">
+ <div class="hero-kicker">Agents</div>
+ <h1>Knowledge SDK + markdown packs</h1>
+ <p class="hero-lead">Start here: install the knowledge package as a <strong>devDependency</strong>, then discover packs via <code>/agent-manifest.json</code>.</p>
+ </section>
+ <div id="install-slot"></div>
+ <div class="agents-panel" id="panel"></div>
+</main>
+<footer class="site-footer" id="footer"></footer>
+</div>
+<script src="/app.js"></script>
+<script>
+ Promise.all([loadSite()]).then(([site]) => {
+ document.title = "Agents · " + site.brand;
+ document.getElementById("topbar-slot").innerHTML = renderTopbar(site.brand, site.brandAccent);
+ bindNavToggle();
+ document.getElementById("footer").innerHTML = renderSiteFooter(
+  site,
+  `<nav class="footer-nav">
+ <a href="/docs">Docs home</a>
+ <a href="/catalog">Catalog</a>
+ <a href="/use-cases">Use cases</a>
+ </nav>`,
+ );
+ const pkg = site.knowledgePackage;
+ document.getElementById("install-slot").innerHTML = `
+ <section class="install-callout" aria-label="Install knowledge package">
+ <div class="install-callout-inner">
+ <div class="install-kicker">npm</div>
+ <h2 class="install-title">Install for agents &amp; tooling</h2>
+ <p class="install-lead">Knowledge SDK — install as a <strong>devDependency</strong> only (not a production runtime).</p>
+ <pre class="install-cmd install-cmd-primary"><code>npm i -D ${escapeHtml(pkg)}</code></pre>
+ <div class="install-why">
+ <div class="install-why-title">Why install it</div>
+ <ul class="install-why-list">
+ <li>Versioned product truth your coding agent can pin and upgrade</li>
+ <li>Markdown packs, chapter indexes, and use-case packs — not scraped HTML</li>
+ <li>Typed helpers (listUseCases, getBookMarkdown) instead of hallucinated paths</li>
+ </ul>
+ </div>
+ <p class="install-when"><span class="install-flag">When</span> You wire an AI agent, CI check, or tooling that needs product knowledge.</p>
+ <p class="install-not-for"><span class="install-flag">Not for</span> Production dependencies — documentation for tools, never runtime.</p>
+ <p class="install-more"><a href="/agent-manifest.json">agent-manifest.json</a> · use <code>listUseCases</code> / <code>getBookMarkdown</code> from the package</p>
+ </div>
+ <p class="install-alt" id="library-downloads">
+ <span class="install-alt-label">Less recommended</span>
+ <a class="install-alt-link" href="/downloads/library/all.md">Download the full library as Markdown</a>
+ <span class="install-alt-note">Useful when working with a web LLM assistant that cannot install packages — paste or attach the file instead of using the SDK.</span>
+ </p>
+ </section>`;
+ fetch("/agent-manifest.json")
+  .then((r) => (r.ok ? r.json() : null))
+  .then((manifest) => {
+   const pdf = manifest && manifest.library && manifest.library.pdf;
+   if (!pdf) return;
+   const slot = document.getElementById("library-downloads");
+   if (!slot) return;
+   const link = document.createElement("a");
+   link.href = "/" + String(pdf).replace(/^\//, "");
+   link.textContent = "ebook PDF";
+   const note = slot.querySelector(".install-alt-note");
+   const sep = document.createTextNode(" · ");
+   if (note) {
+     slot.insertBefore(sep, note);
+     slot.insertBefore(link, note);
+   } else {
+     slot.appendChild(sep);
+     slot.appendChild(link);
+   }
+  })
+  .catch(() => {});
+ document.getElementById("panel").innerHTML = `
+ <p class="hero-lead">Package: <code>${escapeHtml(pkg)}</code></p>
+ <p class="hero-lead" style="margin-top:12px">Manifest: <a href="/agent-manifest.json">/agent-manifest.json</a></p>`;
+ if (site.accent) document.body.style.setProperty("--accent", site.accent);
+ });
+</script>
+</body>
+</html>

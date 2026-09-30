@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "explicit-authoring",
+      "title": "Explicit authoring",
+      "summary": "Docify only builds knowledge that authors declare — it never discovers product truth from source.",
+      "path": "concepts/explicit-authoring.md"
+    },
+    {
+      "id": "open-markdown",
+      "title": "Open Markdown baseline",
+      "summary": "Every knowledge item ships as readable Markdown plus indexes — the SDK is optional.",
+      "path": "concepts/open-markdown.md"
+    },
+    {
+      "id": "guide-vs-scenario",
+      "title": "Guides vs scenarios vs journeys",
+      "summary": "Guides are How-to procedures; scenarios branch on state; journeys compose an end-to-end outcome.",
+      "path": "concepts/guide-vs-scenario.md"
+    },
+    {
+      "id": "what-is-how-to-cluster",
+      "title": "What-is / How-to topic cluster",
+      "summary": "Every documented thing is a Concept (What is…) hub with related Guide (How to…) procedures and Examples.",
+      "path": "concepts/what-is-how-to-cluster.md"
+    },
+    {
+      "id": "code-map-vs-product-knowledge",
+      "title": "Code map vs product knowledge",
+      "summary": "Authored GRAPH.json is product truth; optional Graphify code maps are an authoring sidecar only.",
+      "path": "concepts/code-map-vs-product-knowledge.md"
+    },
+    {
+      "id": "product-site-copy-policy",
+      "title": "Product-site copy is derived, then approved",
+      "summary": "Marketing copy is a projection of existing docs truth — never invented — and only approved copy is publishable.",
+      "path": "concepts/product-site-copy-policy.md"
+    }
+  ]
+}

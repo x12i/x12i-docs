@@ -1,0 +1,15 @@
+{
+  "id": "concept/code-map-vs-product-knowledge",
+  "type": "concept",
+  "title": "Code map vs product knowledge",
+  "summary": "Authored GRAPH.json is product truth; optional Graphify code maps are an authoring sidecar only.",
+  "markdownPath": "concepts/code-map-vs-product-knowledge.md",
+  "files": [
+    "concepts/code-map-vs-product-knowledge.md"
+  ],
+  "related": [
+    "explicit-authoring",
+    "open-markdown",
+    "what-is-how-to-cluster"
+  ]
+}

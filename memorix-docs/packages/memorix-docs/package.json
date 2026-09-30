@@ -1,0 +1,58 @@
+{
+  "name": "@x12i/memorix-docs",
+  "version": "1.3.1",
+  "description": "Memorix docs knowledge SDK — install as a devDependency only. Catalog, use cases, and markdown packs for humans and agents.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "memorix-docs": "bin/memorix-docs.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "files",
+    "README.md"
+  ],
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsc -p tsconfig.build.json && node -e \"import('node:fs').then(fs=>fs.chmodSync('dist/cli.js',0o755))\"",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@x12i/docify-core": "^1.1.0",
+    "@x12i/docify-sdk": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/x12i/x12i-docs.git",
+    "directory": "memorix-docs/packages/memorix-docs"
+  },
+  "keywords": [
+    "x12i",
+    "memorix",
+    "docs",
+    "knowledge",
+    "devDependency"
+  ],
+  "license": "exellix-license"
+}

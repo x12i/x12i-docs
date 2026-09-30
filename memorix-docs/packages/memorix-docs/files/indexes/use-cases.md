@@ -1,0 +1,49 @@
+# use-cases
+
+- `start-from-zero` — Start Memorix from zero — Install docs for your agents, set scope, run the stack, and walk the tutorials to the core loop.
+- `orient-platform` — Orient on Memorix — Understand surfaces, packages, hard rules, and which ebook to open next.
+- `learn-record-envelope` — Learn the memorix-record/2 envelope — Internalize OT/CT, composition, discriminators, and what must not live on the record.
+- `client-first-read-write` — Product backend first safe read/write — Call /api/data (or @x12i/memorix-sdk/client Explore helpers) correctly with scope, revision preconditions, and explicit compose.
+- `choose-access-method` — Choose the right access method — Map a task to best / acceptable / forbidden calls using the patterns matrix.
+- `lists-cursors-pagination` — List, filter, and paginate correctly — Use cursors, pageInfo, and query grammar without inventing offsets.
+- `compose-for-ui` — Compose a subject for a UI view — Use explicit composition instead of N+1 gets for a subject screen.
+- `abstract-people-list` — Multi-type abstract list (People) — List across concrete types via abstracts and reverse-map writes.
+- `metadata-before-write` — Discover effective metadata before writing — Load views/writes from /api/metadata so clients do not invent shapes.
+- `revision-stale-conflicts` — Handle revision / stale conflicts — Patch with revision preconditions and recover when another writer won.
+- `discriminated-content-writes` — Write analysis / decision / narrative content — Use discriminators correctly for sibling content types.
+- `memory-hourly-ingest` — Ingest an external system on a schedule — Land exact provider payloads in Memory, then map/write via pipeline.
+- `implement-memorix-connector` — Implement a Memorix connector — Author a provider connector with @x12i/memorix-connector-sdk so operators can run one source-level Pull that lands exact raw with safe checkpoints.
+- `certify-connector-aps` — Certify a connector against API Simulator — Run APS named scenarios via startApsSession and prove pull/push evidence without a live provider estate.
+- `enable-studio-simulation` — Enable Studio simulation via API Simulator — Turn simulation on in Studio, advertise capabilities.simulation on connectors, and ship pack APS scenario assets — never a private mock server.
+- `operate-connector-source` — Operate a connector-backed source in Studio — Configure streams and run Memory Pulls without per-endpoint actions or pasted secrets.
+- `four-field-links` — Link subjects with four-field relationships — Define relationships, expand on read, never store associated* on records.
+- `relationship-rebuild-verify` — Rebuild and verify relationship links — Run discover / verify / rebuild / cleanup through the relationship engine.
+- `install-metadata-pack` — Author and install a metadata pack — Shape agents/OT/CT/abstracts and install/publish deliberately — never auto. Install is metadata only.
+- `save-and-install-pack-version` — Save a pack version then install with lineage — With pack versioning (default-on with durable Mongo; METADATA_MAGIT=0 disables), save or stage a non-live snapshot, install deliberately (optional versionMessage / proposalId), compare/restore/publish release sets, and verify lineage on /raw. Save/stage ≠ install; checksum ≠ magitCommit.
+- `author-new-agent-pack` — Author a new agent pack (phased) — Add a child or domain agent with new object types and optional services — vocabulary first, pipeline last — then install on fresh sandbox*.
+- `custom-kind-descriptors` — Store custom UI kind descriptors — Use kindDeclarations / extensions for client-owned tabs without a new engine.
+- `build-callable-service` — Build a service Memorix pipelines invoke — Decide you need a service, define it, implement handlers, bind, and invoke from a step.
+- `bi-dir-callable-service` — Build a bi-directional called service — Declare memorixAccess (explore|checkpoints|raw), receive CapabilityInvocation with HMAC grant, and call back via @x12i/memorix-sdk/client (fromInvokeContext) — Explore / checkpoints / raw / commitPage during internal multi-step work.
+- `source-checkpoints-reset` — Inspect and reset source checkpoints — See per-route pull positions in Studio, reset a checkpoint, and confirm the next pull starts from the beginning.
+- `http-process-compliance` — HTTP process compliance (ports / health / live) — Wire core-service, ports-manager, and api-live-view for any process that binds HTTP.
+- `author-pipeline-e2e` — Author and run a pipeline end-to-end — Define steps, execute under sandbox*, and observe runs/artifacts.
+- `ai-pipeline-fail-closed` — AI pipeline steps fail closed — Add AI steps without silent invention; keep validation and retries honest.
+- `pipeline-retry-evidence` — Retry a failed pipeline step with evidence — Operate failed attempts, retry safely, and keep artifacts for forensics.
+- `embed-studio-host` — Embed Studio in a host app — Map scope bar to HTTP headers and embed the sole product UI correctly.
+- `workflow-sibling-api` — Work with workflow sibling content via API — Treat workflow as sibling content under /api/workflow, not a separate product.
+- `intelligence-propose-install` — Intelligence propose → human install — Profile and propose metadata, then install only via deliberate human action.
+- `opx-pack-fixtures` — Package opx fixtures and acceptance harness — Build or extend an agent pack with sandbox* acceptance, goldens, and harness commands.
+- `knowx-claims-review` — Build KnowX claims with extract → associate pipeline — Install the knowx agent pack, run ingest-associate, and review NODE/EDGE claims with provenance (no live AI required).
+- `migrate-associated-star` — Migrate associated* present format to V2 — Reject associated* payloads and migrate envelopes with memorix-format tooling.
+- `troubleshoot-http-matrix` — Troubleshoot runtime HTTP failures — Use the failure matrix and escalate packet when stuck.
+- `trusted-in-process-embed` — Embed Memorix engines in a trusted host — Know when in-process packages are allowed vs remote HTTP-only clients.
+- `data-journey-evidence` — Use data-journey matrix and evidence APIs — Drive Explore/evidence UIs via /api/data-journey without inventing coverage rules.
+- `local-acceptance-sandbox` — Run local acceptance on sandbox* — Bring up the stack with opx-pack and prove the opx narrative in an isolated org.
+- `openapi-typed-client` — Orient on OpenAPI / typed clients — Find OpenAPI generation workflow and keep clients aligned with the service.
+- `studio-design-types` — Design object and content types in Studio — Change product shape in Design without shipping engine code.
+- `studio-operate-pipelines` — Operate pipelines in Studio — Run, retry, and inspect pipeline health from Operate.
+- `studio-explore-subject` — Explore a composed subject in Studio — Read composition vs relationships visually in Explore.
+- `studio-review-intelligence` — Review intelligence proposals in Studio — Accept evidence, reject bad proposals, install only deliberately.
+- `studio-stale-conflict-ui` — Resolve stale conflicts from the UI — Recognize revision conflicts and recover without losing the other writer’s work blindly.
+- `studio-scope-isolation` — Keep workspaces isolated via the scope bar — Never mix orgs/workspaces; treat scope as the product boundary.
+- `builder-acceptance-opx` — Acceptance tour on the opx narrative — Walk WI-100 / employees success path in Studio without API deep-dive.

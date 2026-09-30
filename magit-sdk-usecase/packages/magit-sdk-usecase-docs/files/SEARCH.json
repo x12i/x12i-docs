@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "product": "magit-sdk-usecase",
+  "generatedAt": "2026-08-12T18:59:30.191Z",
+  "records": [
+    {
+      "id": "memorix-embeds-magit-sdk",
+      "type": "use-case",
+      "title": "Embed Magit like Memorix",
+      "summary": "Wrap @x12i/magit in a service façade so UIs call product HTTP only — never Magit tokens or store selectors.",
+      "aliases": [],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "magit",
+        "sdk",
+        "memorix",
+        "catalog"
+      ],
+      "goals": [
+        "Wrap @x12i/magit in a service façade so UIs call product HTTP only — never Magit tokens or store selectors."
+      ],
+      "path": "use-cases/memorix-embeds-magit-sdk.md",
+      "webPath": "/use-cases#memorix-embeds-magit-sdk",
+      "prerequisites": [],
+      "related": [],
+      "packIds": [
+        "use-case/memorix-embeds-magit-sdk"
+      ]
+    },
+    {
+      "id": "01-embed-as-sdk",
+      "type": "book",
+      "title": "Embed Magit as an SDK",
+      "summary": "Why Memorix chose Magit, MagitPackService Mode A/B, channels and release sets, and hard rules so Studio never sees tokens or store selectors.",
+      "aliases": [
+        "MAGIT · SDK"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "magit",
+        "sdk",
+        "catalog",
+        "memorix",
+        "channels"
+      ],
+      "goals": [],
+      "path": "books/01-embed-as-sdk/",
+      "webPath": "/books/01-embed-as-sdk",
+      "prerequisites": [],
+      "related": [],
+      "packIds": []
+    }
+  ]
+}

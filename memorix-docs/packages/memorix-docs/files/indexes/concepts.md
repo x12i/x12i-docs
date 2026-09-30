@@ -1,0 +1,22 @@
+# concepts
+
+- `org-agent-scope` — Organization and agent scope — Scope selects which organization and agent context reads and writes apply to.
+- `agents-inheritance` — Agents and inheritance — Child agents inherit definitions; Studio shows the effective result.
+- `sources-and-memory` — Sources and Memory — Sources feed Memory; Memory holds durable product records.
+- `object-content-category` — Object type, content type, and data category — Identity, payload shape, and category are separate axes.
+- `explicit-metadata-installation` — Explicit metadata validation and installation — Validation does not install; installation requires confirmation.
+- `pack-versioning` — Pack versioning (save version ≠ install) — Magit-backed org pack snapshots and install lineage — not subject-data revisions.
+- `effective-metadata` — Effective metadata — The resolved definitions after inheritance and installation.
+- `abstracts-bindings` — Abstracts and bindings — An abstract is a virtual union projected through bindings — not stored rows.
+- `people-union` — People union — People combines employees and contractors through explicit bindings.
+- `mappings-transforms` — Mappings and transforms — Mappings describe how source shapes become Memory content.
+- `raw-records` — Raw records — Raw retains the original payload beside envelope metadata.
+- `composition` — Same-subject composition — Multiple content instances can belong to one subject when composition is explicit.
+- `relationship-definitions` — Relationship definitions — A relationship definition is metadata describing allowed links — not a stored edge on a record.
+- `relationship-references` — Stored relationship references — Records store relationship references that point at targets under a definition.
+- `traversal` — Forward and inverse traversal — Traversal follows definitions forward or inverse, optionally expanding targets.
+- `resolved-unresolved` — Resolved and unresolved relationships — Unresolved targets are retained and shown — not silently dropped.
+- `record-revisions` — Record revisions and stale-write conflicts — Writes carry an expected revision; stale writers cannot overwrite newer data.
+- `analysis-objects` — Analysis objects — Analysis captures evaluated evidence distinct from operational decisions.
+- `decisions-content` — Decisions — Decisions record chosen actions distinct from analysis content.
+- `intelligence-proposals` — Intelligence proposals — Intelligence may propose metadata or actions but never auto-installs them.

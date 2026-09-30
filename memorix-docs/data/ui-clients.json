@@ -1,0 +1,72 @@
+{
+  "clients": [
+    {
+      "id": "memorix-studio",
+      "title": "Memorix Studio",
+      "summary": "Service-oriented UI for designing, operating, and exploring Memorix.",
+      "audiences": ["builders", "developers"],
+      "baseUrl": "http://127.0.0.1:4173",
+      "screenIds": ["scope", "agents", "raw-records", "composition", "abstracts", "relationships", "workflow"],
+      "flowIds": [
+        "apply-scope",
+        "inspect-effective-metadata",
+        "load-raw",
+        "load-composition",
+        "query-abstract",
+        "traverse-relationship",
+        "handle-unresolved",
+        "handle-revision-conflict",
+        "validate-install-metadata"
+      ],
+      "screens": [
+        {
+          "id": "scope",
+          "title": "Scope selector",
+          "route": "/",
+          "purpose": "Choose organization and agent scope.",
+          "audiences": ["builders"],
+          "states": ["empty", "selected", "applied"],
+          "conceptIds": ["org-agent-scope"]
+        },
+        {
+          "id": "workflow",
+          "title": "Workflow explorer",
+          "route": "/explore/workflow",
+          "purpose": "Inspect workflow records and conflicts.",
+          "states": ["loading", "success", "conflict"],
+          "conceptIds": ["record-revisions"]
+        }
+      ],
+      "flows": [
+        {
+          "id": "apply-scope",
+          "title": "Apply scope",
+          "goal": "Lock the intended workspace.",
+          "steps": [
+            { "id": "select", "action": "Select org and agent", "expectedState": "Selected" },
+            { "id": "apply", "action": "Apply scope", "expectedState": "Applied" }
+          ]
+        },
+        {
+          "id": "handle-revision-conflict",
+          "title": "Handle revision conflict",
+          "goal": "Recover from stale write.",
+          "steps": [
+            { "id": "submit", "action": "Submit stale update", "expectedState": "conflict" },
+            { "id": "reload", "action": "Reload and retry", "expectedState": "success" }
+          ],
+          "sampleDataId": "memorix-synthetic-basic"
+        },
+        {
+          "id": "validate-install-metadata",
+          "title": "Validate and explicitly install metadata",
+          "goal": "Install only after confirmation.",
+          "steps": [
+            { "id": "validate", "action": "Validate pack", "expectedState": "valid" },
+            { "id": "confirm", "action": "Confirm install", "expectedState": "installed" }
+          ]
+        }
+      ]
+    }
+  ]
+}

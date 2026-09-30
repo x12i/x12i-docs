@@ -1,0 +1,39 @@
+{
+  "examples": [
+    {
+      "id": "topic-cluster-frontmatter",
+      "type": "config",
+      "title": "Topic cluster link fields",
+      "purpose": "Show the minimum Concept/Guide front-matter fields that wire a What-is / How-to cluster.",
+      "language": "yaml",
+      "input": "---\nid: record-revisions\ntype: concept\ntitle: Record revisions\nsummary: Revision N guards conditional writes.\nguideIds: [first-revision-safe-write]\nexampleIds: [revision-safe-write]\n---",
+      "expectedOutput": "guideIds and exampleIds resolve under docify validate; concept appears complete in docify gaps.",
+      "explanation": "Concept is the What-is hub; Guide uses conceptIds back to this id.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "conceptIds": [
+        "what-is-how-to-cluster",
+        "explicit-authoring"
+      ]
+    },
+    {
+      "id": "product-site-copy-status",
+      "type": "config",
+      "title": "copyStatus lifecycle",
+      "purpose": "Show placeholder → derived → approved (or gap) before product-site publish.",
+      "explanation": "Only approved copy is publishable; derive never invents capabilities.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "conceptIds": [
+        "product-site-copy-policy"
+      ],
+      "language": "yaml",
+      "input": "copyStatus: derived\nsource:\n  - kind: concept\n    ref: concepts/explicit-authoring",
+      "expectedOutput": "After owner approve: copyStatus: approved with approvedBy/approvedAt"
+    }
+  ]
+}

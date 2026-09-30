@@ -1,0 +1,29 @@
+{
+  "name": "@x12i/docify-theme",
+  "version": "1.3.0",
+  "description": "Shared design-system CSS for x12i docify product sites and docs readers.",
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./book.css": "./book.css",
+    "./site.css": "./site.css",
+    "./extras.css": "./extras.css"
+  },
+  "files": [
+    "tokens.css",
+    "book.css",
+    "site.css",
+    "extras.css",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/x12i/x12i-docs.git",
+    "directory": "x12i-docify/packages/docify-theme"
+  },
+  "license": "exellix-license"
+}

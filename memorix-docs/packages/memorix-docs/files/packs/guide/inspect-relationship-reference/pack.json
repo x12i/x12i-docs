@@ -1,0 +1,16 @@
+{
+  "id": "guide/inspect-relationship-reference",
+  "type": "guide",
+  "title": "Inspect a stored relationship reference",
+  "summary": "Read a relationship reference and distinguish it from the definition.",
+  "markdownPath": "guides/inspect-relationship-reference.md",
+  "files": [
+    "guides/inspect-relationship-reference.md"
+  ],
+  "related": [
+    "relationship-references",
+    "relationship-definitions",
+    "relationship-references",
+    "relationship-definitions"
+  ]
+}

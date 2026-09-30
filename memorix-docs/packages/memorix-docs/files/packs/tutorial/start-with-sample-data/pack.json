@@ -1,0 +1,13 @@
+{
+  "id": "tutorial/start-with-sample-data",
+  "type": "tutorial",
+  "title": "Start Memorix with the sample dataset",
+  "summary": "Load the synthetic dataset and confirm scope.",
+  "markdownPath": "tutorials/start-with-sample-data.md",
+  "files": [
+    "tutorials/start-with-sample-data.md"
+  ],
+  "related": [
+    "org-agent-scope"
+  ]
+}

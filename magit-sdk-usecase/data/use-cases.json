@@ -1,0 +1,39 @@
+{
+  "useCases": [
+    {
+      "id": "memorix-embeds-magit-sdk",
+      "title": "Embed Magit like Memorix",
+      "goal": "Wrap @x12i/magit in a service façade so UIs call product HTTP only — never Magit tokens or store selectors.",
+      "audiences": ["developers", "builders"],
+      "tags": ["magit", "sdk", "memorix", "catalog"],
+      "path": [
+        {
+          "bookId": "01-embed-as-sdk",
+          "audience": "developers",
+          "chapters": [
+            "the-central-mental-model",
+            "why-magit",
+            "how-memorix-embeds",
+            "mode-a-and-b",
+            "channels-and-release-sets",
+            "hard-rules",
+            "map-for-other-sdks"
+          ]
+        },
+        {
+          "bookId": "01-embed-as-sdk",
+          "audience": "builders",
+          "chapters": [
+            "the-central-mental-model",
+            "why-magit",
+            "what-studio-sees",
+            "channels-and-release-sets",
+            "hard-rules",
+            "ops-cutover"
+          ]
+        }
+      ],
+      "alsoSee": []
+    }
+  ]
+}

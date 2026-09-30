@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/extras.css">
+</head>
+<body>
+<div id="topbar-slot"></div>
+<main>
+ <div class="catalog-header">
+ <div class="kicker">start here</div>
+ <h1>Getting started</h1>
+ <p>Two short paths — then jump into use cases for task-specific reading.</p>
+ </div>
+ <div class="role-grid" style="margin-top:20px">
+ <div class="role-card" style="--tab-color:#16324f">
+ <span class="tag">Developers</span>
+ <h2>Integrator path</h2>
+ <p>Platform overview → Format → Runtime Data Client → Access Patterns. Prefer matching twin books when you need Studio depth.</p>
+ <a class="enter" href="/catalog?role=developers">Open developer catalog</a>
+ </div>
+ <div class="role-card" style="--tab-color:#1f6e5c">
+ <span class="tag">Builders</span>
+ <h2>Studio path</h2>
+ <p>Platform overview → Format (skim) → Workflow &amp; Studio. Acceptance uses sandbox* + agent ops.</p>
+ <a class="enter" href="/catalog?role=builders">Open builder catalog</a>
+ </div>
+ </div>
+ <p style="text-align:center;margin-bottom:60px">
+ <a class="btn btn-primary" href="/use-cases">Or start from a use case</a>
+ </p>
+</main>
+<footer class="site-footer" id="footer"></footer>
+<script src="/app.js"></script>
+<script>
+ loadSite().then((site) => {
+ document.title = "Getting started · " + site.brand;
+ document.getElementById("footer").innerHTML = renderSiteFooter(site);
+ document.getElementById("topbar-slot").innerHTML = renderTopbar(site.brand, site.brandAccent);
+ });
+</script>
+</body>
+</html>

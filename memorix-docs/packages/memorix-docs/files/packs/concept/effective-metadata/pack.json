@@ -1,0 +1,14 @@
+{
+  "id": "concept/effective-metadata",
+  "type": "concept",
+  "title": "Effective metadata",
+  "summary": "The resolved definitions after inheritance and installation.",
+  "markdownPath": "concepts/effective-metadata.md",
+  "files": [
+    "concepts/effective-metadata.md"
+  ],
+  "related": [
+    "org-agent-scope",
+    "pack-versioning"
+  ]
+}

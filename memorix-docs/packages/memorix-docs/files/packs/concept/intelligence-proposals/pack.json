@@ -1,0 +1,14 @@
+{
+  "id": "concept/intelligence-proposals",
+  "type": "concept",
+  "title": "Intelligence proposals",
+  "summary": "Intelligence may propose metadata or actions but never auto-installs them.",
+  "markdownPath": "concepts/intelligence-proposals.md",
+  "files": [
+    "concepts/intelligence-proposals.md"
+  ],
+  "related": [
+    "explicit-metadata-installation",
+    "pack-versioning"
+  ]
+}

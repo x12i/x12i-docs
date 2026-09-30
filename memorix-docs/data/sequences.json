@@ -1,0 +1,265 @@
+{
+  "sequences": [
+    {
+      "id": "memorix-opx-path",
+      "title": "Using Memorix in this monorepo",
+      "lead": "Tenant vs agent are separate: fresh sandbox* is the disposable org; opx is the agent pack you install inside it. Required steps make the path work; optional steps deepen it. Click a step for the exact book and chapter.",
+      "steps": [
+        {
+          "id": "docs-package",
+          "label": "Install docs for agents",
+          "summary": "Why first: agents need versioned product truth (@x12i/memorix-docs as a devDependency) before they invent paths or scrape HTML.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["1-installation-for-agents"],
+              "label": "Getting started — installation for agents"
+            },
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "builders",
+              "chapters": ["1-installation-for-agents"],
+              "label": "Getting started — installation for agents"
+            }
+          ]
+        },
+        {
+          "id": "run-stack",
+          "label": "Run the local stack",
+          "summary": "Why before scope work: node scripts/dev-stack.mjs (local-stack) turns on service + Studio + opx-source so install and data calls have a live boundary.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["4-tutorial-run-the-local-stack"],
+              "label": "Tutorial — run the local stack"
+            },
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "builders",
+              "chapters": ["4-tutorial-run-the-local-stack"],
+              "label": "Tutorial — run the local stack"
+            }
+          ]
+        },
+        {
+          "id": "scope",
+          "label": "Set scope: fresh sandbox* org + agent opx",
+          "summary": "Why before install: org = tenant isolation; agentIds = which pack vocabulary applies. Wrong scope looks like missing types. Never live customer orgs.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["2-getting-started"],
+              "label": "Getting started — scope and working loop"
+            },
+            {
+              "bookId": "00-platform-overview",
+              "audience": "builders",
+              "chapters": ["9-acceptance-workspace"],
+              "label": "Platform Overview — acceptance workspace"
+            }
+          ]
+        },
+        {
+          "id": "install-opx-pack",
+          "label": "Install the opx metadata pack",
+          "summary": "Why before data: explicit install writes vocabulary into the org metadata DB. It does not create subjects or run Memory/pipelines. Nothing auto-installs.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "11-agent-packs-and-opx",
+              "audience": "developers",
+              "chapters": ["7-install-into-a-fresh-acceptance-org"],
+              "label": "Agent Packs & OpX — install into a fresh org"
+            },
+            {
+              "bookId": "11-agent-packs-and-opx",
+              "audience": "builders",
+              "chapters": ["2-install-checklist-fresh-sandbox"],
+              "label": "Agent Packs & OpX — install checklist"
+            }
+          ]
+        },
+        {
+          "id": "first-read-write",
+          "label": "First read / write",
+          "summary": "Why next: prove the data plane with revision-safe /api/data (or Explore). No direct Mongo — mutations only through Memorix Service.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["5-tutorial-first-read-and-write"],
+              "label": "Tutorial — first read and write"
+            },
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "builders",
+              "chapters": ["5-tutorial-first-read-and-write"],
+              "label": "Tutorial — first read and write"
+            }
+          ]
+        },
+        {
+          "id": "metadata-abstracts",
+          "label": "Metadata & abstracts",
+          "summary": "Why: side A vocabulary (agents, OT/CT, People abstracts) drives every address. Abstract writes reverse-map to one concrete record.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["6-tutorial-metadata-and-abstracts"],
+              "label": "Tutorial — metadata and abstracts"
+            },
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "builders",
+              "chapters": ["6-tutorial-metadata-and-abstracts"],
+              "label": "Tutorial — metadata and abstracts"
+            }
+          ]
+        },
+        {
+          "id": "memory-pipeline",
+          "label": "Memory → pipeline",
+          "summary": "Why after vocabulary: land exact source material in Memory, then promote via an explicit pipeline. Raw never auto-promotes.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["7-tutorial-memory-to-pipeline"],
+              "label": "Tutorial — memory to pipeline"
+            },
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "builders",
+              "chapters": ["7-tutorial-memory-to-pipeline"],
+              "label": "Tutorial — memory to pipeline"
+            }
+          ]
+        },
+        {
+          "id": "relationships",
+          "label": "Relationships",
+          "summary": "Why last in the core loop: materialize four-field navigation links between existing subjects — never copied neighbor payloads.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["8-tutorial-relationships"],
+              "label": "Tutorial — relationships"
+            },
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "builders",
+              "chapters": ["8-tutorial-relationships"],
+              "label": "Tutorial — relationships"
+            }
+          ]
+        },
+        {
+          "id": "author-pipeline",
+          "label": "Best practice: three sides + authoring order",
+          "summary": "Why this order: A vocabulary → B services (only if needed) → C Memory/pipeline. Every step must reference something that already exists.",
+          "required": false,
+          "links": [
+            {
+              "bookId": "14-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["3-best-practice-three-sides-and-authoring-order"],
+              "label": "Best practice — three sides and authoring order"
+            },
+            {
+              "bookId": "08-pipelines",
+              "audience": "builders",
+              "chapters": ["3-what-you-author-without-drowning-in-fields"],
+              "label": "Pipelines — what you author"
+            }
+          ]
+        },
+        {
+          "id": "author-new-agent",
+          "label": "Author a new agent pack (phased)",
+          "summary": "Why optional depth: when opx is not enough, add a child or domain agent in phases — types first, services only if needed, pipeline last — then install on fresh sandbox*.",
+          "required": false,
+          "links": [
+            {
+              "bookId": "11-agent-packs-and-opx",
+              "audience": "developers",
+              "chapters": ["4-author-a-new-agent-pack-phased"],
+              "label": "Agent Packs & OpX — author a new agent pack"
+            },
+            {
+              "bookId": "11-agent-packs-and-opx",
+              "audience": "builders",
+              "chapters": ["4-author-a-new-agent-pack-phased"],
+              "label": "Agent Packs & OpX — author a new agent pack"
+            }
+          ]
+        },
+        {
+          "id": "complete-ops",
+          "label": "Complete opx E2E drill",
+          "summary": "Why deepen: the 25-step acceptance drill proves source → Memory → promotion → relationships → enrichment → retry → artifacts on sandbox*.",
+          "required": false,
+          "links": [
+            {
+              "bookId": "08-pipelines",
+              "audience": "developers",
+              "chapters": ["13-complete-opx-tutorial"],
+              "label": "Pipelines — complete opx tutorial"
+            },
+            {
+              "bookId": "08-pipelines",
+              "audience": "builders",
+              "chapters": ["8-short-opx-tour-success-path"],
+              "label": "Pipelines — short opx tour"
+            }
+          ]
+        },
+        {
+          "id": "intelligence-review",
+          "label": "Review intelligence proposals",
+          "summary": "Why last: Intelligence profiles and proposes — a human installs. Never expect auto-install.",
+          "required": false,
+          "links": [
+            {
+              "bookId": "10-intelligence",
+              "audience": "developers",
+              "chapters": ["4-human-install-the-only-write-path"],
+              "label": "Intelligence — human install"
+            },
+            {
+              "bookId": "10-intelligence",
+              "audience": "builders",
+              "chapters": ["3-review-reject-install-checklist"],
+              "label": "Intelligence — review checklist"
+            }
+          ]
+        },
+        {
+          "id": "knowx-review",
+          "label": "KnowX claims & review",
+          "summary": "Why optional: knowledge claims as content with mandatory provenance; accept/reject via review siblings.",
+          "required": false,
+          "links": [
+            {
+              "bookId": "12-knowx",
+              "audience": "developers",
+              "chapters": ["human-review-siblings"],
+              "label": "KnowX — human review via siblings"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

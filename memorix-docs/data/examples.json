@@ -1,0 +1,217 @@
+{
+  "examples": [
+    {
+      "id": "memorix-record-envelope",
+      "type": "record",
+      "title": "memorix-record/2 envelope",
+      "purpose": "Show identity, revision, and content envelope fields.",
+      "explanation": "Envelope metadata is distinct from product payload.",
+      "audiences": [
+        "developers"
+      ],
+      "datasetId": "memorix-synthetic-basic",
+      "conceptIds": [
+        "raw-records",
+        "record-revisions"
+      ]
+    },
+    {
+      "id": "revision-safe-write",
+      "type": "api",
+      "title": "Revision-safe write",
+      "purpose": "Write with expected revision.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "record-revisions"
+      ],
+      "operationIds": [
+        "patch-record"
+      ]
+    },
+    {
+      "id": "revision-conflict-response",
+      "type": "error",
+      "title": "Revision conflict response and retry",
+      "purpose": "Show conflict payload and retry input.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "record-revisions"
+      ]
+    },
+    {
+      "id": "raw-vs-composed",
+      "type": "api",
+      "title": "Raw versus composed subject responses",
+      "purpose": "Compare fidelity of raw and composition.",
+      "conceptIds": [
+        "raw-records",
+        "composition"
+      ]
+    },
+    {
+      "id": "people-abstract-query",
+      "type": "api",
+      "title": "People abstract query/result",
+      "purpose": "Demonstrate union projection.",
+      "conceptIds": [
+        "people-union"
+      ]
+    },
+    {
+      "id": "relationship-def-and-ref",
+      "type": "record",
+      "title": "Relationship definition and stored reference",
+      "purpose": "Contrast metadata definition with stored ref.",
+      "conceptIds": [
+        "relationship-definitions",
+        "relationship-references"
+      ]
+    },
+    {
+      "id": "traversal-resolved-unresolved",
+      "type": "api",
+      "title": "Forward/inverse traversal with resolved and unresolved targets",
+      "purpose": "Show both target states.",
+      "conceptIds": [
+        "traversal",
+        "resolved-unresolved"
+      ]
+    },
+    {
+      "id": "metadata-pack-install",
+      "type": "ui",
+      "title": "Metadata-pack validation and explicit installation",
+      "purpose": "Evidence that validate ≠ install.",
+      "conceptIds": [
+        "explicit-metadata-installation"
+      ]
+    },
+    {
+      "id": "analysis-decision-records",
+      "type": "record",
+      "title": "Analysis and decision records",
+      "purpose": "Keep analysis and decision content types distinct.",
+      "conceptIds": [
+        "analysis-objects",
+        "decisions-content"
+      ]
+    },
+    {
+      "id": "org-agent-scope-selection",
+      "type": "ui",
+      "title": "Scope selection before session work",
+      "purpose": "Show that org and agent must be chosen before reads/writes.",
+      "explanation": "Scope is a workspace lock.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "conceptIds": [
+        "org-agent-scope"
+      ]
+    },
+    {
+      "id": "agent-inheritance-chain",
+      "type": "config",
+      "title": "Agent parent chain (oldest-first)",
+      "purpose": "Illustrate inherited definitions resolving into effective metadata.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "agents-inheritance",
+        "effective-metadata"
+      ]
+    },
+    {
+      "id": "source-to-memory-flow",
+      "type": "before-after",
+      "title": "Source payload becomes Memory record",
+      "purpose": "Contrast ingest input with durable Memory identity.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "sources-and-memory"
+      ]
+    },
+    {
+      "id": "object-content-category-axes",
+      "type": "record",
+      "title": "Three identity axes on one subject",
+      "purpose": "Show objectType × contentType × category kept separate.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "object-content-category"
+      ]
+    },
+    {
+      "id": "pack-version-save-not-install",
+      "type": "cli",
+      "title": "Save pack version without install",
+      "purpose": "Evidence that save version does not change effective metadata.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "conceptIds": [
+        "pack-versioning"
+      ]
+    },
+    {
+      "id": "effective-metadata-view",
+      "type": "ui",
+      "title": "Effective metadata view",
+      "purpose": "Show resolved definitions used at runtime.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "conceptIds": [
+        "effective-metadata"
+      ]
+    },
+    {
+      "id": "abstract-binding-config",
+      "type": "config",
+      "title": "Abstract binding to content types",
+      "purpose": "Bind source content into an abstract projection.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "abstracts-bindings"
+      ]
+    },
+    {
+      "id": "mapping-transform-sample",
+      "type": "mapping",
+      "title": "Mapping transform sample",
+      "purpose": "Map fields from source content shape to target.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "mappings-transforms"
+      ]
+    },
+    {
+      "id": "intelligence-proposal-review",
+      "type": "ui",
+      "title": "Intelligence proposal review (no auto-install)",
+      "purpose": "Show proposal review without changing live metadata.",
+      "audiences": [
+        "builders"
+      ],
+      "conceptIds": [
+        "intelligence-proposals"
+      ]
+    }
+  ]
+}

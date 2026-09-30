@@ -1,0 +1,64 @@
+{
+  "useCases": [
+    {
+      "id": "install-opx-pack",
+      "title": "Install the OpX pack",
+      "goal": "Explicitly install packId opx into a fresh sandbox* org with agentIds [\"opx\"].",
+      "audiences": ["developers", "builders"],
+      "tags": ["opx", "install", "metadata"],
+      "path": [
+        {
+          "bookId": "00-opx-agent-pack",
+          "audience": "developers",
+          "chapters": ["d-install-and-sandbox-run", "the-central-mental-model"]
+        }
+      ],
+      "alsoSee": []
+    },
+    {
+      "id": "wire-opx-source",
+      "title": "Wire opx-source",
+      "goal": "Serve fixtures on the zone port and pull via Memory with credentialRef / connectorRef.",
+      "audiences": ["developers"],
+      "tags": ["opx", "source", "memory"],
+      "path": [
+        {
+          "bookId": "00-opx-agent-pack",
+          "audience": "developers",
+          "chapters": ["b-opx-source", "a-vocabulary", "c-harness"]
+        }
+      ],
+      "alsoSee": []
+    },
+    {
+      "id": "run-opx-harness",
+      "title": "Run the OpX harness",
+      "goal": "Bring opx-source up, reset, accept, and tear down with memorix-opx-harness.",
+      "audiences": ["developers", "builders"],
+      "tags": ["opx", "harness", "acceptance"],
+      "path": [
+        {
+          "bookId": "00-opx-agent-pack",
+          "audience": "developers",
+          "chapters": ["c-harness", "d-install-and-sandbox-run"]
+        }
+      ],
+      "alsoSee": []
+    },
+    {
+      "id": "validate-opx-goldens",
+      "title": "Validate OpX V2 goldens",
+      "goal": "Keep examples/v2 memorix-record/2 shapes valid before claiming pack acceptance.",
+      "audiences": ["developers"],
+      "tags": ["opx", "format", "goldens"],
+      "path": [
+        {
+          "bookId": "00-opx-agent-pack",
+          "audience": "developers",
+          "chapters": ["e-v2-goldens", "a-vocabulary"]
+        }
+      ],
+      "alsoSee": []
+    }
+  ]
+}

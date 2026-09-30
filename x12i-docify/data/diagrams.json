@@ -1,0 +1,65 @@
+{
+  "diagrams": [
+    {
+      "id": "docify-dual-audience",
+      "type": "flow",
+      "title": "One library, two consumption surfaces",
+      "summary": "Explicitly authored content becomes a human website and an agent knowledge package.",
+      "why": "Humans and agents share one source model without forked facts.",
+      "direction": "left-to-right",
+      "howToRead": "Follow arrows from authored sources to human and agent outputs.",
+      "textAlternative": "Authors write books, concepts, guides, diagrams, and data files. Docify validates and builds a website for humans and Markdown indexes, packs, and an SDK for agents.",
+      "keyTakeaways": [
+        "Authors own product truth",
+        "Docify never scans the product repository",
+        "Open Markdown is the agent baseline"
+      ],
+      "nodes": [
+        {
+          "id": "authors",
+          "label": "Authors",
+          "description": "Humans or agents write explicit knowledge",
+          "conceptId": "explicit-authoring"
+        },
+        {
+          "id": "validate",
+          "label": "Validate",
+          "description": "Schemas, links, a11y metadata"
+        },
+        {
+          "id": "web",
+          "label": "Website",
+          "description": "Human consumption"
+        },
+        {
+          "id": "agent",
+          "label": "Agent package",
+          "description": "INDEX, SEARCH, Markdown, SDK",
+          "conceptId": "open-markdown"
+        }
+      ],
+      "edges": [
+        {
+          "from": "authors",
+          "to": "validate",
+          "label": "declare",
+          "description": "Only declared inputs are processed"
+        },
+        {
+          "from": "validate",
+          "to": "web",
+          "label": "render"
+        },
+        {
+          "from": "validate",
+          "to": "agent",
+          "label": "pack"
+        }
+      ],
+      "audiences": ["developers", "builders"],
+      "related": ["explicit-authoring", "open-markdown"],
+      "tags": ["platform"],
+      "mermaid": "flowchart LR\n  authors[Authors] --> validate[Validate]\n  validate --> web[Website]\n  validate --> agent[Agent package]\n"
+    }
+  ]
+}

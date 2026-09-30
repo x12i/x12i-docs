@@ -1,0 +1,14 @@
+{
+  "id": "concept/object-content-category",
+  "type": "concept",
+  "title": "Object type, content type, and data category",
+  "summary": "Identity, payload shape, and category are separate axes.",
+  "markdownPath": "concepts/object-content-category.md",
+  "files": [
+    "concepts/object-content-category.md"
+  ],
+  "related": [
+    "raw-records",
+    "composition"
+  ]
+}

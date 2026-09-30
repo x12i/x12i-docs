@@ -1,0 +1,24 @@
+{
+  "name": "magit-sdk-usecase-workspace",
+  "private": true,
+  "type": "module",
+  "description": "Magit SDK use-case Docify — Memorix as the reference Magit embedder (sdk-usecase.magit.x12i.com).",
+  "scripts": {
+    "docs": "node scripts/docs.mjs",
+    "docs:serve": "node scripts/docs.mjs --no-open",
+    "docs:rebuild": "node scripts/docs.mjs --rebuild",
+    "build:platform": "npm run build --prefix ../x12i-docify",
+    "build:bundle": "node scripts/build-bundle.mjs",
+    "build:knowledge": "node scripts/build-knowledge.mjs && npm run build --prefix packages/magit-sdk-usecase-docs",
+    "build": "npm run build:platform && DOCIFY_PDF=0 npm run build:bundle && npm run build:knowledge",
+    "build:product-site": "DOCIFY_PLANTUML_STUB=1 node ../x12i-docify/packages/docify/dist/cli.js build product-site .",
+    "product-site": "DOCIFY_PLANTUML_STUB=1 node ../x12i-docify/packages/docify/dist/cli.js serve product-site .",
+    "product-site:derive": "node ../x12i-docify/packages/docify/dist/cli.js product-site derive .",
+    "product-site:review": "node ../x12i-docify/packages/docify/dist/cli.js product-site review .",
+    "product-site:approve": "node ../x12i-docify/packages/docify/dist/cli.js product-site approve . --all --by memorix-platform",
+    "product-site:publish": "node scripts/publish-product-site.mjs",
+    "product-site:publish:preview": "node scripts/publish-product-site.mjs deploy --preview",
+    "product-site:publish:status": "node scripts/publish-product-site.mjs status",
+    "test": "npm test --prefix packages/magit-sdk-usecase-docs"
+  }
+}

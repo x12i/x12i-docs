@@ -1,0 +1,11 @@
+{
+  "id": "scenario/pack-valid-not-installed",
+  "type": "scenario",
+  "title": "A metadata pack is valid but not installed",
+  "summary": "Validation succeeded; runtime still on previous effective metadata.",
+  "markdownPath": "scenarios/pack-valid-not-installed.md",
+  "files": [
+    "scenarios/pack-valid-not-installed.md"
+  ],
+  "related": []
+}

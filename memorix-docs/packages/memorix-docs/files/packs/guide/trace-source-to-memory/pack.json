@@ -1,0 +1,16 @@
+{
+  "id": "guide/trace-source-to-memory",
+  "type": "guide",
+  "title": "Trace content from a Source into Memory",
+  "summary": "Follow ingest from Source validation into a durable Memory record.",
+  "markdownPath": "guides/trace-source-to-memory.md",
+  "files": [
+    "guides/trace-source-to-memory.md"
+  ],
+  "related": [
+    "sources-and-memory",
+    "raw-records",
+    "sources-and-memory",
+    "raw-records"
+  ]
+}

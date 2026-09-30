@@ -1,0 +1,2255 @@
+{
+  "version": 1,
+  "product": "memorix",
+  "site": "https://docs.memorix.x12i.com",
+  "knowledgePackage": "@x12i/memorix-docs",
+  "packageVersion": "1.3.0",
+  "generatedAt": "2026-08-12T19:00:41.550Z",
+  "platformVersion": "1.7.0",
+  "roles": [
+    "developers",
+    "builders"
+  ],
+  "books": [
+    {
+      "id": "00-platform-overview",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/00-platform-overview/developers.md",
+        "builders": "downloads/books/00-platform-overview/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/00-platform-overview/developers.chapters.json",
+        "builders": "downloads/books/00-platform-overview/builders.chapters.json"
+      }
+    },
+    {
+      "id": "01-format-for-dummies",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/01-format-for-dummies/developers.md",
+        "builders": "downloads/books/01-format-for-dummies/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/01-format-for-dummies/developers.chapters.json",
+        "builders": "downloads/books/01-format-for-dummies/builders.chapters.json"
+      }
+    },
+    {
+      "id": "02-runtime-data-client",
+      "audiences": [
+        "developers"
+      ],
+      "md": {
+        "developers": "downloads/books/02-runtime-data-client/developers.md"
+      },
+      "pdf": {
+        "developers": null
+      },
+      "chapters": {
+        "developers": "downloads/books/02-runtime-data-client/developers.chapters.json"
+      }
+    },
+    {
+      "id": "03-lists-queries-pagination",
+      "audiences": [
+        "developers"
+      ],
+      "md": {
+        "developers": "downloads/books/03-lists-queries-pagination/developers.md"
+      },
+      "pdf": {
+        "developers": null
+      },
+      "chapters": {
+        "developers": "downloads/books/03-lists-queries-pagination/developers.chapters.json"
+      }
+    },
+    {
+      "id": "04-data-access-patterns",
+      "audiences": [
+        "developers"
+      ],
+      "md": {
+        "developers": "downloads/books/04-data-access-patterns/developers.md"
+      },
+      "pdf": {
+        "developers": null
+      },
+      "chapters": {
+        "developers": "downloads/books/04-data-access-patterns/developers.chapters.json"
+      }
+    },
+    {
+      "id": "05-metadata-agents-abstracts",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/05-metadata-agents-abstracts/developers.md",
+        "builders": "downloads/books/05-metadata-agents-abstracts/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/05-metadata-agents-abstracts/developers.chapters.json",
+        "builders": "downloads/books/05-metadata-agents-abstracts/builders.chapters.json"
+      }
+    },
+    {
+      "id": "06-relationships-and-memory",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/06-relationships-and-memory/developers.md",
+        "builders": "downloads/books/06-relationships-and-memory/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/06-relationships-and-memory/developers.chapters.json",
+        "builders": "downloads/books/06-relationships-and-memory/builders.chapters.json"
+      }
+    },
+    {
+      "id": "07-services",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/07-services/developers.md",
+        "builders": "downloads/books/07-services/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/07-services/developers.chapters.json",
+        "builders": "downloads/books/07-services/builders.chapters.json"
+      }
+    },
+    {
+      "id": "08-pipelines",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/08-pipelines/developers.md",
+        "builders": "downloads/books/08-pipelines/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/08-pipelines/developers.chapters.json",
+        "builders": "downloads/books/08-pipelines/builders.chapters.json"
+      }
+    },
+    {
+      "id": "09-workflow-and-studio",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/09-workflow-and-studio/developers.md",
+        "builders": "downloads/books/09-workflow-and-studio/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/09-workflow-and-studio/developers.chapters.json",
+        "builders": "downloads/books/09-workflow-and-studio/builders.chapters.json"
+      }
+    },
+    {
+      "id": "10-intelligence",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/10-intelligence/developers.md",
+        "builders": "downloads/books/10-intelligence/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/10-intelligence/developers.chapters.json",
+        "builders": "downloads/books/10-intelligence/builders.chapters.json"
+      }
+    },
+    {
+      "id": "11-agent-packs-and-opx",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/11-agent-packs-and-opx/developers.md",
+        "builders": "downloads/books/11-agent-packs-and-opx/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/11-agent-packs-and-opx/developers.chapters.json",
+        "builders": "downloads/books/11-agent-packs-and-opx/builders.chapters.json"
+      }
+    },
+    {
+      "id": "12-knowx",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/12-knowx/developers.md",
+        "builders": "downloads/books/12-knowx/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/12-knowx/developers.chapters.json",
+        "builders": "downloads/books/12-knowx/builders.chapters.json"
+      }
+    },
+    {
+      "id": "13-migration-troubleshooting",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/13-migration-troubleshooting/developers.md",
+        "builders": "downloads/books/13-migration-troubleshooting/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/13-migration-troubleshooting/developers.chapters.json",
+        "builders": "downloads/books/13-migration-troubleshooting/builders.chapters.json"
+      }
+    },
+    {
+      "id": "14-getting-started-and-tutorials",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/14-getting-started-and-tutorials/developers.md",
+        "builders": "downloads/books/14-getting-started-and-tutorials/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/14-getting-started-and-tutorials/developers.chapters.json",
+        "builders": "downloads/books/14-getting-started-and-tutorials/builders.chapters.json"
+      }
+    },
+    {
+      "id": "15-connector-framework",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/15-connector-framework/developers.md",
+        "builders": "downloads/books/15-connector-framework/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/15-connector-framework/developers.chapters.json",
+        "builders": "downloads/books/15-connector-framework/builders.chapters.json"
+      }
+    }
+  ],
+  "useCases": [
+    {
+      "id": "start-from-zero",
+      "title": "Start Memorix from zero",
+      "md": "downloads/use-cases/start-from-zero.md",
+      "path": [
+        {
+          "bookId": "14-getting-started-and-tutorials",
+          "audience": "developers",
+          "chapters": [
+            "1-installation-for-agents",
+            "2-getting-started",
+            "3-best-practice-three-sides-and-authoring-order",
+            "4-tutorial-run-the-local-stack",
+            "5-tutorial-first-read-and-write"
+          ]
+        },
+        {
+          "bookId": "14-getting-started-and-tutorials",
+          "audience": "builders",
+          "chapters": [
+            "1-installation-for-agents",
+            "2-getting-started",
+            "3-best-practice-three-sides-and-authoring-order",
+            "4-tutorial-run-the-local-stack",
+            "7-tutorial-memory-to-pipeline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "orient-platform",
+      "title": "Orient on Memorix",
+      "md": "downloads/use-cases/orient-platform.md",
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": [
+            "the-central-mental-model",
+            "2-architecture",
+            "8-hard-product-rules-integrator-checklist",
+            "10-decision-tree-which-ebook-next"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "learn-record-envelope",
+      "title": "Learn the memorix-record/2 envelope",
+      "md": "downloads/use-cases/learn-record-envelope.md",
+      "path": [
+        {
+          "bookId": "01-format-for-dummies",
+          "audience": "developers",
+          "chapters": [
+            "2-anatomy-of-memorix-record-2",
+            "4-object-type-content-type-and-data-category",
+            "9-composition-same-subject-different-content",
+            "10-discriminated-content-instances",
+            "12-relationships-are-not-record-content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "client-first-read-write",
+      "title": "Product backend first safe read/write",
+      "md": "downloads/use-cases/client-first-read-write.md",
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "2-connection-and-scope",
+            "4-exact-content-reads",
+            "6-explicit-composition",
+            "9-concrete-writes",
+            "10-patch-language"
+          ]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": [
+            "2-master-decision-matrix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "choose-access-method",
+      "title": "Choose the right access method",
+      "md": "downloads/use-cases/choose-access-method.md",
+      "path": [
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": [
+            "2-master-decision-matrix",
+            "5-exact-read-versus-list",
+            "25-decision-tree"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lists-cursors-pagination",
+      "title": "List, filter, and paginate correctly",
+      "md": "downloads/use-cases/lists-cursors-pagination.md",
+      "path": [
+        {
+          "bookId": "03-lists-queries-pagination",
+          "audience": "developers",
+          "chapters": [
+            "3-common-list-response-pageinfo-contract",
+            "8-cursor-contract",
+            "9-pagination-guarantees",
+            "21-client-side-iteration-patterns"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compose-for-ui",
+      "title": "Compose a subject for a UI view",
+      "md": "downloads/use-cases/compose-for-ui.md",
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "6-explicit-composition"
+          ]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": [
+            "6-composition-versus-multiple-gets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "abstract-people-list",
+      "title": "Multi-type abstract list (People)",
+      "md": "downloads/use-cases/abstract-people-list.md",
+      "path": [
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "5-abstracts-virtual-unions-only",
+            "7-views-writes-and-the-client-effective-metadata-pattern"
+          ]
+        },
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "7-abstract-reads",
+            "12-abstract-writes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metadata-before-write",
+      "title": "Discover effective metadata before writing",
+      "md": "downloads/use-cases/metadata-before-write.md",
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "3-metadata-discovery-for-runtime-clients"
+          ]
+        },
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "7-views-writes-and-the-client-effective-metadata-pattern",
+            "9-install-and-publish-never-auto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "revision-stale-conflicts",
+      "title": "Handle revision / stale conflicts",
+      "md": "downloads/use-cases/revision-stale-conflicts.md",
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "10-patch-language",
+            "18-error-catalog-client-facing"
+          ]
+        },
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "developers",
+          "chapters": [
+            "4-failure-matrix-runtime-http"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "discriminated-content-writes",
+      "title": "Write analysis / decision / narrative content",
+      "md": "downloads/use-cases/discriminated-content-writes.md",
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "11-discriminated-content-writes"
+          ]
+        },
+        {
+          "bookId": "01-format-for-dummies",
+          "audience": "developers",
+          "chapters": [
+            "10-discriminated-content-instances"
+          ]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": [
+            "15-workflow-analysis-and-decision-content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "memory-hourly-ingest",
+      "title": "Ingest an external system on a schedule",
+      "md": "downloads/use-cases/memory-hourly-ingest.md",
+      "path": [
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": [
+            "2-memory-exact-source-landing"
+          ]
+        },
+        {
+          "bookId": "08-pipelines",
+          "audience": "developers",
+          "chapters": [
+            "1-pipeline-definition",
+            "13-complete-opx-tutorial"
+          ]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": [
+            "13-memory-as-the-preferred-ingestion-mechanism"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "implement-memorix-connector",
+      "title": "Implement a Memorix connector",
+      "md": "downloads/use-cases/implement-memorix-connector.md",
+      "path": [
+        {
+          "bookId": "15-connector-framework",
+          "audience": "developers",
+          "chapters": [
+            "the-central-mental-model",
+            "1-packages-and-install",
+            "2-protocol-and-defineconnector",
+            "3-streams-workflow-collectstream",
+            "8-must-and-must-not"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "certify-connector-aps",
+      "title": "Certify a connector against API Simulator",
+      "md": "downloads/use-cases/certify-connector-aps.md",
+      "path": [
+        {
+          "bookId": "15-connector-framework",
+          "audience": "developers",
+          "chapters": [
+            "6-reference-connectors",
+            "7-aps-certification"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "enable-studio-simulation",
+      "title": "Enable Studio simulation via API Simulator",
+      "md": "downloads/use-cases/enable-studio-simulation.md",
+      "path": [
+        {
+          "bookId": "15-connector-framework",
+          "audience": "developers",
+          "chapters": [
+            "7-aps-certification",
+            "10-studio-simulation-via-aps"
+          ]
+        },
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": [
+            "15-simulation-mode-for-services"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "operate-connector-source",
+      "title": "Operate a connector-backed source in Studio",
+      "md": "downloads/use-cases/operate-connector-source.md",
+      "path": [
+        {
+          "bookId": "15-connector-framework",
+          "audience": "builders",
+          "chapters": [
+            "the-central-idea",
+            "2-sources-streams-and-pulls",
+            "3-credentials-without-secrets-in-source-defs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-field-links",
+      "title": "Link subjects with four-field relationships",
+      "md": "downloads/use-cases/four-field-links.md",
+      "path": [
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": [
+            "3-relationships-four-field-links-only",
+            "5-reads-virtual-expansion",
+            "9-hard-rules-relationships-memory"
+          ]
+        },
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "8-relationship-reads",
+            "15-relationship-mutation-boundary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "relationship-rebuild-verify",
+      "title": "Rebuild and verify relationship links",
+      "md": "downloads/use-cases/relationship-rebuild-verify.md",
+      "path": [
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": [
+            "4-engine-lifecycle-discover-verify-rebuild-cleanup",
+            "6-opx-narrative-walkthrough"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "install-metadata-pack",
+      "title": "Author and install a metadata pack",
+      "md": "downloads/use-cases/install-metadata-pack.md",
+      "path": [
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "2-pack-shape-memorix-metadata-1",
+            "3-agents-and-inheritance",
+            "9-install-and-publish-never-auto",
+            "11-hard-rules-for-metadata-authors"
+          ]
+        },
+        {
+          "bookId": "14-getting-started-and-tutorials",
+          "audience": "developers",
+          "chapters": [
+            "2-getting-started"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "save-and-install-pack-version",
+      "title": "Save a pack version then install with lineage",
+      "md": "downloads/use-cases/save-and-install-pack-version.md",
+      "path": [
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "1-packages-and-http-surface",
+            "9-install-and-publish-never-auto",
+            "11-hard-rules-for-metadata-authors"
+          ]
+        },
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "builders",
+          "chapters": [
+            "3-builder-workflow-ops"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "author-new-agent-pack",
+      "title": "Author a new agent pack (phased)",
+      "md": "downloads/use-cases/author-new-agent-pack.md",
+      "path": [
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "developers",
+          "chapters": [
+            "4-author-a-new-agent-pack-phased",
+            "7-install-into-a-fresh-acceptance-org",
+            "8-child-agents-and-inheritance"
+          ]
+        },
+        {
+          "bookId": "14-getting-started-and-tutorials",
+          "audience": "developers",
+          "chapters": [
+            "3-best-practice-three-sides-and-authoring-order"
+          ]
+        },
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "builders",
+          "chapters": [
+            "4-author-a-new-agent-pack-phased",
+            "2-install-checklist-fresh-sandbox"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "custom-kind-descriptors",
+      "title": "Store custom UI kind descriptors",
+      "md": "downloads/use-cases/custom-kind-descriptors.md",
+      "path": [
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "8-built-in-vs-custom-kinds"
+          ]
+        },
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "developers",
+          "chapters": [
+            "5-custom-kinds-in-a-pack"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "build-callable-service",
+      "title": "Build a service Memorix pipelines invoke",
+      "md": "downloads/use-cases/build-callable-service.md",
+      "path": [
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": [
+            "1-do-i-need-a-service",
+            "2-one-model-roles-catalog",
+            "3-define-the-service",
+            "4-implement-the-handler",
+            "7-invoke-from-a-pipeline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bi-dir-callable-service",
+      "title": "Build a bi-directional called service",
+      "md": "downloads/use-cases/bi-dir-callable-service.md",
+      "path": [
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": [
+            "4-implement-the-handler",
+            "6-bind-and-deploy",
+            "7-invoke-from-a-pipeline"
+          ]
+        },
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "2-connection-and-scope"
+          ]
+        },
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": [
+            "2-memory-exact-source-landing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "source-checkpoints-reset",
+      "title": "Inspect and reset source checkpoints",
+      "md": "downloads/use-cases/source-checkpoints-reset.md",
+      "path": [
+        {
+          "bookId": "06-relationships-and-memory",
+          "audience": "developers",
+          "chapters": [
+            "2-memory-exact-source-landing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "http-process-compliance",
+      "title": "HTTP process compliance (ports / health / live)",
+      "md": "downloads/use-cases/http-process-compliance.md",
+      "path": [
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": [
+            "14-reference",
+            "6-bind-and-deploy"
+          ]
+        },
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": [
+            "7-local-stack-quick-start"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "author-pipeline-e2e",
+      "title": "Author and run a pipeline end-to-end",
+      "md": "downloads/use-cases/author-pipeline-e2e.md",
+      "path": [
+        {
+          "bookId": "08-pipelines",
+          "audience": "developers",
+          "chapters": [
+            "1-pipeline-definition",
+            "2-execution-model",
+            "4-step-types-one-by-one",
+            "13-complete-opx-tutorial"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-pipeline-fail-closed",
+      "title": "AI pipeline steps fail closed",
+      "md": "downloads/use-cases/ai-pipeline-fail-closed.md",
+      "path": [
+        {
+          "bookId": "08-pipelines",
+          "audience": "developers",
+          "chapters": [
+            "8-ai-pipelines",
+            "11-errors-catalog"
+          ]
+        },
+        {
+          "bookId": "07-services",
+          "audience": "developers",
+          "chapters": [
+            "9-secrets-validation-reliability"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pipeline-retry-evidence",
+      "title": "Retry a failed pipeline step with evidence",
+      "md": "downloads/use-cases/pipeline-retry-evidence.md",
+      "path": [
+        {
+          "bookId": "08-pipelines",
+          "audience": "developers",
+          "chapters": [
+            "10-operations",
+            "11-errors-catalog",
+            "14-antipatterns-and-troubleshooting"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "embed-studio-host",
+      "title": "Embed Studio in a host app",
+      "md": "downloads/use-cases/embed-studio-host.md",
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "developers",
+          "chapters": [
+            "1-studio-constraint-service-only-ui",
+            "3-scope-bar-http-headers",
+            "7-embedding-guidance-for-host-apps"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "workflow-sibling-api",
+      "title": "Work with workflow sibling content via API",
+      "md": "downloads/use-cases/workflow-sibling-api.md",
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "developers",
+          "chapters": [
+            "4-workflow-is-sibling-content",
+            "5-workflow-http-api-workflow"
+          ]
+        },
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "16-workflow-clients"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intelligence-propose-install",
+      "title": "Intelligence propose → human install",
+      "md": "downloads/use-cases/intelligence-propose-install.md",
+      "path": [
+        {
+          "bookId": "10-intelligence",
+          "audience": "developers",
+          "chapters": [
+            "2-deterministic-profile-first",
+            "3-propose-from-evidence",
+            "4-human-install-the-only-write-path",
+            "15-anti-patterns"
+          ]
+        },
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "developers",
+          "chapters": [
+            "9-install-and-publish-never-auto"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opx-pack-fixtures",
+      "title": "Package opx fixtures and acceptance harness",
+      "md": "downloads/use-cases/opx-pack-fixtures.md",
+      "path": [
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "developers",
+          "chapters": [
+            "2-pack-layout",
+            "3-harness-up-down-reset-accept",
+            "7-install-into-a-fresh-acceptance-org",
+            "6-golden-v2-validation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "knowx-claims-review",
+      "title": "Build KnowX claims with extract → associate pipeline",
+      "md": "downloads/use-cases/knowx-claims-review.md",
+      "path": [
+        {
+          "bookId": "12-knowx",
+          "audience": "developers",
+          "chapters": [
+            "a-vocabulary",
+            "b-service-specs-memorix-contracts",
+            "c-pipeline-knowx-ingest-associate",
+            "d-install-and-sandbox-run",
+            "human-review-siblings"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "migrate-associated-star",
+      "title": "Migrate associated* present format to V2",
+      "md": "downloads/use-cases/migrate-associated-star.md",
+      "path": [
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "developers",
+          "chapters": [
+            "1-present-memorix-record-2",
+            "2-associated-rejection-what-v2-forbids",
+            "12-associated-migration-table-detail",
+            "14-sample-migrate-cli-session"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "troubleshoot-http-matrix",
+      "title": "Troubleshoot runtime HTTP failures",
+      "md": "downloads/use-cases/troubleshoot-http-matrix.md",
+      "path": [
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "developers",
+          "chapters": [
+            "4-failure-matrix-runtime-http",
+            "11-escalate-packet-for-humans-builders",
+            "13-end-to-end-repair-playbooks"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trusted-in-process-embed",
+      "title": "Embed Memorix engines in a trusted host",
+      "md": "downloads/use-cases/trusted-in-process-embed.md",
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": [
+            "5-packages-when-to-use-what",
+            "8-hard-product-rules-integrator-checklist"
+          ]
+        },
+        {
+          "bookId": "10-intelligence",
+          "audience": "developers",
+          "chapters": [
+            "12-in-process-vs-http"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-journey-evidence",
+      "title": "Use data-journey matrix and evidence APIs",
+      "md": "downloads/use-cases/data-journey-evidence.md",
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": [
+            "17-operational-clients"
+          ]
+        },
+        {
+          "bookId": "04-data-access-patterns",
+          "audience": "developers",
+          "chapters": [
+            "19-observability",
+            "2-master-decision-matrix"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-acceptance-sandbox",
+      "title": "Run local acceptance on sandbox*",
+      "md": "downloads/use-cases/local-acceptance-sandbox.md",
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": [
+            "6-the-opx-mental-path-end-to-end",
+            "7-local-stack-quick-start"
+          ]
+        },
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "developers",
+          "chapters": [
+            "3-harness-up-down-reset-accept",
+            "7-install-into-a-fresh-acceptance-org"
+          ]
+        },
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "developers",
+          "chapters": [
+            "5-isolation-acceptance-orgs"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openapi-typed-client",
+      "title": "Orient on OpenAPI / typed clients",
+      "md": "downloads/use-cases/openapi-typed-client.md",
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "developers",
+          "chapters": [
+            "8-relation-to-data-plane-and-openapi",
+            "12-openapi-generation-workflow"
+          ]
+        },
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": [
+            "4-api-families"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "studio-design-types",
+      "title": "Design object and content types in Studio",
+      "md": "downloads/use-cases/studio-design-types.md",
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": [
+            "1-scope-bar-first-always",
+            "2-design"
+          ]
+        },
+        {
+          "bookId": "05-metadata-agents-abstracts",
+          "audience": "builders",
+          "chapters": [
+            "2-design-screens-you-will-use",
+            "3-builder-workflow-ops"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "studio-operate-pipelines",
+      "title": "Operate pipelines in Studio",
+      "md": "downloads/use-cases/studio-operate-pipelines.md",
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": [
+            "3-operate"
+          ]
+        },
+        {
+          "bookId": "08-pipelines",
+          "audience": "builders",
+          "chapters": [
+            "4-runs-attempts-and-artifacts",
+            "6-retry-etiquette",
+            "9-operate-checklist"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "studio-explore-subject",
+      "title": "Explore a composed subject in Studio",
+      "md": "downloads/use-cases/studio-explore-subject.md",
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": [
+            "4-explore"
+          ]
+        },
+        {
+          "bookId": "01-format-for-dummies",
+          "audience": "builders",
+          "chapters": [
+            "1-what-you-see-in-explore",
+            "2-composition-vs-relationship"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subject-model-contract",
+      "title": "Subject model (canonical)",
+      "md": "downloads/use-cases/subject-model-contract.md",
+      "path": [
+        {
+          "bookId": "02-runtime-data-client",
+          "audience": "developers",
+          "chapters": []
+        }
+      ]
+    },
+    {
+      "id": "studio-review-intelligence",
+      "title": "Review intelligence proposals in Studio",
+      "md": "downloads/use-cases/studio-review-intelligence.md",
+      "path": [
+        {
+          "bookId": "10-intelligence",
+          "audience": "builders",
+          "chapters": [
+            "1-where-in-studio",
+            "2-what-good-evidence-looks-like",
+            "3-review-reject-install-checklist"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "studio-stale-conflict-ui",
+      "title": "Resolve stale conflicts from the UI",
+      "md": "downloads/use-cases/studio-stale-conflict-ui.md",
+      "path": [
+        {
+          "bookId": "13-migration-troubleshooting",
+          "audience": "builders",
+          "chapters": [
+            "2-stale-conflicts-what-you-should-do",
+            "4-symptom-where-to-click"
+          ]
+        },
+        {
+          "bookId": "01-format-for-dummies",
+          "audience": "builders",
+          "chapters": [
+            "4-revision-why-saves-sometimes-conflict"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "studio-scope-isolation",
+      "title": "Keep workspaces isolated via the scope bar",
+      "md": "downloads/use-cases/studio-scope-isolation.md",
+      "path": [
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": [
+            "1-scope-bar-first-always",
+            "6-operator-ux-rules"
+          ]
+        },
+        {
+          "bookId": "00-platform-overview",
+          "audience": "builders",
+          "chapters": [
+            "6-rules-builders-enforce",
+            "9-acceptance-workspace"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "builder-acceptance-opx",
+      "title": "Acceptance tour on the opx narrative",
+      "md": "downloads/use-cases/builder-acceptance-opx.md",
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "builders",
+          "chapters": [
+            "5-a-short-opx-tour-what-success-looks-like",
+            "9-acceptance-workspace"
+          ]
+        },
+        {
+          "bookId": "09-workflow-and-studio",
+          "audience": "builders",
+          "chapters": [
+            "7-short-opx-tour-acceptance"
+          ]
+        },
+        {
+          "bookId": "11-agent-packs-and-opx",
+          "audience": "builders",
+          "chapters": [
+            "1-what-you-should-see-after-a-good-install",
+            "2-install-checklist-fresh-sandbox"
+          ]
+        }
+      ]
+    }
+  ],
+  "library": {
+    "md": "downloads/library/all.md",
+    "pdf": null,
+    "byAudience": {
+      "developers": {
+        "md": "downloads/library/developers.md",
+        "pdf": null
+      },
+      "builders": {
+        "md": "downloads/library/builders.md",
+        "pdf": null
+      }
+    }
+  },
+  "indexes": {
+    "indexMd": "INDEX.md",
+    "searchJson": "SEARCH.json",
+    "graphJson": "GRAPH.json",
+    "graphReport": "GRAPH_REPORT.md"
+  },
+  "concepts": [
+    {
+      "id": "org-agent-scope",
+      "title": "Organization and agent scope",
+      "md": "concepts/org-agent-scope.md"
+    },
+    {
+      "id": "agents-inheritance",
+      "title": "Agents and inheritance",
+      "md": "concepts/agents-inheritance.md"
+    },
+    {
+      "id": "sources-and-memory",
+      "title": "Sources and Memory",
+      "md": "concepts/sources-and-memory.md"
+    },
+    {
+      "id": "object-content-category",
+      "title": "Object type, content type, and data category",
+      "md": "concepts/object-content-category.md"
+    },
+    {
+      "id": "explicit-metadata-installation",
+      "title": "Explicit metadata validation and installation",
+      "md": "concepts/explicit-metadata-installation.md"
+    },
+    {
+      "id": "pack-versioning",
+      "title": "Pack versioning (save version ≠ install)",
+      "md": "concepts/pack-versioning.md"
+    },
+    {
+      "id": "effective-metadata",
+      "title": "Effective metadata",
+      "md": "concepts/effective-metadata.md"
+    },
+    {
+      "id": "abstracts-bindings",
+      "title": "Abstracts and bindings",
+      "md": "concepts/abstracts-bindings.md"
+    },
+    {
+      "id": "people-union",
+      "title": "People union",
+      "md": "concepts/people-union.md"
+    },
+    {
+      "id": "mappings-transforms",
+      "title": "Mappings and transforms",
+      "md": "concepts/mappings-transforms.md"
+    },
+    {
+      "id": "raw-records",
+      "title": "Raw records",
+      "md": "concepts/raw-records.md"
+    },
+    {
+      "id": "composition",
+      "title": "Same-subject composition",
+      "md": "concepts/composition.md"
+    },
+    {
+      "id": "relationship-definitions",
+      "title": "Relationship definitions",
+      "md": "concepts/relationship-definitions.md"
+    },
+    {
+      "id": "relationship-references",
+      "title": "Stored relationship references",
+      "md": "concepts/relationship-references.md"
+    },
+    {
+      "id": "traversal",
+      "title": "Forward and inverse traversal",
+      "md": "concepts/traversal.md"
+    },
+    {
+      "id": "resolved-unresolved",
+      "title": "Resolved and unresolved relationships",
+      "md": "concepts/resolved-unresolved.md"
+    },
+    {
+      "id": "record-revisions",
+      "title": "Record revisions and stale-write conflicts",
+      "md": "concepts/record-revisions.md"
+    },
+    {
+      "id": "analysis-objects",
+      "title": "Analysis objects",
+      "md": "concepts/analysis-objects.md"
+    },
+    {
+      "id": "decisions-content",
+      "title": "Decisions",
+      "md": "concepts/decisions-content.md"
+    },
+    {
+      "id": "intelligence-proposals",
+      "title": "Intelligence proposals",
+      "md": "concepts/intelligence-proposals.md"
+    }
+  ],
+  "guides": [
+    {
+      "id": "apply-scope",
+      "title": "Select and apply organization/agent scope",
+      "md": "guides/apply-scope.md"
+    },
+    {
+      "id": "inspect-effective-metadata",
+      "title": "Inspect effective metadata before read/write",
+      "md": "guides/inspect-effective-metadata.md"
+    },
+    {
+      "id": "choose-access-method",
+      "title": "Choose raw, composed, or abstract access",
+      "md": "guides/choose-access-method.md"
+    },
+    {
+      "id": "first-revision-safe-write",
+      "title": "Perform a first revision-safe read/write",
+      "md": "guides/first-revision-safe-write.md"
+    },
+    {
+      "id": "reload-retry-conflict",
+      "title": "Reload, compare, and retry after a revision conflict",
+      "md": "guides/reload-retry-conflict.md"
+    },
+    {
+      "id": "validate-install-pack",
+      "title": "Validate and explicitly install a metadata pack",
+      "md": "guides/validate-install-pack.md"
+    },
+    {
+      "id": "save-pack-version",
+      "title": "Save a pack version without installing",
+      "md": "guides/save-pack-version.md"
+    },
+    {
+      "id": "stage-proposal",
+      "title": "Stage an intelligence proposal as a pack version",
+      "md": "guides/stage-proposal.md"
+    },
+    {
+      "id": "compare-pack-versions",
+      "title": "Compare pack versions",
+      "md": "guides/compare-pack-versions.md"
+    },
+    {
+      "id": "restore-pack-version",
+      "title": "Restore a previous pack version",
+      "md": "guides/restore-pack-version.md"
+    },
+    {
+      "id": "publish-pack-release",
+      "title": "Publish a named pack release set",
+      "md": "guides/publish-pack-release.md"
+    },
+    {
+      "id": "define-traverse-relationship",
+      "title": "Define and traverse a relationship",
+      "md": "guides/define-traverse-relationship.md"
+    },
+    {
+      "id": "diagnose-unresolved",
+      "title": "Diagnose an unresolved relationship target",
+      "md": "guides/diagnose-unresolved.md"
+    },
+    {
+      "id": "compose-subject-ui",
+      "title": "Compose same-subject content for a UI",
+      "md": "guides/compose-subject-ui.md"
+    },
+    {
+      "id": "query-people-abstract",
+      "title": "Query the People abstract view",
+      "md": "guides/query-people-abstract.md"
+    },
+    {
+      "id": "evidence-to-decision",
+      "title": "Move from evidence to analysis and a decision",
+      "md": "guides/evidence-to-decision.md"
+    },
+    {
+      "id": "inspect-agent-inheritance",
+      "title": "Inspect agent inheritance and effective definitions",
+      "md": "guides/inspect-agent-inheritance.md"
+    },
+    {
+      "id": "trace-source-to-memory",
+      "title": "Trace content from a Source into Memory",
+      "md": "guides/trace-source-to-memory.md"
+    },
+    {
+      "id": "choose-object-content-category",
+      "title": "Choose object type, content type, and data category",
+      "md": "guides/choose-object-content-category.md"
+    },
+    {
+      "id": "bind-abstract-view",
+      "title": "Bind an abstract view to underlying content",
+      "md": "guides/bind-abstract-view.md"
+    },
+    {
+      "id": "apply-mapping-transform",
+      "title": "Apply a mapping transform to content",
+      "md": "guides/apply-mapping-transform.md"
+    },
+    {
+      "id": "inspect-relationship-reference",
+      "title": "Inspect a stored relationship reference",
+      "md": "guides/inspect-relationship-reference.md"
+    },
+    {
+      "id": "review-intelligence-proposal",
+      "title": "Review an intelligence proposal without auto-install",
+      "md": "guides/review-intelligence-proposal.md"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "scope-mismatch",
+      "title": "Scope does not match the intended workspace",
+      "md": "scenarios/scope-mismatch.md"
+    },
+    {
+      "id": "stale-revision-conflict",
+      "title": "A write returns a stale-revision conflict",
+      "md": "scenarios/stale-revision-conflict.md"
+    },
+    {
+      "id": "unresolved-relationship",
+      "title": "A relationship target is unresolved",
+      "md": "scenarios/unresolved-relationship.md"
+    },
+    {
+      "id": "pack-valid-not-installed",
+      "title": "A metadata pack is valid but not installed",
+      "md": "scenarios/pack-valid-not-installed.md"
+    },
+    {
+      "id": "save-version-not-install",
+      "title": "A pack version was saved but not installed",
+      "md": "scenarios/save-version-not-install.md"
+    },
+    {
+      "id": "magit-unavailable",
+      "title": "Pack versioning returns MAGIT_UNAVAILABLE",
+      "md": "scenarios/magit-unavailable.md"
+    },
+    {
+      "id": "choose-subject-view",
+      "title": "A caller needs a subject view",
+      "md": "scenarios/choose-subject-view.md"
+    },
+    {
+      "id": "traversal-direction",
+      "title": "Relationship traversal direction and expansion",
+      "md": "scenarios/traversal-direction.md"
+    }
+  ],
+  "decisions": [],
+  "glossary": [
+    {
+      "id": "agent",
+      "term": "Agent",
+      "md": "glossary/agent.md"
+    },
+    {
+      "id": "scope",
+      "term": "Scope",
+      "md": "glossary/scope.md"
+    },
+    {
+      "id": "source",
+      "term": "Source",
+      "md": "glossary/source.md"
+    },
+    {
+      "id": "memory",
+      "term": "Memory",
+      "md": "glossary/memory.md"
+    },
+    {
+      "id": "object-type",
+      "term": "Object type",
+      "md": "glossary/object-type.md"
+    },
+    {
+      "id": "content-type",
+      "term": "Content type",
+      "md": "glossary/content-type.md"
+    },
+    {
+      "id": "data-category",
+      "term": "Data category",
+      "md": "glossary/data-category.md"
+    },
+    {
+      "id": "abstract",
+      "term": "Abstract",
+      "md": "glossary/abstract.md"
+    },
+    {
+      "id": "binding",
+      "term": "Binding",
+      "md": "glossary/binding.md"
+    },
+    {
+      "id": "effective-metadata",
+      "term": "Effective metadata",
+      "md": "glossary/effective-metadata.md"
+    },
+    {
+      "id": "mapping",
+      "term": "Mapping",
+      "md": "glossary/mapping.md"
+    },
+    {
+      "id": "composition",
+      "term": "Composition",
+      "md": "glossary/composition.md"
+    },
+    {
+      "id": "relationship-definition",
+      "term": "Relationship definition",
+      "md": "glossary/relationship-definition.md"
+    },
+    {
+      "id": "relationship-reference",
+      "term": "Relationship reference",
+      "md": "glossary/relationship-reference.md"
+    },
+    {
+      "id": "traversal",
+      "term": "Traversal",
+      "md": "glossary/traversal.md"
+    },
+    {
+      "id": "revision",
+      "term": "Revision",
+      "md": "glossary/revision.md"
+    },
+    {
+      "id": "analysis",
+      "term": "Analysis",
+      "md": "glossary/analysis.md"
+    },
+    {
+      "id": "decision",
+      "term": "Decision",
+      "md": "glossary/decision.md"
+    },
+    {
+      "id": "intelligence-proposal",
+      "term": "Intelligence proposal",
+      "md": "glossary/intelligence-proposal.md"
+    },
+    {
+      "id": "pack-version",
+      "term": "pack version",
+      "md": "glossary/pack-version.md"
+    }
+  ],
+  "visuals": [
+    {
+      "id": "scope-apply",
+      "title": "Scope must be applied explicitly before work begins.",
+      "md": "visuals/scope-apply.md"
+    },
+    {
+      "id": "revision-conflict",
+      "title": "Stale writers are rejected; the record stays at the newer revision.",
+      "md": "visuals/revision-conflict.md"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "memorix-central-journey",
+      "title": "Memorix central product journey",
+      "md": "diagrams/memorix-central-journey.md"
+    },
+    {
+      "id": "agent-inheritance",
+      "title": "Agent inheritance",
+      "md": "diagrams/agent-inheritance.md"
+    },
+    {
+      "id": "metadata-lifecycle",
+      "title": "Metadata lifecycle",
+      "md": "diagrams/metadata-lifecycle.md"
+    },
+    {
+      "id": "record-content-model",
+      "title": "Record and content model",
+      "md": "diagrams/record-content-model.md"
+    },
+    {
+      "id": "people-union-diagram",
+      "title": "People abstract union",
+      "md": "diagrams/people-union-diagram.md"
+    },
+    {
+      "id": "relationship-traversal",
+      "title": "Relationship definition to traversal",
+      "md": "diagrams/relationship-traversal.md"
+    },
+    {
+      "id": "revision-safe-write",
+      "title": "Revision-safe write flow",
+      "md": "diagrams/revision-safe-write.md"
+    },
+    {
+      "id": "intelligence-journey",
+      "title": "Intelligence journey",
+      "md": "diagrams/intelligence-journey.md"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "scope-prereq-effective",
+      "type": "prerequisiteOf",
+      "from": "org-agent-scope",
+      "to": "effective-metadata"
+    },
+    {
+      "id": "install-explains-proposals",
+      "type": "explains",
+      "from": "explicit-metadata-installation",
+      "to": "intelligence-proposals"
+    },
+    {
+      "id": "install-prereq-pack-versioning",
+      "type": "prerequisiteOf",
+      "from": "explicit-metadata-installation",
+      "to": "pack-versioning"
+    },
+    {
+      "id": "pack-versioning-related-install",
+      "type": "relatedTo",
+      "from": "pack-versioning",
+      "to": "explicit-metadata-installation"
+    },
+    {
+      "id": "pack-versioning-not-record-revisions",
+      "type": "contrastsWith",
+      "from": "pack-versioning",
+      "to": "record-revisions"
+    },
+    {
+      "id": "proposals-related-pack-versioning",
+      "type": "relatedTo",
+      "from": "intelligence-proposals",
+      "to": "pack-versioning"
+    },
+    {
+      "id": "people-part-of-abstracts",
+      "type": "partOf",
+      "from": "people-union",
+      "to": "abstracts-bindings"
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "start-with-sample-data",
+      "title": "Start Memorix with the sample dataset",
+      "md": "tutorials/start-with-sample-data.md"
+    },
+    {
+      "id": "first-revision-safe-record",
+      "title": "Read and write the first revision-safe record",
+      "md": "tutorials/first-revision-safe-record.md"
+    },
+    {
+      "id": "compare-views",
+      "title": "Compare raw, composed, and abstract views",
+      "md": "tutorials/compare-views.md"
+    },
+    {
+      "id": "relationships-lab",
+      "title": "Define, store, and traverse relationships",
+      "md": "tutorials/relationships-lab.md"
+    },
+    {
+      "id": "conflict-lab",
+      "title": "Recover from a stale revision conflict",
+      "md": "tutorials/conflict-lab.md"
+    },
+    {
+      "id": "install-pack-lab",
+      "title": "Validate and explicitly install a metadata pack",
+      "md": "tutorials/install-pack-lab.md"
+    },
+    {
+      "id": "analysis-decision-lab",
+      "title": "Move from records to analysis and a decision",
+      "md": "tutorials/analysis-decision-lab.md"
+    },
+    {
+      "id": "add-aps-simulation-to-service",
+      "title": "Add APS simulation to a service or connector",
+      "md": "tutorials/add-aps-simulation-to-service.md"
+    }
+  ],
+  "examples": [
+    {
+      "id": "memorix-record-envelope",
+      "title": "memorix-record/2 envelope",
+      "md": "examples/memorix-record-envelope.md"
+    },
+    {
+      "id": "revision-safe-write",
+      "title": "Revision-safe write",
+      "md": "examples/revision-safe-write.md"
+    },
+    {
+      "id": "revision-conflict-response",
+      "title": "Revision conflict response and retry",
+      "md": "examples/revision-conflict-response.md"
+    },
+    {
+      "id": "raw-vs-composed",
+      "title": "Raw versus composed subject responses",
+      "md": "examples/raw-vs-composed.md"
+    },
+    {
+      "id": "people-abstract-query",
+      "title": "People abstract query/result",
+      "md": "examples/people-abstract-query.md"
+    },
+    {
+      "id": "relationship-def-and-ref",
+      "title": "Relationship definition and stored reference",
+      "md": "examples/relationship-def-and-ref.md"
+    },
+    {
+      "id": "traversal-resolved-unresolved",
+      "title": "Forward/inverse traversal with resolved and unresolved targets",
+      "md": "examples/traversal-resolved-unresolved.md"
+    },
+    {
+      "id": "metadata-pack-install",
+      "title": "Metadata-pack validation and explicit installation",
+      "md": "examples/metadata-pack-install.md"
+    },
+    {
+      "id": "analysis-decision-records",
+      "title": "Analysis and decision records",
+      "md": "examples/analysis-decision-records.md"
+    },
+    {
+      "id": "org-agent-scope-selection",
+      "title": "Scope selection before session work",
+      "md": "examples/org-agent-scope-selection.md"
+    },
+    {
+      "id": "agent-inheritance-chain",
+      "title": "Agent parent chain (oldest-first)",
+      "md": "examples/agent-inheritance-chain.md"
+    },
+    {
+      "id": "source-to-memory-flow",
+      "title": "Source payload becomes Memory record",
+      "md": "examples/source-to-memory-flow.md"
+    },
+    {
+      "id": "object-content-category-axes",
+      "title": "Three identity axes on one subject",
+      "md": "examples/object-content-category-axes.md"
+    },
+    {
+      "id": "pack-version-save-not-install",
+      "title": "Save pack version without install",
+      "md": "examples/pack-version-save-not-install.md"
+    },
+    {
+      "id": "effective-metadata-view",
+      "title": "Effective metadata view",
+      "md": "examples/effective-metadata-view.md"
+    },
+    {
+      "id": "abstract-binding-config",
+      "title": "Abstract binding to content types",
+      "md": "examples/abstract-binding-config.md"
+    },
+    {
+      "id": "mapping-transform-sample",
+      "title": "Mapping transform sample",
+      "md": "examples/mapping-transform-sample.md"
+    },
+    {
+      "id": "intelligence-proposal-review",
+      "title": "Intelligence proposal review (no auto-install)",
+      "md": "examples/intelligence-proposal-review.md"
+    }
+  ],
+  "sampleData": [
+    {
+      "id": "memorix-synthetic-basic",
+      "title": "memorix-synthetic-basic",
+      "md": "sample-data/memorix-synthetic-basic.md"
+    }
+  ],
+  "uiClients": [
+    {
+      "id": "memorix-studio",
+      "title": "Memorix Studio",
+      "md": "ui/clients/memorix-studio.md"
+    }
+  ],
+  "apis": [
+    {
+      "id": "memorix-records",
+      "title": "Memorix records API",
+      "md": "apis/memorix-records/overview.md"
+    }
+  ],
+  "packs": [
+    {
+      "id": "concept/org-agent-scope",
+      "type": "concept",
+      "path": "packs/concept/org-agent-scope"
+    },
+    {
+      "id": "concept/agents-inheritance",
+      "type": "concept",
+      "path": "packs/concept/agents-inheritance"
+    },
+    {
+      "id": "concept/sources-and-memory",
+      "type": "concept",
+      "path": "packs/concept/sources-and-memory"
+    },
+    {
+      "id": "concept/object-content-category",
+      "type": "concept",
+      "path": "packs/concept/object-content-category"
+    },
+    {
+      "id": "concept/explicit-metadata-installation",
+      "type": "concept",
+      "path": "packs/concept/explicit-metadata-installation"
+    },
+    {
+      "id": "concept/pack-versioning",
+      "type": "concept",
+      "path": "packs/concept/pack-versioning"
+    },
+    {
+      "id": "concept/effective-metadata",
+      "type": "concept",
+      "path": "packs/concept/effective-metadata"
+    },
+    {
+      "id": "concept/abstracts-bindings",
+      "type": "concept",
+      "path": "packs/concept/abstracts-bindings"
+    },
+    {
+      "id": "concept/people-union",
+      "type": "concept",
+      "path": "packs/concept/people-union"
+    },
+    {
+      "id": "concept/mappings-transforms",
+      "type": "concept",
+      "path": "packs/concept/mappings-transforms"
+    },
+    {
+      "id": "concept/raw-records",
+      "type": "concept",
+      "path": "packs/concept/raw-records"
+    },
+    {
+      "id": "concept/composition",
+      "type": "concept",
+      "path": "packs/concept/composition"
+    },
+    {
+      "id": "concept/relationship-definitions",
+      "type": "concept",
+      "path": "packs/concept/relationship-definitions"
+    },
+    {
+      "id": "concept/relationship-references",
+      "type": "concept",
+      "path": "packs/concept/relationship-references"
+    },
+    {
+      "id": "concept/traversal",
+      "type": "concept",
+      "path": "packs/concept/traversal"
+    },
+    {
+      "id": "concept/resolved-unresolved",
+      "type": "concept",
+      "path": "packs/concept/resolved-unresolved"
+    },
+    {
+      "id": "concept/record-revisions",
+      "type": "concept",
+      "path": "packs/concept/record-revisions"
+    },
+    {
+      "id": "concept/analysis-objects",
+      "type": "concept",
+      "path": "packs/concept/analysis-objects"
+    },
+    {
+      "id": "concept/decisions-content",
+      "type": "concept",
+      "path": "packs/concept/decisions-content"
+    },
+    {
+      "id": "concept/intelligence-proposals",
+      "type": "concept",
+      "path": "packs/concept/intelligence-proposals"
+    },
+    {
+      "id": "guide/apply-scope",
+      "type": "guide",
+      "path": "packs/guide/apply-scope"
+    },
+    {
+      "id": "guide/inspect-effective-metadata",
+      "type": "guide",
+      "path": "packs/guide/inspect-effective-metadata"
+    },
+    {
+      "id": "guide/choose-access-method",
+      "type": "guide",
+      "path": "packs/guide/choose-access-method"
+    },
+    {
+      "id": "guide/first-revision-safe-write",
+      "type": "guide",
+      "path": "packs/guide/first-revision-safe-write"
+    },
+    {
+      "id": "guide/reload-retry-conflict",
+      "type": "guide",
+      "path": "packs/guide/reload-retry-conflict"
+    },
+    {
+      "id": "guide/validate-install-pack",
+      "type": "guide",
+      "path": "packs/guide/validate-install-pack"
+    },
+    {
+      "id": "guide/save-pack-version",
+      "type": "guide",
+      "path": "packs/guide/save-pack-version"
+    },
+    {
+      "id": "guide/stage-proposal",
+      "type": "guide",
+      "path": "packs/guide/stage-proposal"
+    },
+    {
+      "id": "guide/compare-pack-versions",
+      "type": "guide",
+      "path": "packs/guide/compare-pack-versions"
+    },
+    {
+      "id": "guide/restore-pack-version",
+      "type": "guide",
+      "path": "packs/guide/restore-pack-version"
+    },
+    {
+      "id": "guide/publish-pack-release",
+      "type": "guide",
+      "path": "packs/guide/publish-pack-release"
+    },
+    {
+      "id": "guide/define-traverse-relationship",
+      "type": "guide",
+      "path": "packs/guide/define-traverse-relationship"
+    },
+    {
+      "id": "guide/diagnose-unresolved",
+      "type": "guide",
+      "path": "packs/guide/diagnose-unresolved"
+    },
+    {
+      "id": "guide/compose-subject-ui",
+      "type": "guide",
+      "path": "packs/guide/compose-subject-ui"
+    },
+    {
+      "id": "guide/query-people-abstract",
+      "type": "guide",
+      "path": "packs/guide/query-people-abstract"
+    },
+    {
+      "id": "guide/evidence-to-decision",
+      "type": "guide",
+      "path": "packs/guide/evidence-to-decision"
+    },
+    {
+      "id": "guide/inspect-agent-inheritance",
+      "type": "guide",
+      "path": "packs/guide/inspect-agent-inheritance"
+    },
+    {
+      "id": "guide/trace-source-to-memory",
+      "type": "guide",
+      "path": "packs/guide/trace-source-to-memory"
+    },
+    {
+      "id": "guide/choose-object-content-category",
+      "type": "guide",
+      "path": "packs/guide/choose-object-content-category"
+    },
+    {
+      "id": "guide/bind-abstract-view",
+      "type": "guide",
+      "path": "packs/guide/bind-abstract-view"
+    },
+    {
+      "id": "guide/apply-mapping-transform",
+      "type": "guide",
+      "path": "packs/guide/apply-mapping-transform"
+    },
+    {
+      "id": "guide/inspect-relationship-reference",
+      "type": "guide",
+      "path": "packs/guide/inspect-relationship-reference"
+    },
+    {
+      "id": "guide/review-intelligence-proposal",
+      "type": "guide",
+      "path": "packs/guide/review-intelligence-proposal"
+    },
+    {
+      "id": "scenario/scope-mismatch",
+      "type": "scenario",
+      "path": "packs/scenario/scope-mismatch"
+    },
+    {
+      "id": "scenario/stale-revision-conflict",
+      "type": "scenario",
+      "path": "packs/scenario/stale-revision-conflict"
+    },
+    {
+      "id": "scenario/unresolved-relationship",
+      "type": "scenario",
+      "path": "packs/scenario/unresolved-relationship"
+    },
+    {
+      "id": "scenario/pack-valid-not-installed",
+      "type": "scenario",
+      "path": "packs/scenario/pack-valid-not-installed"
+    },
+    {
+      "id": "scenario/save-version-not-install",
+      "type": "scenario",
+      "path": "packs/scenario/save-version-not-install"
+    },
+    {
+      "id": "scenario/magit-unavailable",
+      "type": "scenario",
+      "path": "packs/scenario/magit-unavailable"
+    },
+    {
+      "id": "scenario/choose-subject-view",
+      "type": "scenario",
+      "path": "packs/scenario/choose-subject-view"
+    },
+    {
+      "id": "scenario/traversal-direction",
+      "type": "scenario",
+      "path": "packs/scenario/traversal-direction"
+    },
+    {
+      "id": "tutorial/start-with-sample-data",
+      "type": "tutorial",
+      "path": "packs/tutorial/start-with-sample-data"
+    },
+    {
+      "id": "tutorial/first-revision-safe-record",
+      "type": "tutorial",
+      "path": "packs/tutorial/first-revision-safe-record"
+    },
+    {
+      "id": "tutorial/compare-views",
+      "type": "tutorial",
+      "path": "packs/tutorial/compare-views"
+    },
+    {
+      "id": "tutorial/relationships-lab",
+      "type": "tutorial",
+      "path": "packs/tutorial/relationships-lab"
+    },
+    {
+      "id": "tutorial/conflict-lab",
+      "type": "tutorial",
+      "path": "packs/tutorial/conflict-lab"
+    },
+    {
+      "id": "tutorial/install-pack-lab",
+      "type": "tutorial",
+      "path": "packs/tutorial/install-pack-lab"
+    },
+    {
+      "id": "tutorial/analysis-decision-lab",
+      "type": "tutorial",
+      "path": "packs/tutorial/analysis-decision-lab"
+    },
+    {
+      "id": "tutorial/add-aps-simulation-to-service",
+      "type": "tutorial",
+      "path": "packs/tutorial/add-aps-simulation-to-service"
+    }
+  ]
+}

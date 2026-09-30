@@ -1,0 +1,35 @@
+{
+  "$schema": "./packages/docify-core/schemas/docify-config.schema.json",
+  "product": {
+    "name": "Docify",
+    "slug": "docify"
+  },
+  "content": {
+    "root": "."
+  },
+  "build": {
+    "outputDir": "dist/web"
+  },
+  "publish": {
+    "provider": "cloudflare-pages",
+    "projectName": "docify-docs",
+    "productionBranch": "main",
+    "accountId": "f3ad7fe7ee103c7d02672f012aefb100",
+    "hostname": {
+      "prefix": "docs",
+      "name": "docify",
+      "domain": "x12i.com"
+    },
+    "smokePaths": [
+      "/",
+      "/docs",
+      "/agent-manifest.json",
+      "/INDEX.md",
+      "/SEARCH.json",
+      "/GRAPH.json",
+      "/downloads/library/all.md",
+      "/assets/site.css",
+      "/app.js"
+    ]
+  }
+}

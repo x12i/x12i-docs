@@ -1,0 +1,20 @@
+{
+  "terms": [
+    {
+      "id": "docify",
+      "term": "Docify",
+      "meaning": "x12i framework that turns explicitly authored product knowledge into a website and agent package.",
+      "technicalName": "@x12i/docify",
+      "aliases": ["x12i-docify"],
+      "relatedConceptIds": ["explicit-authoring"],
+      "firstPageId": "explicit-authoring"
+    },
+    {
+      "id": "search-json",
+      "term": "SEARCH.json",
+      "meaning": "Deterministic local search index over all addressable knowledge items.",
+      "aliases": ["search index"],
+      "relatedConceptIds": ["open-markdown"]
+    }
+  ]
+}

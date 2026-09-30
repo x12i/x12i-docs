@@ -1,0 +1,1005 @@
+{
+  "version": 1,
+  "product": "docify",
+  "generatedAt": "2026-08-05T09:51:16.933Z",
+  "provenance": "authored",
+  "nodes": [
+    {
+      "id": "explicit-authoring",
+      "type": "concept",
+      "title": "Explicit authoring",
+      "summary": "Docify only builds knowledge that authors declare — it never discovers product truth from source.",
+      "path": "concepts/explicit-authoring.md",
+      "webPath": "/concepts/explicit-authoring",
+      "degree": 21,
+      "community": 0,
+      "incompleteTopicHub": false
+    },
+    {
+      "id": "open-markdown",
+      "type": "concept",
+      "title": "Open Markdown baseline",
+      "summary": "Every knowledge item ships as readable Markdown plus indexes — the SDK is optional.",
+      "path": "concepts/open-markdown.md",
+      "webPath": "/concepts/open-markdown",
+      "degree": 14,
+      "community": 0,
+      "incompleteTopicHub": false
+    },
+    {
+      "id": "guide-vs-scenario",
+      "type": "concept",
+      "title": "Guides vs scenarios vs journeys",
+      "summary": "Guides are How-to procedures; scenarios branch on state; journeys compose an end-to-end outcome.",
+      "path": "concepts/guide-vs-scenario.md",
+      "webPath": "/concepts/guide-vs-scenario",
+      "degree": 8,
+      "community": 0,
+      "incompleteTopicHub": false
+    },
+    {
+      "id": "what-is-how-to-cluster",
+      "type": "concept",
+      "title": "What-is / How-to topic cluster",
+      "summary": "Every documented thing is a Concept (What is…) hub with related Guide (How to…) procedures and Examples.",
+      "path": "concepts/what-is-how-to-cluster.md",
+      "webPath": "/concepts/what-is-how-to-cluster",
+      "degree": 14,
+      "community": 0,
+      "incompleteTopicHub": false
+    },
+    {
+      "id": "code-map-vs-product-knowledge",
+      "type": "concept",
+      "title": "Code map vs product knowledge",
+      "summary": "Authored GRAPH.json is product truth; optional Graphify code maps are an authoring sidecar only.",
+      "path": "concepts/code-map-vs-product-knowledge.md",
+      "webPath": "/concepts/code-map-vs-product-knowledge",
+      "degree": 12,
+      "community": 0,
+      "incompleteTopicHub": false
+    },
+    {
+      "id": "product-site-copy-policy",
+      "type": "concept",
+      "title": "Product-site copy is derived, then approved",
+      "summary": "Marketing copy is a projection of existing docs truth — never invented — and only approved copy is publishable.",
+      "path": "concepts/product-site-copy-policy.md",
+      "webPath": "/concepts/product-site-copy-policy",
+      "degree": 5,
+      "community": 0,
+      "incompleteTopicHub": false
+    },
+    {
+      "id": "scaffold-concept",
+      "type": "guide",
+      "title": "Scaffold a concept page",
+      "summary": "Create a validated What-is concept with problem, why, and mental model.",
+      "path": "guides/scaffold-concept.md",
+      "webPath": "/guides/scaffold-concept",
+      "degree": 10,
+      "community": 0
+    },
+    {
+      "id": "author-a-topic-cluster",
+      "type": "guide",
+      "title": "Author a What-is / How-to topic cluster",
+      "summary": "Create Concept + Guide + Example and link them as one documented thing.",
+      "path": "guides/author-a-topic-cluster.md",
+      "webPath": "/guides/author-a-topic-cluster",
+      "degree": 12,
+      "community": 0
+    },
+    {
+      "id": "suggest-topics-from-code-map",
+      "type": "guide",
+      "title": "Suggest topics from a code map",
+      "summary": "Use optional Graphify extract + docify graphify suggest to draft candidate concepts — then author for real.",
+      "path": "guides/suggest-topics-from-code-map.md",
+      "webPath": "/guides/suggest-topics-from-code-map",
+      "degree": 9,
+      "community": 0
+    },
+    {
+      "id": "derive-approve-product-site-copy",
+      "type": "guide",
+      "title": "Derive and approve product-site copy",
+      "summary": "Draft marketing copy from docs, review gaps, and get owner approval before publish.",
+      "path": "guides/derive-approve-product-site-copy.md",
+      "webPath": "/guides/derive-approve-product-site-copy",
+      "degree": 5,
+      "community": 0
+    },
+    {
+      "id": "choose-content-type",
+      "type": "scenario",
+      "title": "Choose the right Docify content type",
+      "summary": "Pick Concept (What is…), Guide (How to…), scenario, journey, tutorial, example, or reference from the reader goal.",
+      "path": "scenarios/choose-content-type.md",
+      "webPath": "/scenarios/choose-content-type",
+      "degree": 4,
+      "community": 0
+    },
+    {
+      "id": "topic-cluster-frontmatter",
+      "type": "example",
+      "title": "Topic cluster link fields",
+      "summary": "Show the minimum Concept/Guide front-matter fields that wire a What-is / How-to cluster.",
+      "path": "examples/topic-cluster-frontmatter.md",
+      "webPath": "/examples/topic-cluster-frontmatter",
+      "degree": 8,
+      "community": 0
+    },
+    {
+      "id": "product-site-copy-status",
+      "type": "example",
+      "title": "copyStatus lifecycle",
+      "summary": "Show placeholder → derived → approved (or gap) before product-site publish.",
+      "path": "examples/product-site-copy-status.md",
+      "webPath": "/examples/product-site-copy-status",
+      "degree": 2,
+      "community": 0
+    },
+    {
+      "id": "docify-dual-audience",
+      "type": "diagram",
+      "title": "One library, two consumption surfaces",
+      "summary": "Explicitly authored content becomes a human website and an agent knowledge package.",
+      "path": "diagrams/docify-dual-audience.md",
+      "webPath": "/diagrams/docify-dual-audience",
+      "degree": 4,
+      "community": 0
+    },
+    {
+      "id": "auth-flow",
+      "type": "plantuml",
+      "title": "Authentication flow",
+      "summary": "Sequence showing client login and JWT return.",
+      "path": "diagrams/auth-flow.md",
+      "webPath": "/diagrams/auth-flow",
+      "degree": 0,
+      "community": 1
+    },
+    {
+      "id": "docify",
+      "type": "glossary",
+      "title": "Docify",
+      "summary": "x12i framework that turns explicitly authored product knowledge into a website and agent package.",
+      "path": "glossary/docify.md",
+      "degree": 0,
+      "community": 2
+    },
+    {
+      "id": "search-json",
+      "type": "glossary",
+      "title": "SEARCH.json",
+      "summary": "Deterministic local search index over all addressable knowledge items.",
+      "path": "glossary/search-json.md",
+      "degree": 0,
+      "community": 3
+    },
+    {
+      "id": "orient-docify",
+      "type": "use-case",
+      "title": "Orient on x12i-docify",
+      "summary": "Understand the dual-audience platform and where product libraries fit.",
+      "path": "use-cases/orient-docify.md",
+      "webPath": "/use-cases#orient-docify",
+      "degree": 1,
+      "community": 4
+    },
+    {
+      "id": "map-packages",
+      "type": "use-case",
+      "title": "Map the @x12i/docify-* packages",
+      "summary": "Know which package owns schemas, theme, render, export, SDK, web, and screenshots.",
+      "path": "use-cases/map-packages.md",
+      "webPath": "/use-cases#map-packages",
+      "degree": 1,
+      "community": 5
+    },
+    {
+      "id": "wire-product-library",
+      "type": "use-case",
+      "title": "Wire a product docs library",
+      "summary": "Add books, data/*.json, site-pages, and build scripts in another monorepo without forking theme or web.",
+      "path": "use-cases/wire-product-library.md",
+      "webPath": "/use-cases#wire-product-library",
+      "degree": 2,
+      "community": 6
+    },
+    {
+      "id": "ship-human-site",
+      "type": "use-case",
+      "title": "Ship the human web app",
+      "summary": "Build and serve dist/web with roles, use cases, catalog, and chapter reader.",
+      "path": "use-cases/ship-human-site.md",
+      "webPath": "/use-cases#ship-human-site",
+      "degree": 1,
+      "community": 7
+    },
+    {
+      "id": "ship-agent-packs",
+      "type": "use-case",
+      "title": "Ship agent markdown and knowledge SDK",
+      "summary": "Export MD packs, agent-manifest.json, and a product @…-docs package for npm i -D.",
+      "path": "use-cases/ship-agent-packs.md",
+      "webPath": "/use-cases#ship-agent-packs",
+      "degree": 1,
+      "community": 8
+    },
+    {
+      "id": "keep-one-design",
+      "type": "use-case",
+      "title": "Keep one design system",
+      "summary": "Change product naming and content only — never fork theme or invent a competing palette.",
+      "path": "use-cases/keep-one-design.md",
+      "webPath": "/use-cases#keep-one-design",
+      "degree": 1,
+      "community": 6
+    },
+    {
+      "id": "00-platform-overview",
+      "type": "book",
+      "title": "Platform Overview",
+      "summary": "What x12i-docify is, who it serves, and how product libraries plug in without forking UI.",
+      "path": "books/00-platform-overview/",
+      "webPath": "/books/00-platform-overview",
+      "degree": 1,
+      "community": 4
+    },
+    {
+      "id": "01-packages",
+      "type": "book",
+      "title": "Packages",
+      "summary": "Core, theme, render, export, SDK, web, and screenshots — what each package owns.",
+      "path": "books/01-packages/",
+      "webPath": "/books/01-packages",
+      "degree": 1,
+      "community": 5
+    },
+    {
+      "id": "02-authoring",
+      "type": "book",
+      "title": "Authoring a Library",
+      "summary": "Recipe to ship a product docs library: BOOK.md layout, data/*.json, site-pages, and the build pipeline.",
+      "path": "books/02-authoring/",
+      "webPath": "/books/02-authoring",
+      "degree": 1,
+      "community": 6
+    },
+    {
+      "id": "03-for-humans",
+      "type": "book",
+      "title": "For Humans",
+      "summary": "How people use @x12i/docify-web — roles, use cases, catalog, chapter reader, downloads.",
+      "path": "books/03-for-humans/",
+      "webPath": "/books/03-for-humans",
+      "degree": 1,
+      "community": 7
+    },
+    {
+      "id": "04-for-agents",
+      "type": "book",
+      "title": "For Agents",
+      "summary": "MD packs, chapter indexes, agent-manifest.json, and createEbooksSdk — install knowledge as a devDependency.",
+      "path": "books/04-for-agents/",
+      "webPath": "/books/04-for-agents",
+      "degree": 1,
+      "community": 8
+    },
+    {
+      "id": "05-design",
+      "type": "book",
+      "title": "Design System",
+      "summary": "Shared theme tokens and surfaces — products change naming and content only.",
+      "path": "books/05-design/",
+      "webPath": "/books/05-design",
+      "degree": 2,
+      "community": 6
+    },
+    {
+      "id": "06-getting-started-and-tutorials",
+      "type": "book",
+      "title": "Getting Started & Tutorials",
+      "summary": "Start here — why agents install @x12i/docify as a devDependency, the authoring order, and hands-on tutorials.",
+      "path": "books/06-getting-started-and-tutorials/",
+      "webPath": "/books/06-getting-started-and-tutorials",
+      "degree": 0,
+      "community": 9
+    }
+  ],
+  "edges": [
+    {
+      "id": "concept-guide-1",
+      "type": "hasGuide",
+      "from": "explicit-authoring",
+      "to": "scaffold-concept",
+      "label": "how-to",
+      "source": "authored"
+    },
+    {
+      "id": "concept-guide-2",
+      "type": "hasGuide",
+      "from": "explicit-authoring",
+      "to": "author-a-topic-cluster",
+      "label": "how-to",
+      "source": "authored"
+    },
+    {
+      "id": "concept-example-3",
+      "type": "demonstratedBy",
+      "from": "explicit-authoring",
+      "to": "topic-cluster-frontmatter",
+      "source": "authored"
+    },
+    {
+      "id": "related-4",
+      "type": "relatedTo",
+      "from": "explicit-authoring",
+      "to": "open-markdown",
+      "source": "authored"
+    },
+    {
+      "id": "related-5",
+      "type": "relatedTo",
+      "from": "explicit-authoring",
+      "to": "what-is-how-to-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "related-6",
+      "type": "relatedTo",
+      "from": "explicit-authoring",
+      "to": "code-map-vs-product-knowledge",
+      "source": "authored"
+    },
+    {
+      "id": "next-7",
+      "type": "followedBy",
+      "from": "explicit-authoring",
+      "to": "open-markdown",
+      "source": "authored"
+    },
+    {
+      "id": "concept-guide-8",
+      "type": "hasGuide",
+      "from": "open-markdown",
+      "to": "scaffold-concept",
+      "label": "how-to",
+      "source": "authored"
+    },
+    {
+      "id": "concept-example-9",
+      "type": "demonstratedBy",
+      "from": "open-markdown",
+      "to": "topic-cluster-frontmatter",
+      "source": "authored"
+    },
+    {
+      "id": "related-10",
+      "type": "relatedTo",
+      "from": "open-markdown",
+      "to": "explicit-authoring",
+      "source": "authored"
+    },
+    {
+      "id": "related-11",
+      "type": "relatedTo",
+      "from": "open-markdown",
+      "to": "what-is-how-to-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "related-12",
+      "type": "relatedTo",
+      "from": "open-markdown",
+      "to": "code-map-vs-product-knowledge",
+      "source": "authored"
+    },
+    {
+      "id": "next-13",
+      "type": "followedBy",
+      "from": "open-markdown",
+      "to": "guide-vs-scenario",
+      "source": "authored"
+    },
+    {
+      "id": "concept-guide-14",
+      "type": "hasGuide",
+      "from": "guide-vs-scenario",
+      "to": "author-a-topic-cluster",
+      "label": "how-to",
+      "source": "authored"
+    },
+    {
+      "id": "concept-example-15",
+      "type": "demonstratedBy",
+      "from": "guide-vs-scenario",
+      "to": "topic-cluster-frontmatter",
+      "source": "authored"
+    },
+    {
+      "id": "related-16",
+      "type": "relatedTo",
+      "from": "guide-vs-scenario",
+      "to": "explicit-authoring",
+      "source": "authored"
+    },
+    {
+      "id": "related-17",
+      "type": "relatedTo",
+      "from": "guide-vs-scenario",
+      "to": "what-is-how-to-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "concept-guide-18",
+      "type": "hasGuide",
+      "from": "what-is-how-to-cluster",
+      "to": "author-a-topic-cluster",
+      "label": "how-to",
+      "source": "authored"
+    },
+    {
+      "id": "concept-guide-19",
+      "type": "hasGuide",
+      "from": "what-is-how-to-cluster",
+      "to": "suggest-topics-from-code-map",
+      "label": "how-to",
+      "source": "authored"
+    },
+    {
+      "id": "concept-example-20",
+      "type": "demonstratedBy",
+      "from": "what-is-how-to-cluster",
+      "to": "topic-cluster-frontmatter",
+      "source": "authored"
+    },
+    {
+      "id": "related-21",
+      "type": "relatedTo",
+      "from": "what-is-how-to-cluster",
+      "to": "explicit-authoring",
+      "source": "authored"
+    },
+    {
+      "id": "related-22",
+      "type": "relatedTo",
+      "from": "what-is-how-to-cluster",
+      "to": "guide-vs-scenario",
+      "source": "authored"
+    },
+    {
+      "id": "related-23",
+      "type": "relatedTo",
+      "from": "what-is-how-to-cluster",
+      "to": "open-markdown",
+      "source": "authored"
+    },
+    {
+      "id": "concept-guide-24",
+      "type": "hasGuide",
+      "from": "code-map-vs-product-knowledge",
+      "to": "suggest-topics-from-code-map",
+      "label": "how-to",
+      "source": "authored"
+    },
+    {
+      "id": "concept-example-25",
+      "type": "demonstratedBy",
+      "from": "code-map-vs-product-knowledge",
+      "to": "topic-cluster-frontmatter",
+      "source": "authored"
+    },
+    {
+      "id": "related-26",
+      "type": "relatedTo",
+      "from": "code-map-vs-product-knowledge",
+      "to": "explicit-authoring",
+      "source": "authored"
+    },
+    {
+      "id": "related-27",
+      "type": "relatedTo",
+      "from": "code-map-vs-product-knowledge",
+      "to": "open-markdown",
+      "source": "authored"
+    },
+    {
+      "id": "related-28",
+      "type": "relatedTo",
+      "from": "code-map-vs-product-knowledge",
+      "to": "what-is-how-to-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "next-29",
+      "type": "followedBy",
+      "from": "code-map-vs-product-knowledge",
+      "to": "suggest-topics-from-code-map",
+      "source": "authored"
+    },
+    {
+      "id": "concept-guide-30",
+      "type": "hasGuide",
+      "from": "product-site-copy-policy",
+      "to": "derive-approve-product-site-copy",
+      "label": "how-to",
+      "source": "authored"
+    },
+    {
+      "id": "concept-example-31",
+      "type": "demonstratedBy",
+      "from": "product-site-copy-policy",
+      "to": "product-site-copy-status",
+      "source": "authored"
+    },
+    {
+      "id": "related-32",
+      "type": "relatedTo",
+      "from": "product-site-copy-policy",
+      "to": "explicit-authoring",
+      "source": "authored"
+    },
+    {
+      "id": "guide-concept-33",
+      "type": "explains",
+      "from": "scaffold-concept",
+      "to": "explicit-authoring",
+      "label": "what-is",
+      "source": "authored"
+    },
+    {
+      "id": "guide-concept-34",
+      "type": "explains",
+      "from": "scaffold-concept",
+      "to": "what-is-how-to-cluster",
+      "label": "what-is",
+      "source": "authored"
+    },
+    {
+      "id": "guide-example-35",
+      "type": "demonstratedBy",
+      "from": "scaffold-concept",
+      "to": "topic-cluster-frontmatter",
+      "source": "authored"
+    },
+    {
+      "id": "related-36",
+      "type": "relatedTo",
+      "from": "scaffold-concept",
+      "to": "explicit-authoring",
+      "source": "authored"
+    },
+    {
+      "id": "related-37",
+      "type": "relatedTo",
+      "from": "scaffold-concept",
+      "to": "what-is-how-to-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "guide-concept-38",
+      "type": "explains",
+      "from": "author-a-topic-cluster",
+      "to": "what-is-how-to-cluster",
+      "label": "what-is",
+      "source": "authored"
+    },
+    {
+      "id": "guide-concept-39",
+      "type": "explains",
+      "from": "author-a-topic-cluster",
+      "to": "guide-vs-scenario",
+      "label": "what-is",
+      "source": "authored"
+    },
+    {
+      "id": "guide-example-40",
+      "type": "demonstratedBy",
+      "from": "author-a-topic-cluster",
+      "to": "topic-cluster-frontmatter",
+      "source": "authored"
+    },
+    {
+      "id": "related-41",
+      "type": "relatedTo",
+      "from": "author-a-topic-cluster",
+      "to": "what-is-how-to-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "related-42",
+      "type": "relatedTo",
+      "from": "author-a-topic-cluster",
+      "to": "scaffold-concept",
+      "source": "authored"
+    },
+    {
+      "id": "guide-concept-43",
+      "type": "explains",
+      "from": "suggest-topics-from-code-map",
+      "to": "code-map-vs-product-knowledge",
+      "label": "what-is",
+      "source": "authored"
+    },
+    {
+      "id": "guide-concept-44",
+      "type": "explains",
+      "from": "suggest-topics-from-code-map",
+      "to": "explicit-authoring",
+      "label": "what-is",
+      "source": "authored"
+    },
+    {
+      "id": "guide-example-45",
+      "type": "demonstratedBy",
+      "from": "suggest-topics-from-code-map",
+      "to": "topic-cluster-frontmatter",
+      "source": "authored"
+    },
+    {
+      "id": "related-46",
+      "type": "relatedTo",
+      "from": "suggest-topics-from-code-map",
+      "to": "code-map-vs-product-knowledge",
+      "source": "authored"
+    },
+    {
+      "id": "related-47",
+      "type": "relatedTo",
+      "from": "suggest-topics-from-code-map",
+      "to": "author-a-topic-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "related-48",
+      "type": "relatedTo",
+      "from": "suggest-topics-from-code-map",
+      "to": "scaffold-concept",
+      "source": "authored"
+    },
+    {
+      "id": "guide-concept-49",
+      "type": "explains",
+      "from": "derive-approve-product-site-copy",
+      "to": "product-site-copy-policy",
+      "label": "what-is",
+      "source": "authored"
+    },
+    {
+      "id": "guide-example-50",
+      "type": "demonstratedBy",
+      "from": "derive-approve-product-site-copy",
+      "to": "product-site-copy-status",
+      "source": "authored"
+    },
+    {
+      "id": "related-51",
+      "type": "relatedTo",
+      "from": "derive-approve-product-site-copy",
+      "to": "product-site-copy-policy",
+      "source": "authored"
+    },
+    {
+      "id": "related-52",
+      "type": "relatedTo",
+      "from": "derive-approve-product-site-copy",
+      "to": "explicit-authoring",
+      "source": "authored"
+    },
+    {
+      "id": "scenario-guide-53",
+      "type": "usesGuide",
+      "from": "choose-content-type",
+      "to": "scaffold-concept",
+      "source": "authored"
+    },
+    {
+      "id": "scenario-guide-54",
+      "type": "usesGuide",
+      "from": "choose-content-type",
+      "to": "author-a-topic-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "scenario-guide-55",
+      "type": "usesGuide",
+      "from": "choose-content-type",
+      "to": "author-a-topic-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "scenario-guide-56",
+      "type": "usesGuide",
+      "from": "choose-content-type",
+      "to": "author-a-topic-cluster",
+      "source": "authored"
+    },
+    {
+      "id": "explicit-to-open-md",
+      "type": "prerequisiteOf",
+      "from": "explicit-authoring",
+      "to": "open-markdown",
+      "label": "enables",
+      "description": "Explicit authorship feeds open Markdown packaging",
+      "source": "authored"
+    },
+    {
+      "id": "types-related",
+      "type": "relatedTo",
+      "from": "guide-vs-scenario",
+      "to": "explicit-authoring",
+      "description": "Type selection is part of the authoring method",
+      "source": "authored"
+    },
+    {
+      "id": "code-map-boundary",
+      "type": "contrastsWith",
+      "from": "code-map-vs-product-knowledge",
+      "to": "explicit-authoring",
+      "label": "boundary",
+      "description": "Code maps must not override explicit authoring",
+      "source": "authored"
+    },
+    {
+      "id": "open-md-includes-graph",
+      "type": "partOf",
+      "from": "code-map-vs-product-knowledge",
+      "to": "open-markdown",
+      "description": "Authored GRAPH.json ships with open Markdown agent artifacts",
+      "source": "authored"
+    },
+    {
+      "id": "diagram-ref-57",
+      "type": "diagramNode",
+      "from": "docify-dual-audience",
+      "to": "explicit-authoring",
+      "label": "Authors",
+      "source": "authored"
+    },
+    {
+      "id": "diagram-ref-58",
+      "type": "diagramNode",
+      "from": "docify-dual-audience",
+      "to": "open-markdown",
+      "label": "Agent package",
+      "source": "authored"
+    },
+    {
+      "id": "related-59",
+      "type": "relatedTo",
+      "from": "docify-dual-audience",
+      "to": "explicit-authoring",
+      "source": "authored"
+    },
+    {
+      "id": "related-60",
+      "type": "relatedTo",
+      "from": "docify-dual-audience",
+      "to": "open-markdown",
+      "source": "authored"
+    },
+    {
+      "id": "use-case-see-61",
+      "type": "relatedTo",
+      "from": "orient-docify",
+      "to": "00-platform-overview",
+      "source": "authored"
+    },
+    {
+      "id": "use-case-see-62",
+      "type": "relatedTo",
+      "from": "map-packages",
+      "to": "01-packages",
+      "source": "authored"
+    },
+    {
+      "id": "use-case-see-63",
+      "type": "relatedTo",
+      "from": "wire-product-library",
+      "to": "02-authoring",
+      "source": "authored"
+    },
+    {
+      "id": "use-case-see-64",
+      "type": "relatedTo",
+      "from": "wire-product-library",
+      "to": "05-design",
+      "source": "authored"
+    },
+    {
+      "id": "use-case-see-65",
+      "type": "relatedTo",
+      "from": "ship-human-site",
+      "to": "03-for-humans",
+      "source": "authored"
+    },
+    {
+      "id": "use-case-see-66",
+      "type": "relatedTo",
+      "from": "ship-agent-packs",
+      "to": "04-for-agents",
+      "source": "authored"
+    },
+    {
+      "id": "use-case-see-67",
+      "type": "relatedTo",
+      "from": "keep-one-design",
+      "to": "05-design",
+      "source": "authored"
+    }
+  ],
+  "stats": {
+    "nodeCount": 30,
+    "edgeCount": 71,
+    "orphanCount": 4,
+    "incompleteTopicHubs": 0,
+    "communityCount": 10,
+    "godNodes": [
+      {
+        "id": "explicit-authoring",
+        "type": "concept",
+        "title": "Explicit authoring",
+        "degree": 21
+      },
+      {
+        "id": "open-markdown",
+        "type": "concept",
+        "title": "Open Markdown baseline",
+        "degree": 14
+      },
+      {
+        "id": "what-is-how-to-cluster",
+        "type": "concept",
+        "title": "What-is / How-to topic cluster",
+        "degree": 14
+      },
+      {
+        "id": "code-map-vs-product-knowledge",
+        "type": "concept",
+        "title": "Code map vs product knowledge",
+        "degree": 12
+      },
+      {
+        "id": "author-a-topic-cluster",
+        "type": "guide",
+        "title": "Author a What-is / How-to topic cluster",
+        "degree": 12
+      },
+      {
+        "id": "scaffold-concept",
+        "type": "guide",
+        "title": "Scaffold a concept page",
+        "degree": 10
+      },
+      {
+        "id": "suggest-topics-from-code-map",
+        "type": "guide",
+        "title": "Suggest topics from a code map",
+        "degree": 9
+      },
+      {
+        "id": "guide-vs-scenario",
+        "type": "concept",
+        "title": "Guides vs scenarios vs journeys",
+        "degree": 8
+      },
+      {
+        "id": "topic-cluster-frontmatter",
+        "type": "example",
+        "title": "Topic cluster link fields",
+        "degree": 8
+      },
+      {
+        "id": "product-site-copy-policy",
+        "type": "concept",
+        "title": "Product-site copy is derived, then approved",
+        "degree": 5
+      },
+      {
+        "id": "derive-approve-product-site-copy",
+        "type": "guide",
+        "title": "Derive and approve product-site copy",
+        "degree": 5
+      },
+      {
+        "id": "choose-content-type",
+        "type": "scenario",
+        "title": "Choose the right Docify content type",
+        "degree": 4
+      }
+    ],
+    "oneWayRelated": [
+      {
+        "from": "guide-vs-scenario",
+        "to": "explicit-authoring"
+      },
+      {
+        "from": "code-map-vs-product-knowledge",
+        "to": "what-is-how-to-cluster"
+      },
+      {
+        "from": "product-site-copy-policy",
+        "to": "explicit-authoring"
+      },
+      {
+        "from": "scaffold-concept",
+        "to": "explicit-authoring"
+      },
+      {
+        "from": "scaffold-concept",
+        "to": "what-is-how-to-cluster"
+      },
+      {
+        "from": "author-a-topic-cluster",
+        "to": "what-is-how-to-cluster"
+      },
+      {
+        "from": "author-a-topic-cluster",
+        "to": "scaffold-concept"
+      },
+      {
+        "from": "suggest-topics-from-code-map",
+        "to": "code-map-vs-product-knowledge"
+      },
+      {
+        "from": "suggest-topics-from-code-map",
+        "to": "author-a-topic-cluster"
+      },
+      {
+        "from": "suggest-topics-from-code-map",
+        "to": "scaffold-concept"
+      },
+      {
+        "from": "derive-approve-product-site-copy",
+        "to": "product-site-copy-policy"
+      },
+      {
+        "from": "derive-approve-product-site-copy",
+        "to": "explicit-authoring"
+      },
+      {
+        "from": "guide-vs-scenario",
+        "to": "explicit-authoring"
+      },
+      {
+        "from": "docify-dual-audience",
+        "to": "explicit-authoring"
+      },
+      {
+        "from": "docify-dual-audience",
+        "to": "open-markdown"
+      },
+      {
+        "from": "orient-docify",
+        "to": "00-platform-overview"
+      },
+      {
+        "from": "map-packages",
+        "to": "01-packages"
+      },
+      {
+        "from": "wire-product-library",
+        "to": "02-authoring"
+      },
+      {
+        "from": "wire-product-library",
+        "to": "05-design"
+      },
+      {
+        "from": "ship-human-site",
+        "to": "03-for-humans"
+      },
+      {
+        "from": "ship-agent-packs",
+        "to": "04-for-agents"
+      },
+      {
+        "from": "keep-one-design",
+        "to": "05-design"
+      }
+    ]
+  }
+}

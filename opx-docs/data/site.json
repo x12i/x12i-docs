@@ -1,0 +1,25 @@
+{
+  "product": "opx",
+  "brand": "opx · docs",
+  "brandAccent": "docs",
+  "siteUrl": "https://docs.opx.x12i.com",
+  "knowledgePackage": "@x12i/opx-docs",
+  "footer": "docs.opx.x12i.com",
+  "accent": "oklch(48% 0.11 75)",
+  "accentAlt": "oklch(52% 0.12 200)",
+  "productUrl": "https://memorix.x12i.com",
+  "nav": [
+    { "label": "Getting started", "href": "/getting-started" },
+    { "label": "Use cases", "href": "/use-cases" },
+    { "label": "Catalog", "href": "/catalog" },
+    { "label": "Agents/SDK", "href": "/agents" }
+  ],
+  "footerLinks": [
+    { "label": "Docs home", "href": "/docs" },
+    { "label": "Getting started", "href": "/getting-started" },
+    { "label": "Use cases", "href": "/use-cases" },
+    { "label": "Catalog", "href": "/catalog" },
+    { "label": "Memorix docs", "href": "https://docs.memorix.x12i.com" },
+    { "label": "GitHub monorepo", "href": "https://github.com/x12i/memorix-mono-repo" }
+  ]
+}

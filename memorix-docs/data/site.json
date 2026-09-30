@@ -1,0 +1,31 @@
+{
+  "product": "memorix",
+  "brand": "memorix · docs",
+  "brandAccent": "docs",
+  "siteUrl": "https://docs.memorix.x12i.com",
+  "knowledgePackage": "@x12i/memorix-docs",
+  "footer": "docs.memorix.x12i.com",
+  "accent": "oklch(55% 0.15 260)",
+  "accentAlt": "oklch(60% 0.15 40)",
+  "productUrl": "https://memorix.x12i.com",
+  "nav": [
+    { "label": "Getting started", "href": "/getting-started" },
+    { "label": "Journey", "href": "/journey" },
+    { "label": "Search", "href": "/search" },
+    { "label": "Use cases", "href": "/use-cases" },
+    { "label": "Catalog", "href": "/catalog" }
+  ],
+  "footerLinks": [
+    { "label": "Docs home", "href": "/docs" },
+    { "label": "Getting started", "href": "/getting-started" },
+    { "label": "Journey", "href": "/journey" },
+    { "label": "Search", "href": "/search" },
+    { "label": "Explore", "href": "/explore" },
+    { "label": "Concepts", "href": "/concepts" },
+    { "label": "Guides", "href": "/guides" },
+    { "label": "Use cases", "href": "/use-cases" },
+    { "label": "Catalog", "href": "/catalog" },
+    { "label": "Agents/SDK", "href": "/agents" },
+    { "label": "GitHub monorepo README", "href": "https://github.com/x12i/memorix-mono-repo" }
+  ]
+}

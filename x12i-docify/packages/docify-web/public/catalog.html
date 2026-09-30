@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/extras.css">
+</head>
+<body>
+<div id="topbar-slot"></div>
+<main>
+ <div class="catalog-header">
+ <div class="kicker" id="kicker">catalog</div>
+ <h1 id="title">Books</h1>
+ <p id="lead">Browse field guides for this product.</p>
+ </div>
+ <div id="families"></div>
+</main>
+<footer class="site-footer" id="footer"></footer>
+<script src="/app.js"></script>
+<script>
+ Promise.all([loadCatalog(), loadSite(), loadJson("/agent-manifest.json")]).then(([catalog, site, manifest]) => {
+ const role = qs("role") || "developers";
+ document.title = "Catalog · " + site.brand;
+ document.getElementById("kicker").textContent = roleLabel(catalog, role) + " catalog";
+ document.getElementById("title").textContent = roleLabel(catalog, role) + " books";
+ document.getElementById("lead").textContent = (catalog.roles.find(r => r.id === role) || {}).description || "";
+ document.getElementById("footer").innerHTML = renderSiteFooter(site);
+ document.getElementById("topbar-slot").innerHTML = renderTopbar(site.brand, site.brandAccent, { role });
+
+ const books = catalog.books.filter((b) => (b.audiences || b.roles || []).includes(role) || (b.audiences || []).includes(role));
+ const byFam = {};
+ for (const f of catalog.families) byFam[f.id] = { family: f, books: [] };
+ for (const b of books) {
+ if (!byFam[b.familyId]) continue;
+ byFam[b.familyId].books.push(b);
+ }
+
+ document.getElementById("families").innerHTML = catalog.families.map((f) => {
+ const group = byFam[f.id];
+ if (!group || !group.books.length) {
+ return `<section class="family-section" style="--family-color:${f.color}">
+ <div class="family-heading"><h2>${escapeHtml(f.name)}</h2><span class="fam-tagline">${escapeHtml(f.tagline)}</span></div>
+ <div class="coming-soon-card"><div class="stamp">Coming soon</div><p>No ${escapeHtml(role)} books in this family yet.</p></div>
+ </section>`;
+ }
+ const cards = group.books.map((b) => {
+ const mBook = manifest.books.find((x) => x.id === b.id);
+ const md = mBook?.md?.[role];
+ const pdf = mBook?.pdf?.[role];
+ return `<article class="book-card" style="--book-color:${b.color}">
+ <div class="stripe"></div>
+ <div class="body">
+ <span class="kicker-tag">${escapeHtml(b.kicker)}</span>
+ <h3>${escapeHtml(b.title)}</h3>
+ <div class="subtitle">${escapeHtml(b.subtitle || "")}</div>
+ <p class="blurb">${escapeHtml(b.blurb)}</p>
+ <div class="tags">${(b.tags||[]).map(t => `<span class="tag-pill">${escapeHtml(t)}</span>`).join("")}</div>
+ <div class="actions">
+ <a class="btn btn-primary" href="/read?book=${encodeURIComponent(b.id)}&role=${encodeURIComponent(role)}">Read</a>
+ ${md ? `<a class="btn btn-secondary" href="${downloadHref(md)}" download>MD</a>` : ""}
+ ${pdf ? `<a class="btn btn-secondary" href="${downloadHref(pdf)}" download>PDF</a>` : ""}
+ </div>
+ </div>
+ </article>`;
+ }).join("");
+ return `<section class="family-section" style="--family-color:${f.color}">
+ <div class="family-heading"><h2>${escapeHtml(f.name)}</h2><span class="fam-tagline">${escapeHtml(f.tagline)}</span></div>
+ <div class="book-grid">${cards}</div>
+ </section>`;
+ }).join("");
+ });
+</script>
+</body>
+</html>

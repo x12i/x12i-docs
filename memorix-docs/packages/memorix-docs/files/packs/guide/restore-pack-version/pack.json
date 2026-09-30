@@ -1,0 +1,16 @@
+{
+  "id": "guide/restore-pack-version",
+  "type": "guide",
+  "title": "Restore a previous pack version",
+  "summary": "Roll live metadata back to a saved Magit commit with explicit confirm.",
+  "markdownPath": "guides/restore-pack-version.md",
+  "files": [
+    "guides/restore-pack-version.md"
+  ],
+  "related": [
+    "pack-versioning",
+    "explicit-metadata-installation",
+    "pack-versioning",
+    "explicit-metadata-installation"
+  ]
+}

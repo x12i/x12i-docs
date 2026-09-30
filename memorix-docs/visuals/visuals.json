@@ -1,0 +1,36 @@
+{
+  "visuals": [
+    {
+      "id": "scope-apply",
+      "src": "images/scope-apply.png",
+      "alt": "Studio scope selector with organization and agent chosen before Apply scope",
+      "caption": "Scope must be applied explicitly before work begins.",
+      "whatToNotice": [
+        "Organization and agent are named",
+        "Apply scope is a deliberate action",
+        "Scope is not decorative chrome"
+      ],
+      "whyItMatters": "Wrong scope risks cross-workspace writes.",
+      "conceptIds": ["org-agent-scope"],
+      "clientId": "memorix-studio",
+      "screenId": "scope",
+      "flowId": "apply-scope"
+    },
+    {
+      "id": "revision-conflict",
+      "src": "images/revision-conflict.png",
+      "alt": "Conflict dialog showing stale expected revision while record remains unchanged",
+      "caption": "Stale writers are rejected; the record stays at the newer revision.",
+      "whatToNotice": [
+        "Expected revision is shown",
+        "Record was not mutated",
+        "Recovery is reload and retry"
+      ],
+      "whyItMatters": "Revision preconditions preserve newer data.",
+      "conceptIds": ["record-revisions"],
+      "clientId": "memorix-studio",
+      "screenId": "workflow",
+      "flowId": "handle-revision-conflict"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "tutorial/first-revision-safe-record",
+  "type": "tutorial",
+  "title": "Read and write the first revision-safe record",
+  "summary": "Practice expected-revision writes on sample data.",
+  "markdownPath": "tutorials/first-revision-safe-record.md",
+  "files": [
+    "tutorials/first-revision-safe-record.md"
+  ],
+  "related": [
+    "record-revisions"
+  ]
+}

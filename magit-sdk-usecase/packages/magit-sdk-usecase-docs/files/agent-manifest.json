@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "product": "magit-sdk-usecase",
+  "site": "https://sdk-usecase.magit.x12i.com",
+  "knowledgePackage": "@x12i/magit-sdk-usecase-docs",
+  "packageVersion": "1.0.0",
+  "generatedAt": "2026-08-12T18:59:30.191Z",
+  "platformVersion": "1.7.0",
+  "roles": [
+    "developers",
+    "builders"
+  ],
+  "books": [
+    {
+      "id": "01-embed-as-sdk",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/01-embed-as-sdk/developers.md",
+        "builders": "downloads/books/01-embed-as-sdk/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/01-embed-as-sdk/developers.chapters.json",
+        "builders": "downloads/books/01-embed-as-sdk/builders.chapters.json"
+      }
+    }
+  ],
+  "useCases": [
+    {
+      "id": "memorix-embeds-magit-sdk",
+      "title": "Embed Magit like Memorix",
+      "md": "downloads/use-cases/memorix-embeds-magit-sdk.md",
+      "path": [
+        {
+          "bookId": "01-embed-as-sdk",
+          "audience": "developers",
+          "chapters": [
+            "the-central-mental-model",
+            "why-magit",
+            "how-memorix-embeds",
+            "mode-a-and-b",
+            "channels-and-release-sets",
+            "hard-rules",
+            "map-for-other-sdks"
+          ]
+        },
+        {
+          "bookId": "01-embed-as-sdk",
+          "audience": "builders",
+          "chapters": [
+            "the-central-mental-model",
+            "why-magit",
+            "what-studio-sees",
+            "channels-and-release-sets",
+            "hard-rules",
+            "ops-cutover"
+          ]
+        }
+      ]
+    }
+  ],
+  "library": {
+    "md": "downloads/library/all.md",
+    "pdf": null,
+    "byAudience": {
+      "developers": {
+        "md": "downloads/library/developers.md",
+        "pdf": null
+      },
+      "builders": {
+        "md": "downloads/library/builders.md",
+        "pdf": null
+      }
+    }
+  },
+  "indexes": {
+    "indexMd": "INDEX.md",
+    "searchJson": "SEARCH.json",
+    "graphJson": "GRAPH.json",
+    "graphReport": "GRAPH_REPORT.md"
+  },
+  "concepts": [],
+  "guides": [],
+  "scenarios": [],
+  "decisions": [],
+  "glossary": [],
+  "visuals": [],
+  "diagrams": [],
+  "relationships": [],
+  "tutorials": [],
+  "examples": [],
+  "sampleData": [],
+  "uiClients": [],
+  "apis": [],
+  "packs": []
+}

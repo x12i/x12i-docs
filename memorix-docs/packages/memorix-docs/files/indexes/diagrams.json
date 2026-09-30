@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "memorix-central-journey",
+      "title": "Memorix central product journey",
+      "summary": "Conceptual path from scope through metadata, records, relationships, analysis, and decisions.",
+      "path": "diagrams/memorix-central-journey.md"
+    },
+    {
+      "id": "agent-inheritance",
+      "title": "Agent inheritance",
+      "summary": "Parent and child agents resolve into effective definitions.",
+      "path": "diagrams/agent-inheritance.md"
+    },
+    {
+      "id": "metadata-lifecycle",
+      "title": "Metadata lifecycle",
+      "summary": "Pack → optional save/stage version → validate → explicit install → effective resolution → runtime; proposals stage then install explicitly.",
+      "path": "diagrams/metadata-lifecycle.md"
+    },
+    {
+      "id": "record-content-model",
+      "title": "Record and content model",
+      "summary": "Record identity relates to object type, content type, category, raw, snapshots, and composition.",
+      "path": "diagrams/record-content-model.md"
+    },
+    {
+      "id": "people-union-diagram",
+      "title": "People abstract union",
+      "summary": "Employees and contractors bind into the People abstract projection.",
+      "path": "diagrams/people-union-diagram.md"
+    },
+    {
+      "id": "relationship-traversal",
+      "title": "Relationship definition to traversal",
+      "summary": "Definition versus stored reference; forward/inverse; resolved versus unresolved.",
+      "path": "diagrams/relationship-traversal.md"
+    },
+    {
+      "id": "revision-safe-write",
+      "title": "Revision-safe write flow",
+      "summary": "Load, write with expected revision, success or conflict with reload/retry.",
+      "path": "diagrams/revision-safe-write.md"
+    },
+    {
+      "id": "intelligence-journey",
+      "title": "Intelligence journey",
+      "summary": "Evidence can yield analysis, decision, and proposals that still require explicit install.",
+      "path": "diagrams/intelligence-journey.md"
+    }
+  ]
+}

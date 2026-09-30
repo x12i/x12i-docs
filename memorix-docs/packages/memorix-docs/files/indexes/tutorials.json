@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "start-with-sample-data",
+      "title": "Start Memorix with the sample dataset",
+      "summary": "Load the synthetic dataset and confirm scope.",
+      "path": "tutorials/start-with-sample-data.md"
+    },
+    {
+      "id": "first-revision-safe-record",
+      "title": "Read and write the first revision-safe record",
+      "summary": "Practice expected-revision writes on sample data.",
+      "path": "tutorials/first-revision-safe-record.md"
+    },
+    {
+      "id": "compare-views",
+      "title": "Compare raw, composed, and abstract views",
+      "summary": "See fidelity differences on the same subjects.",
+      "path": "tutorials/compare-views.md"
+    },
+    {
+      "id": "relationships-lab",
+      "title": "Define, store, and traverse relationships",
+      "summary": "Hands-on relationship definition and traversal.",
+      "path": "tutorials/relationships-lab.md"
+    },
+    {
+      "id": "conflict-lab",
+      "title": "Recover from a stale revision conflict",
+      "summary": "Trigger and recover from a conflict using sample data.",
+      "path": "tutorials/conflict-lab.md"
+    },
+    {
+      "id": "install-pack-lab",
+      "title": "Validate and explicitly install a metadata pack",
+      "summary": "Practice validation versus confirmation.",
+      "path": "tutorials/install-pack-lab.md"
+    },
+    {
+      "id": "analysis-decision-lab",
+      "title": "Move from records to analysis and a decision",
+      "summary": "Create analysis then a distinct decision on sample evidence.",
+      "path": "tutorials/analysis-decision-lab.md"
+    },
+    {
+      "id": "add-aps-simulation-to-service",
+      "title": "Add APS simulation to a service or connector",
+      "summary": "Declare capabilities.simulation, ship pack.simulation.json assets, and wire Studio simulation mode — always via @x12i/api-simulator, never a private mock server.",
+      "path": "tutorials/add-aps-simulation-to-service.md"
+    }
+  ]
+}

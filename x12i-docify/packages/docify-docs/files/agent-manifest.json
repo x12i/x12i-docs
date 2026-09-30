@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "product": "docify",
+  "site": "https://docs.docify.x12i.com",
+  "knowledgePackage": "@x12i/docify",
+  "packageVersion": "1.7.0",
+  "generatedAt": "2026-08-05T09:51:16.933Z",
+  "platformVersion": "1.7.0",
+  "roles": [
+    "developers",
+    "builders"
+  ],
+  "books": [
+    {
+      "id": "00-platform-overview",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/00-platform-overview/developers.md",
+        "builders": "downloads/books/00-platform-overview/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/00-platform-overview/developers.chapters.json",
+        "builders": "downloads/books/00-platform-overview/builders.chapters.json"
+      }
+    },
+    {
+      "id": "01-packages",
+      "audiences": [
+        "developers"
+      ],
+      "md": {
+        "developers": "downloads/books/01-packages/developers.md"
+      },
+      "pdf": {
+        "developers": null
+      },
+      "chapters": {
+        "developers": "downloads/books/01-packages/developers.chapters.json"
+      }
+    },
+    {
+      "id": "02-authoring",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/02-authoring/developers.md",
+        "builders": "downloads/books/02-authoring/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/02-authoring/developers.chapters.json",
+        "builders": "downloads/books/02-authoring/builders.chapters.json"
+      }
+    },
+    {
+      "id": "03-for-humans",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/03-for-humans/developers.md",
+        "builders": "downloads/books/03-for-humans/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/03-for-humans/developers.chapters.json",
+        "builders": "downloads/books/03-for-humans/builders.chapters.json"
+      }
+    },
+    {
+      "id": "04-for-agents",
+      "audiences": [
+        "developers"
+      ],
+      "md": {
+        "developers": "downloads/books/04-for-agents/developers.md"
+      },
+      "pdf": {
+        "developers": null
+      },
+      "chapters": {
+        "developers": "downloads/books/04-for-agents/developers.chapters.json"
+      }
+    },
+    {
+      "id": "05-design",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/05-design/developers.md",
+        "builders": "downloads/books/05-design/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/05-design/developers.chapters.json",
+        "builders": "downloads/books/05-design/builders.chapters.json"
+      }
+    },
+    {
+      "id": "06-getting-started-and-tutorials",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/06-getting-started-and-tutorials/developers.md",
+        "builders": "downloads/books/06-getting-started-and-tutorials/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/06-getting-started-and-tutorials/developers.chapters.json",
+        "builders": "downloads/books/06-getting-started-and-tutorials/builders.chapters.json"
+      }
+    }
+  ],
+  "useCases": [
+    {
+      "id": "orient-docify",
+      "title": "Orient on x12i-docify",
+      "md": "downloads/use-cases/orient-docify.md",
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": [
+            "the-central-idea",
+            "1-what-x12i-docify-is",
+            "2-layers",
+            "4-where-to-go-next"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map-packages",
+      "title": "Map the @x12i/docify-* packages",
+      "md": "downloads/use-cases/map-packages.md",
+      "path": [
+        {
+          "bookId": "01-packages",
+          "audience": "developers",
+          "chapters": [
+            "1-package-table",
+            "2-dependency-shape",
+            "3-publish-and-install"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wire-product-library",
+      "title": "Wire a product docs library",
+      "md": "downloads/use-cases/wire-product-library.md",
+      "path": [
+        {
+          "bookId": "02-authoring",
+          "audience": "developers",
+          "chapters": [
+            "1-recipe",
+            "2-content-layout",
+            "3-data-contracts",
+            "4-build-pipeline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ship-human-site",
+      "title": "Ship the human web app",
+      "md": "downloads/use-cases/ship-human-site.md",
+      "path": [
+        {
+          "bookId": "03-for-humans",
+          "audience": "developers",
+          "chapters": [
+            "1-best-form-for-humans",
+            "2-typical-flow",
+            "3-what-the-bundle-emits"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ship-agent-packs",
+      "title": "Ship agent markdown and knowledge SDK",
+      "md": "downloads/use-cases/ship-agent-packs.md",
+      "path": [
+        {
+          "bookId": "04-for-agents",
+          "audience": "developers",
+          "chapters": [
+            "1-best-form-for-agents",
+            "2-discovery",
+            "3-knowledge-sdk",
+            "4-install-contract"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "keep-one-design",
+      "title": "Keep one design system",
+      "md": "downloads/use-cases/keep-one-design.md",
+      "path": [
+        {
+          "bookId": "05-design",
+          "audience": "builders",
+          "chapters": [
+            "1-principle",
+            "2-identity",
+            "3-surfaces",
+            "4-do-not"
+          ]
+        }
+      ]
+    }
+  ],
+  "library": {
+    "md": "downloads/library/all.md",
+    "pdf": null,
+    "byAudience": {
+      "developers": {
+        "md": "downloads/library/developers.md",
+        "pdf": null
+      },
+      "builders": {
+        "md": "downloads/library/builders.md",
+        "pdf": null
+      }
+    }
+  },
+  "indexes": {
+    "indexMd": "INDEX.md",
+    "searchJson": "SEARCH.json",
+    "graphJson": "GRAPH.json",
+    "graphReport": "GRAPH_REPORT.md"
+  },
+  "concepts": [
+    {
+      "id": "explicit-authoring",
+      "title": "Explicit authoring",
+      "md": "concepts/explicit-authoring.md"
+    },
+    {
+      "id": "open-markdown",
+      "title": "Open Markdown baseline",
+      "md": "concepts/open-markdown.md"
+    },
+    {
+      "id": "guide-vs-scenario",
+      "title": "Guides vs scenarios vs journeys",
+      "md": "concepts/guide-vs-scenario.md"
+    },
+    {
+      "id": "what-is-how-to-cluster",
+      "title": "What-is / How-to topic cluster",
+      "md": "concepts/what-is-how-to-cluster.md"
+    },
+    {
+      "id": "code-map-vs-product-knowledge",
+      "title": "Code map vs product knowledge",
+      "md": "concepts/code-map-vs-product-knowledge.md"
+    },
+    {
+      "id": "product-site-copy-policy",
+      "title": "Product-site copy is derived, then approved",
+      "md": "concepts/product-site-copy-policy.md"
+    }
+  ],
+  "guides": [
+    {
+      "id": "scaffold-concept",
+      "title": "Scaffold a concept page",
+      "md": "guides/scaffold-concept.md"
+    },
+    {
+      "id": "author-a-topic-cluster",
+      "title": "Author a What-is / How-to topic cluster",
+      "md": "guides/author-a-topic-cluster.md"
+    },
+    {
+      "id": "suggest-topics-from-code-map",
+      "title": "Suggest topics from a code map",
+      "md": "guides/suggest-topics-from-code-map.md"
+    },
+    {
+      "id": "derive-approve-product-site-copy",
+      "title": "Derive and approve product-site copy",
+      "md": "guides/derive-approve-product-site-copy.md"
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "choose-content-type",
+      "title": "Choose the right Docify content type",
+      "md": "scenarios/choose-content-type.md"
+    }
+  ],
+  "decisions": [],
+  "glossary": [
+    {
+      "id": "docify",
+      "term": "Docify",
+      "md": "glossary/docify.md"
+    },
+    {
+      "id": "search-json",
+      "term": "SEARCH.json",
+      "md": "glossary/search-json.md"
+    }
+  ],
+  "visuals": [],
+  "diagrams": [
+    {
+      "id": "docify-dual-audience",
+      "title": "One library, two consumption surfaces",
+      "md": "diagrams/docify-dual-audience.md",
+      "source": "diagrams/sources/docify-dual-audience.mmd"
+    },
+    {
+      "id": "auth-flow",
+      "title": "Authentication flow",
+      "md": "diagrams/auth-flow.md",
+      "source": "diagrams/sources/auth-flow.puml"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "explicit-to-open-md",
+      "type": "prerequisiteOf",
+      "from": "explicit-authoring",
+      "to": "open-markdown"
+    },
+    {
+      "id": "types-related",
+      "type": "relatedTo",
+      "from": "guide-vs-scenario",
+      "to": "explicit-authoring"
+    },
+    {
+      "id": "code-map-boundary",
+      "type": "contrastsWith",
+      "from": "code-map-vs-product-knowledge",
+      "to": "explicit-authoring"
+    },
+    {
+      "id": "open-md-includes-graph",
+      "type": "partOf",
+      "from": "code-map-vs-product-knowledge",
+      "to": "open-markdown"
+    }
+  ],
+  "tutorials": [],
+  "examples": [
+    {
+      "id": "topic-cluster-frontmatter",
+      "title": "Topic cluster link fields",
+      "md": "examples/topic-cluster-frontmatter.md"
+    },
+    {
+      "id": "product-site-copy-status",
+      "title": "copyStatus lifecycle",
+      "md": "examples/product-site-copy-status.md"
+    }
+  ],
+  "sampleData": [],
+  "uiClients": [],
+  "apis": [],
+  "packs": [
+    {
+      "id": "concept/explicit-authoring",
+      "type": "concept",
+      "path": "packs/concept/explicit-authoring"
+    },
+    {
+      "id": "concept/open-markdown",
+      "type": "concept",
+      "path": "packs/concept/open-markdown"
+    },
+    {
+      "id": "concept/guide-vs-scenario",
+      "type": "concept",
+      "path": "packs/concept/guide-vs-scenario"
+    },
+    {
+      "id": "concept/what-is-how-to-cluster",
+      "type": "concept",
+      "path": "packs/concept/what-is-how-to-cluster"
+    },
+    {
+      "id": "concept/code-map-vs-product-knowledge",
+      "type": "concept",
+      "path": "packs/concept/code-map-vs-product-knowledge"
+    },
+    {
+      "id": "concept/product-site-copy-policy",
+      "type": "concept",
+      "path": "packs/concept/product-site-copy-policy"
+    },
+    {
+      "id": "guide/scaffold-concept",
+      "type": "guide",
+      "path": "packs/guide/scaffold-concept"
+    },
+    {
+      "id": "guide/author-a-topic-cluster",
+      "type": "guide",
+      "path": "packs/guide/author-a-topic-cluster"
+    },
+    {
+      "id": "guide/suggest-topics-from-code-map",
+      "type": "guide",
+      "path": "packs/guide/suggest-topics-from-code-map"
+    },
+    {
+      "id": "guide/derive-approve-product-site-copy",
+      "type": "guide",
+      "path": "packs/guide/derive-approve-product-site-copy"
+    },
+    {
+      "id": "scenario/choose-content-type",
+      "type": "scenario",
+      "path": "packs/scenario/choose-content-type"
+    }
+  ]
+}

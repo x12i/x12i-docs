@@ -1,0 +1,11 @@
+{
+  "id": "scenario/save-version-not-install",
+  "type": "scenario",
+  "title": "A pack version was saved but not installed",
+  "summary": "Save version succeeded; effective metadata is still the previous install.",
+  "markdownPath": "scenarios/save-version-not-install.md",
+  "files": [
+    "scenarios/save-version-not-install.md"
+  ],
+  "related": []
+}

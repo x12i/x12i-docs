@@ -1,0 +1,16 @@
+{
+  "name": "opx-docs-workspace",
+  "private": true,
+  "type": "module",
+  "description": "OpX docs content library + knowledge SDK (uses root x12i-docify platform).",
+  "scripts": {
+    "docs": "node scripts/docs.mjs",
+    "docs:serve": "node scripts/docs.mjs --no-open",
+    "docs:rebuild": "node scripts/docs.mjs --rebuild",
+    "build:platform": "npm run build --prefix ../x12i-docify",
+    "build:bundle": "node scripts/build-bundle.mjs",
+    "build:knowledge": "node scripts/build-knowledge.mjs && npm run build --prefix packages/opx-docs",
+    "build": "npm run build:platform && DOCIFY_PDF=0 npm run build:bundle && npm run build:knowledge",
+    "test": "npm test --prefix packages/opx-docs"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "guide/inspect-agent-inheritance",
+  "type": "guide",
+  "title": "Inspect agent inheritance and effective definitions",
+  "summary": "Confirm parent contributions before relying on local agent files.",
+  "markdownPath": "guides/inspect-agent-inheritance.md",
+  "files": [
+    "guides/inspect-agent-inheritance.md"
+  ],
+  "related": [
+    "agents-inheritance",
+    "effective-metadata",
+    "agents-inheritance",
+    "effective-metadata"
+  ]
+}

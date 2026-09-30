@@ -1,0 +1,175 @@
+{
+  "sequences": [
+    {
+      "id": "docify-adoption-path",
+      "title": "Using docify in a monorepo",
+      "lead": "The full sequence — from understanding the platform to a published docs library and knowledge package. Required steps make the path work; optional steps deepen it.",
+      "steps": [
+        {
+          "id": "mental-model",
+          "label": "Understand the platform",
+          "summary": "One content library, two surfaces: a website for humans and Markdown packs + a knowledge SDK for agents. Products never fork theme or web UI.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "00-platform-overview",
+              "audience": "developers",
+              "chapters": ["the-central-idea"],
+              "label": "Platform Overview — the central idea"
+            },
+            {
+              "bookId": "00-platform-overview",
+              "audience": "builders",
+              "chapters": ["the-central-idea"],
+              "label": "Platform Overview — the central idea"
+            }
+          ]
+        },
+        {
+          "id": "run-the-site",
+          "label": "Run the docs site locally",
+          "summary": "Build the platform packages and serve the dogfood site. Confirm docs home, catalog, and a book landing render.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "06-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["4-tutorial-run-the-docs-site"],
+              "label": "Tutorial — run the docs site"
+            },
+            {
+              "bookId": "06-getting-started-and-tutorials",
+              "audience": "builders",
+              "chapters": ["4-tutorial-run-the-docs-site"],
+              "label": "Tutorial — run the docs site"
+            }
+          ]
+        },
+        {
+          "id": "authoring-order",
+          "label": "Learn the authoring order",
+          "summary": "Site identity → catalog → books → landings → use cases → journey → site pages → build. Nouns before paths before surfaces.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "06-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["3-best-practice-authoring-order"],
+              "label": "Best practice — authoring order"
+            },
+            {
+              "bookId": "06-getting-started-and-tutorials",
+              "audience": "builders",
+              "chapters": ["3-best-practice-authoring-order"],
+              "label": "Best practice — authoring order"
+            }
+          ]
+        },
+        {
+          "id": "author-a-book",
+          "label": "Author a book",
+          "summary": "Write BOOK.md chapters, add the landing, register in the catalog, link from use cases. The build validates every id and chapter slug.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "06-getting-started-and-tutorials",
+              "audience": "builders",
+              "chapters": ["5-tutorial-author-a-book"],
+              "label": "Tutorial — author a book"
+            },
+            {
+              "bookId": "02-authoring",
+              "audience": "developers",
+              "chapters": ["1-recipe"],
+              "label": "Authoring a Library — recipe"
+            }
+          ]
+        },
+        {
+          "id": "publish-knowledge",
+          "label": "Publish the knowledge package",
+          "summary": "Ship @…-docs so agents can install versioned product truth as a devDependency.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "06-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["6-tutorial-publish-the-knowledge-package"],
+              "label": "Tutorial — publish the knowledge package"
+            }
+          ]
+        },
+        {
+          "id": "wire-agents",
+          "label": "Give the docs to your agents",
+          "summary": "npm i -D @…-docs, then point agent rules at the package. Agents read chapter indexes and use-case packs, not scraped HTML.",
+          "required": true,
+          "links": [
+            {
+              "bookId": "06-getting-started-and-tutorials",
+              "audience": "developers",
+              "chapters": ["1-installation-for-agents"],
+              "label": "Installation for agents"
+            },
+            {
+              "bookId": "04-for-agents",
+              "audience": "developers",
+              "chapters": ["3-knowledge-sdk"],
+              "label": "For Agents — knowledge SDK"
+            }
+          ]
+        },
+        {
+          "id": "package-map",
+          "label": "Map the platform packages",
+          "summary": "Which @x12i/docify-* package owns what — useful when wiring build scripts or debugging the bundle.",
+          "required": false,
+          "audience": "developers",
+          "links": [
+            {
+              "bookId": "01-packages",
+              "audience": "developers",
+              "chapters": ["1-package-table"],
+              "label": "Packages — package table"
+            }
+          ]
+        },
+        {
+          "id": "shape-navigation",
+          "label": "Shape human navigation",
+          "summary": "Roles, use cases, catalog, reader — how the site guides first-time readers.",
+          "required": false,
+          "audience": "builders",
+          "links": [
+            {
+              "bookId": "03-for-humans",
+              "audience": "builders",
+              "chapters": ["2-typical-flow"],
+              "label": "For Humans — typical flow"
+            }
+          ]
+        },
+        {
+          "id": "design-system",
+          "label": "Stay inside the design system",
+          "summary": "Theme tokens and surfaces are shared; products change naming and content only.",
+          "required": false,
+          "links": [
+            {
+              "bookId": "05-design",
+              "audience": "developers",
+              "chapters": ["preamble"],
+              "label": "Design System"
+            },
+            {
+              "bookId": "05-design",
+              "audience": "builders",
+              "chapters": ["preamble"],
+              "label": "Design System"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

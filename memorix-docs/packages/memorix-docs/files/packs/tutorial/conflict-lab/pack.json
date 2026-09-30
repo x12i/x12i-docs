@@ -1,0 +1,13 @@
+{
+  "id": "tutorial/conflict-lab",
+  "type": "tutorial",
+  "title": "Recover from a stale revision conflict",
+  "summary": "Trigger and recover from a conflict using sample data.",
+  "markdownPath": "tutorials/conflict-lab.md",
+  "files": [
+    "tutorials/conflict-lab.md"
+  ],
+  "related": [
+    "record-revisions"
+  ]
+}

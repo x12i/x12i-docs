@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "00-opx-agent-pack",
+      "title": "OpX Agent Pack",
+      "summary": "Pack layout, opx-source, harness (up/down/reset/accept), V2 goldens, and sandbox* install for agentIds: [\"opx\"].",
+      "path": "books/00-opx-agent-pack/"
+    }
+  ]
+}

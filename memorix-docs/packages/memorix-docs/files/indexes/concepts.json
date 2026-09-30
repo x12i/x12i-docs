@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "org-agent-scope",
+      "title": "Organization and agent scope",
+      "summary": "Scope selects which organization and agent context reads and writes apply to.",
+      "path": "concepts/org-agent-scope.md"
+    },
+    {
+      "id": "agents-inheritance",
+      "title": "Agents and inheritance",
+      "summary": "Child agents inherit definitions; Studio shows the effective result.",
+      "path": "concepts/agents-inheritance.md"
+    },
+    {
+      "id": "sources-and-memory",
+      "title": "Sources and Memory",
+      "summary": "Sources feed Memory; Memory holds durable product records.",
+      "path": "concepts/sources-and-memory.md"
+    },
+    {
+      "id": "object-content-category",
+      "title": "Object type, content type, and data category",
+      "summary": "Identity, payload shape, and category are separate axes.",
+      "path": "concepts/object-content-category.md"
+    },
+    {
+      "id": "explicit-metadata-installation",
+      "title": "Explicit metadata validation and installation",
+      "summary": "Validation does not install; installation requires confirmation.",
+      "path": "concepts/explicit-metadata-installation.md"
+    },
+    {
+      "id": "pack-versioning",
+      "title": "Pack versioning (save version ≠ install)",
+      "summary": "Magit-backed org pack snapshots and install lineage — not subject-data revisions.",
+      "path": "concepts/pack-versioning.md"
+    },
+    {
+      "id": "effective-metadata",
+      "title": "Effective metadata",
+      "summary": "The resolved definitions after inheritance and installation.",
+      "path": "concepts/effective-metadata.md"
+    },
+    {
+      "id": "abstracts-bindings",
+      "title": "Abstracts and bindings",
+      "summary": "An abstract is a virtual union projected through bindings — not stored rows.",
+      "path": "concepts/abstracts-bindings.md"
+    },
+    {
+      "id": "people-union",
+      "title": "People union",
+      "summary": "People combines employees and contractors through explicit bindings.",
+      "path": "concepts/people-union.md"
+    },
+    {
+      "id": "mappings-transforms",
+      "title": "Mappings and transforms",
+      "summary": "Mappings describe how source shapes become Memory content.",
+      "path": "concepts/mappings-transforms.md"
+    },
+    {
+      "id": "raw-records",
+      "title": "Raw records",
+      "summary": "Raw retains the original payload beside envelope metadata.",
+      "path": "concepts/raw-records.md"
+    },
+    {
+      "id": "composition",
+      "title": "Same-subject composition",
+      "summary": "Multiple content instances can belong to one subject when composition is explicit.",
+      "path": "concepts/composition.md"
+    },
+    {
+      "id": "relationship-definitions",
+      "title": "Relationship definitions",
+      "summary": "A relationship definition is metadata describing allowed links — not a stored edge on a record.",
+      "path": "concepts/relationship-definitions.md"
+    },
+    {
+      "id": "relationship-references",
+      "title": "Stored relationship references",
+      "summary": "Records store relationship references that point at targets under a definition.",
+      "path": "concepts/relationship-references.md"
+    },
+    {
+      "id": "traversal",
+      "title": "Forward and inverse traversal",
+      "summary": "Traversal follows definitions forward or inverse, optionally expanding targets.",
+      "path": "concepts/traversal.md"
+    },
+    {
+      "id": "resolved-unresolved",
+      "title": "Resolved and unresolved relationships",
+      "summary": "Unresolved targets are retained and shown — not silently dropped.",
+      "path": "concepts/resolved-unresolved.md"
+    },
+    {
+      "id": "record-revisions",
+      "title": "Record revisions and stale-write conflicts",
+      "summary": "Writes carry an expected revision; stale writers cannot overwrite newer data.",
+      "path": "concepts/record-revisions.md"
+    },
+    {
+      "id": "analysis-objects",
+      "title": "Analysis objects",
+      "summary": "Analysis captures evaluated evidence distinct from operational decisions.",
+      "path": "concepts/analysis-objects.md"
+    },
+    {
+      "id": "decisions-content",
+      "title": "Decisions",
+      "summary": "Decisions record chosen actions distinct from analysis content.",
+      "path": "concepts/decisions-content.md"
+    },
+    {
+      "id": "intelligence-proposals",
+      "title": "Intelligence proposals",
+      "summary": "Intelligence may propose metadata or actions but never auto-installs them.",
+      "path": "concepts/intelligence-proposals.md"
+    }
+  ]
+}

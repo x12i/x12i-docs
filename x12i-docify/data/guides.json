@@ -1,0 +1,132 @@
+{
+  "guides": [
+    {
+      "id": "scaffold-concept",
+      "title": "Scaffold a concept page",
+      "summary": "Create a validated What-is concept with problem, why, and mental model.",
+      "why": "Concepts without why become unusable glossary stubs.",
+      "audiences": ["developers", "builders"],
+      "useWhen": ["Documenting a product idea that needs explanation first"],
+      "doNotUseWhen": ["Writing a step-by-step production procedure alone (also author a How-to guide)"],
+      "invariants": ["Docify does not invent the concept from source code"],
+      "confirmationRequired": false,
+      "conceptIds": ["explicit-authoring", "what-is-how-to-cluster"],
+      "exampleIds": ["topic-cluster-frontmatter"],
+      "steps": [
+        {
+          "id": "scaffold",
+          "title": "Run docify scaffold concept <id>",
+          "expectedResult": "Markdown file under concepts/"
+        },
+        {
+          "id": "fill",
+          "title": "Fill summary, problem, why, mental model, guideIds, exampleIds",
+          "expectedResult": "Human-understanding fields and cluster links present"
+        },
+        {
+          "id": "validate",
+          "title": "Run docify validate and docify gaps",
+          "expectedResult": "Validation passes; cluster gaps visible"
+        }
+      ],
+      "verification": ["Concept appears in INDEX.md after build"],
+      "related": ["explicit-authoring", "what-is-how-to-cluster"],
+      "tags": ["authoring"]
+    },
+    {
+      "id": "author-a-topic-cluster",
+      "title": "Author a What-is / How-to topic cluster",
+      "summary": "Create Concept + Guide + Example and link them as one documented thing.",
+      "why": "Topic clusters are the Docify methodology for complete, tiered documentation.",
+      "audiences": ["developers", "builders"],
+      "useWhen": ["Documenting any first-class product thing"],
+      "doNotUseWhen": ["Only needing a glossary term (use glossary) or a pure API reference"],
+      "invariants": ["Do not invent product truth; derive from authorized material"],
+      "confirmationRequired": false,
+      "conceptIds": ["what-is-how-to-cluster", "guide-vs-scenario"],
+      "exampleIds": ["topic-cluster-frontmatter"],
+      "steps": [
+        {
+          "id": "concept",
+          "title": "Scaffold and fill a Concept (What is…) with tiers and guideIds/exampleIds stubs",
+          "expectedResult": "Concept record exists"
+        },
+        {
+          "id": "guide",
+          "title": "Scaffold and fill a Guide (How to…) with conceptIds pointing at the hub",
+          "expectedResult": "Guide linked both ways"
+        },
+        {
+          "id": "example",
+          "title": "Add a verified example and attach its id on the concept and guide",
+          "expectedResult": "exampleIds resolve"
+        },
+        {
+          "id": "check",
+          "title": "Run docify gaps and docify validate --strict-topics",
+          "expectedResult": "Cluster marked complete"
+        }
+      ],
+      "verification": [
+        "docify gaps shows complete=yes for the concept",
+        "INDEX lists Concept (What is…) and Guide (How to…) with Examples"
+      ],
+      "related": ["what-is-how-to-cluster", "scaffold-concept"],
+      "tags": ["authoring", "methodology"]
+    },
+    {
+      "id": "suggest-topics-from-code-map",
+      "title": "Suggest topics from a code map",
+      "summary": "Use optional Graphify extract + docify graphify suggest to draft candidate concepts — then author for real.",
+      "why": "Code topology surfaces modules agents keep rediscovering, but only human/owner authoring becomes product knowledge.",
+      "audiences": ["developers"],
+      "useWhen": [
+        "A docs library lags an existing codebase",
+        "docify gaps shows missing hubs for subsystems that already exist in source"
+      ],
+      "doNotUseWhen": [
+        "Publishing or regenerating product truth automatically from AST edges"
+      ],
+      "invariants": [
+        "Graphify output is never merged into GRAPH.json product knowledge without explicit authoring",
+        "Suggestions stay drafts until validated and reviewed"
+      ],
+      "confirmationRequired": true,
+      "conceptIds": ["code-map-vs-product-knowledge", "explicit-authoring"],
+      "exampleIds": ["topic-cluster-frontmatter"],
+      "steps": [
+        {
+          "id": "install",
+          "title": "Optional: install graphifyy CLI and check detection",
+          "expectedResult": "docify graphify check reports available:true"
+        },
+        {
+          "id": "extract",
+          "title": "Run docify graphify extract (or graphify extract .) on scoped roots",
+          "expectedResult": "graphify-out/graph.json present"
+        },
+        {
+          "id": "suggest",
+          "title": "Run docify graphify suggest and review god nodes vs authored ids",
+          "expectedResult": "Candidate topic list; no automatic publish"
+        },
+        {
+          "id": "author",
+          "title": "Scaffold real concepts/guides; reject or rewrite drafts after confirmation",
+          "expectedResult": "Authored records pass docify validate and fill topic clusters"
+        },
+        {
+          "id": "build",
+          "title": "Run docify build / graph report and confirm GRAPH.json provenance is authored",
+          "expectedResult": "Product GRAPH.json and SEARCH.json updated only from authors"
+        }
+      ],
+      "verification": [
+        "No graphify-out shipped in published knowledge package by default",
+        "GRAPH.json provenance field is authored"
+      ],
+      "related": ["code-map-vs-product-knowledge", "author-a-topic-cluster", "scaffold-concept"],
+      "tags": ["authoring", "graphify", "agents"]
+    }
+  ]
+}

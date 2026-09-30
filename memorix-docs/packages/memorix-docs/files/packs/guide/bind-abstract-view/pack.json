@@ -1,0 +1,16 @@
+{
+  "id": "guide/bind-abstract-view",
+  "type": "guide",
+  "title": "Bind an abstract view to underlying content",
+  "summary": "Configure abstract bindings so union/projection queries resolve.",
+  "markdownPath": "guides/bind-abstract-view.md",
+  "files": [
+    "guides/bind-abstract-view.md"
+  ],
+  "related": [
+    "abstracts-bindings",
+    "people-union",
+    "abstracts-bindings",
+    "people-union"
+  ]
+}

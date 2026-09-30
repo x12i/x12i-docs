@@ -1,0 +1,53 @@
+{
+  "scenarios": [
+    {
+      "id": "choose-content-type",
+      "title": "Choose the right Docify content type",
+      "summary": "Pick Concept (What is…), Guide (How to…), scenario, journey, tutorial, example, or reference from the reader goal.",
+      "situation": "An agent is asked to document a product behavior and is unsure which file to create.",
+      "decisionQuestion": "Which Docify content type fits this goal?",
+      "audiences": ["developers", "builders"],
+      "preconditions": ["Product material is explicitly supplied"],
+      "signals": [
+        "Need a definition and why (What is…)",
+        "Need a bounded production procedure (How to…)",
+        "Need a full topic cluster (What is + How to + Examples)",
+        "Need branching on observed state",
+        "Need safe rehearsal with sample data"
+      ],
+      "invariants": ["Do not invent unsupported actions from a broad why statement"],
+      "paths": [
+        {
+          "id": "concept",
+          "label": "Author a Concept (What is…)",
+          "when": "The reader needs what it is and why it exists",
+          "guideIds": ["scaffold-concept", "author-a-topic-cluster"],
+          "rationale": "Concepts carry mental models and hub the topic cluster."
+        },
+        {
+          "id": "guide",
+          "label": "Author a Guide (How to…)",
+          "when": "The reader needs a bounded task with verification",
+          "guideIds": ["author-a-topic-cluster"],
+          "rationale": "Guides are normative procedures; link conceptIds to the What-is hub."
+        },
+        {
+          "id": "cluster",
+          "label": "Author a full topic cluster",
+          "when": "Documenting a first-class product thing end-to-end",
+          "guideIds": ["author-a-topic-cluster"],
+          "rationale": "Every thing needs What is + How to + Examples with typed links."
+        },
+        {
+          "id": "tutorial",
+          "label": "Author a tutorial",
+          "when": "The goal is learning with sample data and reset",
+          "guideIds": [],
+          "rationale": "Tutorials teach; production guides remain usable without them."
+        }
+      ],
+      "verification": ["Selected type matches the authoring-method selection table"],
+      "escalation": "If product truth is unclear, stop and ask the product owners — do not infer from source."
+    }
+  ]
+}

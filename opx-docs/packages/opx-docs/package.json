@@ -1,0 +1,59 @@
+{
+  "name": "@x12i/opx-docs",
+  "version": "1.1.0",
+  "description": "OpX docs knowledge SDK — Memorix acceptance pack layout, source, harness. Install as a devDependency only.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "opx-docs": "bin/opx-docs.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "files",
+    "README.md"
+  ],
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsc -p tsconfig.build.json && node -e \"import('node:fs').then(fs=>fs.chmodSync('dist/cli.js',0o755))\"",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@x12i/docify-core": "^1.1.0",
+    "@x12i/docify-sdk": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/x12i/x12i-docs.git",
+    "directory": "opx-docs/packages/opx-docs"
+  },
+  "keywords": [
+    "x12i",
+    "opx",
+    "memorix",
+    "docs",
+    "knowledge",
+    "devDependency"
+  ],
+  "license": "exellix-license"
+}

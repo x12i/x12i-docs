@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "scope-mismatch",
+      "title": "Scope does not match the intended workspace",
+      "summary": "Detected organization/agent scope differs from the task.",
+      "path": "scenarios/scope-mismatch.md"
+    },
+    {
+      "id": "stale-revision-conflict",
+      "title": "A write returns a stale-revision conflict",
+      "summary": "PATCH/PUT rejected because expected revision was stale.",
+      "path": "scenarios/stale-revision-conflict.md"
+    },
+    {
+      "id": "unresolved-relationship",
+      "title": "A relationship target is unresolved",
+      "summary": "Traversal returns an unresolved target marker.",
+      "path": "scenarios/unresolved-relationship.md"
+    },
+    {
+      "id": "pack-valid-not-installed",
+      "title": "A metadata pack is valid but not installed",
+      "summary": "Validation succeeded; runtime still on previous effective metadata.",
+      "path": "scenarios/pack-valid-not-installed.md"
+    },
+    {
+      "id": "save-version-not-install",
+      "title": "A pack version was saved but not installed",
+      "summary": "Save version succeeded; effective metadata is still the previous install.",
+      "path": "scenarios/save-version-not-install.md"
+    },
+    {
+      "id": "magit-unavailable",
+      "title": "Pack versioning returns MAGIT_UNAVAILABLE",
+      "summary": "POST|GET /api/metadata/versions returns 503; install still works without Magit lineage.",
+      "path": "scenarios/magit-unavailable.md"
+    },
+    {
+      "id": "choose-subject-view",
+      "title": "A caller needs a subject view",
+      "summary": "Choose raw, composition, or abstract based on fidelity needs.",
+      "path": "scenarios/choose-subject-view.md"
+    },
+    {
+      "id": "traversal-direction",
+      "title": "Relationship traversal direction and expansion",
+      "summary": "Choose forward/inverse and expanded/unexpanded handling.",
+      "path": "scenarios/traversal-direction.md"
+    }
+  ]
+}

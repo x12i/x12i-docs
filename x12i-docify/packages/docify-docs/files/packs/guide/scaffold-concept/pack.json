@@ -1,0 +1,16 @@
+{
+  "id": "guide/scaffold-concept",
+  "type": "guide",
+  "title": "Scaffold a concept page",
+  "summary": "Create a validated What-is concept with problem, why, and mental model.",
+  "markdownPath": "guides/scaffold-concept.md",
+  "files": [
+    "guides/scaffold-concept.md"
+  ],
+  "related": [
+    "explicit-authoring",
+    "what-is-how-to-cluster",
+    "explicit-authoring",
+    "what-is-how-to-cluster"
+  ]
+}

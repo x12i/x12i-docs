@@ -1,0 +1,14 @@
+{
+  "id": "concept/analysis-objects",
+  "type": "concept",
+  "title": "Analysis objects",
+  "summary": "Analysis captures evaluated evidence distinct from operational decisions.",
+  "markdownPath": "concepts/analysis-objects.md",
+  "files": [
+    "concepts/analysis-objects.md"
+  ],
+  "related": [
+    "decisions-content",
+    "intelligence-proposals"
+  ]
+}

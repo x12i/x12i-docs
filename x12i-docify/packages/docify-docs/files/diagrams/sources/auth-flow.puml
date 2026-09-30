@@ -1,0 +1,4 @@
+@startuml
+Client -> Auth_Service: POST /login
+Auth_Service --> Client: 200 OK (JWT)
+@enduml

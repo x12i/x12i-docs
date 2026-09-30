@@ -1,0 +1,11 @@
+{
+  "id": "scenario/stale-revision-conflict",
+  "type": "scenario",
+  "title": "A write returns a stale-revision conflict",
+  "summary": "PATCH/PUT rejected because expected revision was stale.",
+  "markdownPath": "scenarios/stale-revision-conflict.md",
+  "files": [
+    "scenarios/stale-revision-conflict.md"
+  ],
+  "related": []
+}

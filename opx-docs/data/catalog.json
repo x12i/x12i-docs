@@ -1,0 +1,40 @@
+{
+  "roles": [
+    {
+      "id": "developers",
+      "label": "Developers",
+      "tagline": "Ship the OpX pack",
+      "description": "Engineers packaging metadata, fixtures, opx-source, and harness for Memorix acceptance."
+    },
+    {
+      "id": "builders",
+      "label": "Builders",
+      "tagline": "Run OpX acceptance",
+      "description": "Operators installing the pack on fresh sandbox* and verifying Explore results."
+    }
+  ],
+  "families": [
+    {
+      "id": "opx",
+      "name": "OpX",
+      "tagline": "Acceptance agent on Memorix",
+      "description": "First-party opx agent pack — domain vocabulary, localhost source, harness, golden V2 records.",
+      "color": "#a5710f"
+    }
+  ],
+  "books": [
+    {
+      "id": "00-opx-agent-pack",
+      "familyId": "opx",
+      "audiences": ["developers", "builders"],
+      "status": "available",
+      "kicker": "OPX · 00",
+      "title": "OpX Agent Pack",
+      "subtitle": "Layout · source · harness · install",
+      "blurb": "Pack layout, opx-source, harness (up/down/reset/accept), V2 goldens, and sandbox* install for agentIds: [\"opx\"].",
+      "tags": ["opx", "pack", "fixtures", "acceptance"],
+      "color": "#a5710f",
+      "dir": "00-opx-agent-pack"
+    }
+  ]
+}

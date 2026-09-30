@@ -1,0 +1,14 @@
+{
+  "id": "concept/record-revisions",
+  "type": "concept",
+  "title": "Record revisions and stale-write conflicts",
+  "summary": "Writes carry an expected revision; stale writers cannot overwrite newer data.",
+  "markdownPath": "concepts/record-revisions.md",
+  "files": [
+    "concepts/record-revisions.md"
+  ],
+  "related": [
+    "raw-records",
+    "pack-versioning"
+  ]
+}

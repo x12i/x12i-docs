@@ -1,0 +1,13 @@
+{
+  "id": "concept/people-union",
+  "type": "concept",
+  "title": "People union",
+  "summary": "People combines employees and contractors through explicit bindings.",
+  "markdownPath": "concepts/people-union.md",
+  "files": [
+    "concepts/people-union.md"
+  ],
+  "related": [
+    "composition"
+  ]
+}

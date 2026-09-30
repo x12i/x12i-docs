@@ -1,0 +1,31 @@
+{
+  "$schema": "../x12i-docify/packages/docify-core/schemas/docify-config.schema.json",
+  "product": {
+    "name": "Magit SDK use case",
+    "slug": "magit-sdk-usecase"
+  },
+  "content": {
+    "root": "."
+  },
+  "build": {
+    "outputDir": "dist/web"
+  },
+  "publish": {
+    "provider": "cloudflare-pages",
+    "projectName": "magit-sdk-usecase-docs",
+    "productionBranch": "main",
+    "accountId": "f3ad7fe7ee103c7d02672f012aefb100",
+    "hostname": {
+      "prefix": "docs",
+      "name": "magit-sdk-usecase",
+      "domain": "x12i.com"
+    },
+    "smokePaths": [
+      "/",
+      "/docs",
+      "/agent-manifest.json",
+      "/INDEX.md",
+      "/SEARCH.json"
+    ]
+  }
+}

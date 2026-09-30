@@ -1,0 +1,14 @@
+{
+  "id": "guide/query-people-abstract",
+  "type": "guide",
+  "title": "Query the People abstract view",
+  "summary": "Read employees and contractors through People bindings.",
+  "markdownPath": "guides/query-people-abstract.md",
+  "files": [
+    "guides/query-people-abstract.md"
+  ],
+  "related": [
+    "people-union",
+    "people-union"
+  ]
+}

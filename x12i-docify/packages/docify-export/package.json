@@ -1,0 +1,50 @@
+{
+  "name": "@x12i/docify-export",
+  "version": "1.7.0",
+  "description": "Build content bundles, open Markdown/indexes/packs, and Cloudflare Pages publishing for x12i docify.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@x12i/docify-core": "file:../docify-core",
+    "@x12i/docify-render": "file:../docify-render",
+    "@x12i/docify-product-site": "file:../docify-product-site"
+  },
+  "peerDependencies": {
+    "@x12i/docify-screenshots": "^1.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@x12i/docify-screenshots": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "license": "exellix-license"
+}

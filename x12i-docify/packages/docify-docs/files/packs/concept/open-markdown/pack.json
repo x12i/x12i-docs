@@ -1,0 +1,15 @@
+{
+  "id": "concept/open-markdown",
+  "type": "concept",
+  "title": "Open Markdown baseline",
+  "summary": "Every knowledge item ships as readable Markdown plus indexes — the SDK is optional.",
+  "markdownPath": "concepts/open-markdown.md",
+  "files": [
+    "concepts/open-markdown.md"
+  ],
+  "related": [
+    "explicit-authoring",
+    "what-is-how-to-cluster",
+    "code-map-vs-product-knowledge"
+  ]
+}

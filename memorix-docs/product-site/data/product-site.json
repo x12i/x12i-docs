@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "product": "memorix",
+  "productName": "Memorix",
+  "tagline": "Descriptor-driven operational memory for products",
+  "description": "Memorix is a descriptor-driven data platform: one kind of content about one stable subject — composed by recordId, navigated by four-field relationships, projected by virtual abstracts. One HTTP service, one Studio UI, revision-safe writes.",
+  "logoText": "memorix",
+  "knowledgePackage": "@x12i/memorix-docs",
+  "docsUrl": "https://docs.memorix.x12i.com",
+  "primaryCta": {
+    "label": "Read the docs",
+    "href": "https://docs.memorix.x12i.com"
+  },
+  "secondaryCta": {
+    "label": "Install Capability SDK",
+    "href": "/install"
+  },
+  "nav": [
+    { "label": "Why", "href": "/why" },
+    { "label": "Features", "href": "/features" },
+    { "label": "Install", "href": "/install" },
+    { "label": "FAQ", "href": "/faq" },
+    { "label": "Guides", "href": "/guides" }
+  ],
+  "footerLinks": [
+    { "label": "Docs", "href": "https://docs.memorix.x12i.com" },
+    { "label": "Agents / SDK", "href": "https://docs.memorix.x12i.com/agents" },
+    { "label": "GitHub", "href": "https://github.com/x12i/memorix-mono-repo" }
+  ],
+  "brand": {
+    "accent": "#4F6BED",
+    "accentDim": "#1E2A5A",
+    "bg": "#0A0B0E",
+    "surface": "#111318",
+    "surface2": "#1A1F2A",
+    "border": "#232830",
+    "text": "#E8EAED",
+    "muted": "#6B7280",
+    "danger": "#FF6B6B",
+    "warning": "#F59E0B",
+    "fontSans": "Inter, system-ui, sans-serif",
+    "fontMono": "'JetBrains Mono', ui-monospace, monospace"
+  },
+  "publish": {
+    "enabled": true,
+    "provider": "cloudflare-pages",
+    "projectName": "memorix-site",
+    "baseDomain": "x12i.com",
+    "subdomain": "memorix",
+    "hostname": "memorix.x12i.com"
+  },
+  "seo": {
+    "titleTemplate": "{page} — {productName}",
+    "defaultTitle": "{productName} — {tagline}"
+  }
+}

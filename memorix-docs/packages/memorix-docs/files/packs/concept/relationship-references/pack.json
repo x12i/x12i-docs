@@ -1,0 +1,13 @@
+{
+  "id": "concept/relationship-references",
+  "type": "concept",
+  "title": "Stored relationship references",
+  "summary": "Records store relationship references that point at targets under a definition.",
+  "markdownPath": "concepts/relationship-references.md",
+  "files": [
+    "concepts/relationship-references.md"
+  ],
+  "related": [
+    "resolved-unresolved"
+  ]
+}

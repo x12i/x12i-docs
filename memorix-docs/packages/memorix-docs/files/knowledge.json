@@ -1,0 +1,4459 @@
+{
+  "concepts": [
+    {
+      "summary": "Scope selects which organization and agent context reads and writes apply to.",
+      "problem": "Acting without explicit scope can touch the wrong workspace.",
+      "why": "Memorix isolates tenants and agent inheritance behind deliberate scope selection.",
+      "mentalModel": "Scope is a workspace lock, not decoration.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "agents-inheritance",
+        "effective-metadata"
+      ],
+      "next": [
+        "agents-inheritance"
+      ],
+      "exampleIds": [
+        "org-agent-scope-selection"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "scope"
+      ],
+      "id": "org-agent-scope",
+      "type": "concept",
+      "title": "Organization and agent scope",
+      "howItWorks": "Scope is a workspace lock, not decoration.",
+      "guideIds": [
+        "apply-scope"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Child agents inherit definitions; Studio shows the effective result.",
+      "problem": "Reading only local files hides parent contributions and conflicts.",
+      "why": "Inheritance keeps shared definitions DRY while allowing replacement and additive behavior.",
+      "mentalModel": "Oldest-parent-first resolution into an effective model.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "org-agent-scope"
+      ],
+      "related": [
+        "effective-metadata"
+      ],
+      "next": [
+        "effective-metadata"
+      ],
+      "exampleIds": [
+        "agent-inheritance-chain"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "agents"
+      ],
+      "id": "agents-inheritance",
+      "type": "concept",
+      "title": "Agents and inheritance",
+      "howItWorks": "Oldest-parent-first resolution into an effective model.",
+      "guideIds": [
+        "inspect-agent-inheritance"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Sources feed Memory; Memory holds durable product records.",
+      "problem": "Without a clear boundary, pipelines and storage blur.",
+      "why": "Separating ingest from durable memory keeps provenance and retries understandable.",
+      "mentalModel": "Source → validated content → Memory record.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "raw-records"
+      ],
+      "next": [],
+      "exampleIds": [
+        "source-to-memory-flow"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "memory"
+      ],
+      "id": "sources-and-memory",
+      "type": "concept",
+      "title": "Sources and Memory",
+      "howItWorks": "Source → validated content → Memory record.",
+      "guideIds": [
+        "trace-source-to-memory"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Identity, payload shape, and category are separate axes.",
+      "problem": "Collapsing them forces brittle one-size schemas.",
+      "why": "Memorix needs the same subject to carry multiple content shapes over time.",
+      "mentalModel": "Object identity × content type × category.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "raw-records",
+        "composition"
+      ],
+      "next": [],
+      "exampleIds": [
+        "object-content-category-axes"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "model"
+      ],
+      "id": "object-content-category",
+      "type": "concept",
+      "title": "Object type, content type, and data category",
+      "howItWorks": "Object identity × content type × category.",
+      "guideIds": [
+        "choose-object-content-category"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Validation does not install; installation requires confirmation.",
+      "problem": "Auto-applying packs or proposals would silently change runtime behavior.",
+      "why": "Reviewable, deterministic, reversible configuration changes.",
+      "mentalModel": "Treat metadata packs like deployments.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "intelligence-proposals",
+        "effective-metadata",
+        "pack-versioning"
+      ],
+      "next": [
+        "pack-versioning"
+      ],
+      "exampleIds": [
+        "metadata-pack-install"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Intelligence proposals never auto-install"
+      ],
+      "alternatives": [],
+      "tags": [
+        "metadata"
+      ],
+      "id": "explicit-metadata-installation",
+      "type": "concept",
+      "title": "Explicit metadata validation and installation",
+      "howItWorks": "Treat metadata packs like deployments.",
+      "guideIds": [
+        "validate-install-pack",
+        "save-pack-version",
+        "stage-proposal",
+        "review-intelligence-proposal",
+        "restore-pack-version",
+        "publish-pack-release"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Magit-backed org pack snapshots and install lineage — not subject-data revisions.",
+      "problem": "Without pack history, builders cannot tell what was saved before an install or which commit went live.",
+      "why": "Auditable pack snapshots stay separate from making metadata live; checksum integrity and Magit commit lineage stay distinct.",
+      "mentalModel": "Save or stage a version (not live). Install / restore / publish make a version live. Multi-agent release sets apply atomically or roll back. Checksum ≠ Magit commit. Default-on with durable Mongo; METADATA_MAGIT=0 disables.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "explicit-metadata-installation"
+      ],
+      "related": [
+        "explicit-metadata-installation",
+        "effective-metadata",
+        "record-revisions",
+        "intelligence-proposals"
+      ],
+      "next": [],
+      "exampleIds": [
+        "pack-version-save-not-install"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Save version and stage proposal do not change effective metadata",
+        "Magit stays server-side in memorix-service only",
+        "Pack versions are never for subject data / Memory / pipeline runs",
+        "Multi-agent publish restores prior packs on failure"
+      ],
+      "alternatives": [],
+      "tags": [
+        "metadata",
+        "versions"
+      ],
+      "id": "pack-versioning",
+      "type": "concept",
+      "title": "Pack versioning (save version ≠ install)",
+      "howItWorks": "Save or stage → Magit commit only. Install / restore / publish → live + lineage. Multi-agent sets share magitRelease and roll back on failure.",
+      "guideIds": [
+        "validate-install-pack",
+        "save-pack-version",
+        "stage-proposal",
+        "compare-pack-versions",
+        "restore-pack-version",
+        "publish-pack-release"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "The resolved definitions after inheritance and installation.",
+      "problem": "Authors confuse source files with what the runtime actually uses.",
+      "why": "Readers and writers must see the effective model before mutating data.",
+      "mentalModel": "Installed + inherited → effective.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "explicit-metadata-installation",
+        "agents-inheritance"
+      ],
+      "related": [
+        "org-agent-scope",
+        "pack-versioning"
+      ],
+      "next": [],
+      "exampleIds": [
+        "agent-inheritance-chain",
+        "effective-metadata-view"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "metadata"
+      ],
+      "id": "effective-metadata",
+      "type": "concept",
+      "title": "Effective metadata",
+      "howItWorks": "Installed + inherited → effective.",
+      "guideIds": [
+        "inspect-effective-metadata",
+        "inspect-agent-inheritance"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "An abstract is a virtual union projected through bindings — not stored rows.",
+      "problem": "Callers otherwise duplicate union queries across concrete types.",
+      "why": "Abstracts give stable read models without denormalizing storage.",
+      "mentalModel": "Bindings map concrete members into an abstract projection.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "people-union"
+      ],
+      "next": [
+        "people-union"
+      ],
+      "exampleIds": [
+        "abstract-binding-config"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "abstracts"
+      ],
+      "id": "abstracts-bindings",
+      "type": "concept",
+      "title": "Abstracts and bindings",
+      "howItWorks": "Bindings map concrete members into an abstract projection.",
+      "guideIds": [
+        "bind-abstract-view"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "People combines employees and contractors through explicit bindings.",
+      "problem": "UIs need one people list without merging tables by hand.",
+      "why": "Abstract projection preserves concrete types while enabling combined reads.",
+      "mentalModel": "employees ∪ contractors → People.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "abstracts-bindings"
+      ],
+      "related": [
+        "composition"
+      ],
+      "next": [],
+      "exampleIds": [
+        "people-abstract-query"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "abstracts"
+      ],
+      "id": "people-union",
+      "type": "concept",
+      "title": "People union",
+      "howItWorks": "employees ∪ contractors → People.",
+      "guideIds": [
+        "choose-access-method",
+        "query-people-abstract",
+        "bind-abstract-view"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Mappings describe how source shapes become Memory content.",
+      "problem": "Ad-hoc transforms hide field provenance.",
+      "why": "Explicit mappings make validation and recovery possible.",
+      "mentalModel": "Declared mapping, not implicit guesswork.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "raw-records"
+      ],
+      "next": [],
+      "exampleIds": [
+        "mapping-transform-sample"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "mapping"
+      ],
+      "id": "mappings-transforms",
+      "type": "concept",
+      "title": "Mappings and transforms",
+      "howItWorks": "Declared mapping, not implicit guesswork.",
+      "guideIds": [
+        "apply-mapping-transform"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Raw retains the original payload beside envelope metadata.",
+      "problem": "Losing raw makes audits and remapping impossible.",
+      "why": "Memorix keeps evidence of what arrived.",
+      "mentalModel": "Envelope + raw body; choose views deliberately.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "composition",
+        "object-content-category"
+      ],
+      "next": [],
+      "exampleIds": [
+        "memorix-record-envelope",
+        "raw-vs-composed"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "records"
+      ],
+      "id": "raw-records",
+      "type": "concept",
+      "title": "Raw records",
+      "howItWorks": "Envelope + raw body; choose views deliberately.",
+      "guideIds": [
+        "choose-access-method",
+        "trace-source-to-memory",
+        "choose-object-content-category",
+        "apply-mapping-transform"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Multiple content instances can belong to one subject when composition is explicit.",
+      "problem": "Callers otherwise assume one row per subject.",
+      "why": "Subjects accumulate history and alternate content types.",
+      "mentalModel": "Subject → composed bag of content instances.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "raw-records"
+      ],
+      "related": [
+        "people-union"
+      ],
+      "next": [],
+      "exampleIds": [
+        "raw-vs-composed"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "composition"
+      ],
+      "id": "composition",
+      "type": "concept",
+      "title": "Same-subject composition",
+      "howItWorks": "Subject → composed bag of content instances.",
+      "guideIds": [
+        "choose-access-method",
+        "compose-subject-ui"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "A relationship definition is metadata describing allowed links — not a stored edge on a record.",
+      "problem": "Confusing definitions with instances breaks traversal expectations.",
+      "why": "Definitions make forward/inverse traversal predictable.",
+      "mentalModel": "Definition first; references second.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "relationship-references",
+        "traversal"
+      ],
+      "next": [],
+      "exampleIds": [
+        "relationship-def-and-ref"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "relationships"
+      ],
+      "id": "relationship-definitions",
+      "type": "concept",
+      "title": "Relationship definitions",
+      "howItWorks": "Definition first; references second.",
+      "guideIds": [
+        "define-traverse-relationship",
+        "inspect-relationship-reference"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Records store relationship references that point at targets under a definition.",
+      "problem": "Without stored refs, graphs cannot be rebuilt or verified.",
+      "why": "References are the durable facts; definitions are the schema.",
+      "mentalModel": "Record holds refs typed by definition id.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "relationship-definitions"
+      ],
+      "related": [
+        "resolved-unresolved"
+      ],
+      "next": [],
+      "exampleIds": [
+        "relationship-def-and-ref"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "relationships"
+      ],
+      "id": "relationship-references",
+      "type": "concept",
+      "title": "Stored relationship references",
+      "howItWorks": "Record holds refs typed by definition id.",
+      "guideIds": [
+        "inspect-relationship-reference"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Traversal follows definitions forward or inverse, optionally expanding targets.",
+      "problem": "Callers guess direction and miss inverse edges.",
+      "why": "Explicit direction matches authored relationship semantics.",
+      "mentalModel": "Pick definition → direction → expand or not.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "relationship-references"
+      ],
+      "related": [
+        "resolved-unresolved"
+      ],
+      "next": [],
+      "exampleIds": [
+        "traversal-resolved-unresolved"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "relationships"
+      ],
+      "id": "traversal",
+      "type": "concept",
+      "title": "Forward and inverse traversal",
+      "howItWorks": "Pick definition → direction → expand or not.",
+      "guideIds": [
+        "define-traverse-relationship"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Unresolved targets are retained and shown — not silently dropped.",
+      "problem": "Hiding unresolved links loses operational truth.",
+      "why": "Operators need to repair, wait, or escalate deliberately.",
+      "mentalModel": "Absence of a target is a first-class state.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "traversal"
+      ],
+      "related": [
+        "relationship-references"
+      ],
+      "next": [],
+      "exampleIds": [
+        "traversal-resolved-unresolved"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "relationships"
+      ],
+      "id": "resolved-unresolved",
+      "type": "concept",
+      "title": "Resolved and unresolved relationships",
+      "howItWorks": "Absence of a target is a first-class state.",
+      "guideIds": [
+        "diagnose-unresolved"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Writes carry an expected revision; stale writers cannot overwrite newer data.",
+      "problem": "Lost updates when concurrent writers race.",
+      "why": "Revision preconditions preserve newer data and force explicit recovery.",
+      "mentalModel": "Load → mutate → write with expected revision → reload on conflict. Not the same as Magit pack versions.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "raw-records",
+        "pack-versioning"
+      ],
+      "next": [],
+      "exampleIds": [
+        "memorix-record-envelope",
+        "revision-safe-write",
+        "revision-conflict-response"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "concurrency"
+      ],
+      "id": "record-revisions",
+      "type": "concept",
+      "title": "Record revisions and stale-write conflicts",
+      "howItWorks": "Load → mutate → write with expected revision → reload on conflict. Not the same as Magit pack versions.",
+      "guideIds": [
+        "first-revision-safe-write",
+        "reload-retry-conflict"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Analysis captures evaluated evidence distinct from operational decisions.",
+      "problem": "Mixing analysis with decisions hides how conclusions formed.",
+      "why": "Separating analysis keeps auditability and replay.",
+      "mentalModel": "Evidence → analysis → (later) decision.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "decisions-content",
+        "intelligence-proposals"
+      ],
+      "next": [],
+      "exampleIds": [
+        "analysis-decision-records"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "analysis"
+      ],
+      "id": "analysis-objects",
+      "type": "concept",
+      "title": "Analysis objects",
+      "howItWorks": "Evidence → analysis → (later) decision.",
+      "guideIds": [
+        "evidence-to-decision"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Decisions record chosen actions distinct from analysis content.",
+      "problem": "If decisions are only implied in chats, systems cannot act reliably.",
+      "why": "Durable decisions drive workflows and audits.",
+      "mentalModel": "Analysis informs; decision commits.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "analysis-objects"
+      ],
+      "related": [
+        "intelligence-proposals"
+      ],
+      "next": [],
+      "exampleIds": [
+        "analysis-decision-records"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "decisions"
+      ],
+      "id": "decisions-content",
+      "type": "concept",
+      "title": "Decisions",
+      "howItWorks": "Analysis informs; decision commits.",
+      "guideIds": [
+        "evidence-to-decision"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    },
+    {
+      "summary": "Intelligence may propose metadata or actions but never auto-installs them.",
+      "problem": "Silent installation would violate reviewability.",
+      "why": "Humans remain the confirmation boundary for runtime-changing packs.",
+      "mentalModel": "Propose → stage version (optional) → review → explicit install or reject.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "explicit-metadata-installation"
+      ],
+      "related": [
+        "explicit-metadata-installation",
+        "pack-versioning"
+      ],
+      "next": [],
+      "exampleIds": [
+        "intelligence-proposal-review"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Proposals never auto-install",
+        "Stage saves a version only — not live"
+      ],
+      "alternatives": [],
+      "tags": [
+        "intelligence"
+      ],
+      "id": "intelligence-proposals",
+      "type": "concept",
+      "title": "Intelligence proposals",
+      "howItWorks": "Propose → stage version (optional) → review → explicit install or reject.",
+      "guideIds": [
+        "review-intelligence-proposal",
+        "stage-proposal"
+      ],
+      "visualIds": [],
+      "diagramIds": [],
+      "referenceIds": []
+    }
+  ],
+  "guides": [
+    {
+      "summary": "Set the workspace scope before reading or writing.",
+      "why": "Wrong scope violates isolation.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "org-agent-scope"
+      ],
+      "next": [],
+      "exampleIds": [
+        "org-agent-scope-selection"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Do not mutate another organization's data"
+      ],
+      "alternatives": [],
+      "confirmationRequired": false,
+      "tags": [
+        "scope"
+      ],
+      "id": "apply-scope",
+      "type": "guide",
+      "title": "Select and apply organization/agent scope",
+      "useWhen": [
+        "Entering Studio or an API session"
+      ],
+      "doNotUseWhen": [
+        "You already confirmed the active scope matches the task"
+      ],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "choose-org",
+          "title": "Choose organization",
+          "expectedResult": "Org selected",
+          "optional": false
+        },
+        {
+          "id": "choose-agent",
+          "title": "Choose agent",
+          "expectedResult": "Agent selected",
+          "optional": false
+        },
+        {
+          "id": "apply",
+          "title": "Apply scope",
+          "expectedResult": "UI/API uses that scope",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Subsequent reads show the expected workspace"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "org-agent-scope"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Confirm effective definitions before mutating records.",
+      "why": "Source files alone may not match runtime.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "apply-scope"
+      ],
+      "related": [
+        "effective-metadata"
+      ],
+      "next": [],
+      "exampleIds": [
+        "agent-inheritance-chain",
+        "effective-metadata-view"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Writes assume the effective model"
+      ],
+      "alternatives": [],
+      "tags": [
+        "metadata"
+      ],
+      "id": "inspect-effective-metadata",
+      "type": "guide",
+      "title": "Inspect effective metadata before read/write",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "open-effective",
+          "title": "Open effective metadata view",
+          "expectedResult": "Resolved definitions visible",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Target object/content types appear as expected"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "effective-metadata"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Pick the fidelity that matches the caller goal.",
+      "why": "Wrong view wastes work or loses detail.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "raw-records",
+        "composition",
+        "people-union"
+      ],
+      "next": [],
+      "exampleIds": [
+        "memorix-record-envelope",
+        "raw-vs-composed",
+        "people-abstract-query"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "access"
+      ],
+      "id": "choose-access-method",
+      "type": "guide",
+      "title": "Choose raw, composed, or abstract access",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "decide",
+          "title": "Match goal to raw vs composition vs abstract",
+          "expectedResult": "Access method chosen",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Response shape matches the chosen view"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "raw-records",
+        "composition",
+        "people-union"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Read a record, write with expected revision, verify.",
+      "why": "Revision preconditions prevent lost updates.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "record-revisions"
+      ],
+      "next": [],
+      "exampleIds": [
+        "memorix-record-envelope",
+        "revision-safe-write",
+        "revision-conflict-response"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Never omit expected revision on conditional writes"
+      ],
+      "alternatives": [],
+      "tags": [
+        "concurrency"
+      ],
+      "id": "first-revision-safe-write",
+      "type": "guide",
+      "title": "Perform a first revision-safe read/write",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "read",
+          "title": "Read current record and revision",
+          "expectedResult": "Revision N known",
+          "optional": false
+        },
+        {
+          "id": "write",
+          "title": "Write with expected revision N",
+          "expectedResult": "Success or conflict",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Record shows revision N+1 on success"
+      ],
+      "recovery": [
+        "On conflict, follow reload-and-retry guide"
+      ],
+      "conceptIds": [
+        "record-revisions"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Recover safely when a stale write is rejected.",
+      "why": "The record was not mutated; retry from current state.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "record-revisions"
+      ],
+      "next": [],
+      "exampleIds": [
+        "memorix-record-envelope",
+        "revision-safe-write",
+        "revision-conflict-response"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Do not force overwrite without comparing meaning"
+      ],
+      "alternatives": [],
+      "confirmationRequired": true,
+      "tags": [
+        "concurrency"
+      ],
+      "id": "reload-retry-conflict",
+      "type": "guide",
+      "title": "Reload, compare, and retry after a revision conflict",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "reload",
+          "title": "Reload current revision",
+          "expectedResult": "Fresh envelope",
+          "optional": false
+        },
+        {
+          "id": "compare",
+          "title": "Compare intended change to current meaning",
+          "expectedResult": "Decision to reapply or escalate",
+          "optional": false,
+          "confirmationRequired": true
+        },
+        {
+          "id": "retry",
+          "title": "Retry write with new expected revision",
+          "expectedResult": "Success or escalate",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "No silent overwrite of newer fields"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "record-revisions"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": [
+        "stale-revision-conflict"
+      ]
+    },
+    {
+      "summary": "Validate first, then confirm installation; optionally save a version and verify install lineage.",
+      "why": "Validation alone must not change runtime.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "explicit-metadata-installation",
+        "pack-versioning"
+      ],
+      "next": [],
+      "exampleIds": [
+        "metadata-pack-install",
+        "pack-version-save-not-install"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Intelligence proposals never auto-install",
+        "Save version does not change effective metadata"
+      ],
+      "alternatives": [],
+      "confirmationRequired": true,
+      "tags": [
+        "metadata",
+        "versions"
+      ],
+      "id": "validate-install-pack",
+      "type": "guide",
+      "title": "Validate and explicitly install a metadata pack",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "validate",
+          "title": "Validate pack",
+          "expectedResult": "Validation report",
+          "optional": false
+        },
+        {
+          "id": "optional-save-version",
+          "title": "Optionally save a pack version with a message (when versioning is enabled)",
+          "expectedResult": "Version recorded; live metadata unchanged",
+          "optional": false
+        },
+        {
+          "id": "confirm",
+          "title": "Confirm install",
+          "expectedResult": "User confirms",
+          "optional": false,
+          "confirmationRequired": true
+        },
+        {
+          "id": "install",
+          "title": "Install pack (optional versionMessage when Magit is on)",
+          "expectedResult": "Effective metadata updates; lineage may include magitCommit",
+          "optional": false
+        },
+        {
+          "id": "verify-lineage",
+          "title": "When Magit is on, check GET /api/metadata/raw lineage",
+          "expectedResult": "lineage has checksum, installedAt, and magitCommit when stamped",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Effective metadata reflects the pack",
+        "Standalone save alone left effective metadata unchanged"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "explicit-metadata-installation",
+        "pack-versioning"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": [
+        "save-version-not-install",
+        "magit-unavailable"
+      ]
+    },
+    {
+      "summary": "Record an org pack snapshot with a message; confirm live metadata is unchanged.",
+      "why": "Builders need history before promote; save must never silently go live.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "pack-versioning",
+        "explicit-metadata-installation"
+      ],
+      "next": [],
+      "exampleIds": [
+        "metadata-pack-install",
+        "pack-version-save-not-install"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Save version does not change effective metadata",
+        "Magit stays server-side; clients use HTTP only"
+      ],
+      "alternatives": [],
+      "confirmationRequired": false,
+      "tags": [
+        "metadata",
+        "versions"
+      ],
+      "id": "save-pack-version",
+      "type": "guide",
+      "title": "Save a pack version without installing",
+      "useWhen": [
+        "Pack versioning is enabled (default with durable Mongo; METADATA_MAGIT=0 disables)",
+        "You want a named snapshot before install"
+      ],
+      "doNotUseWhen": [
+        "You intend to make the pack live — use install instead"
+      ],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "message",
+          "title": "Choose a short version message",
+          "expectedResult": "Message ready",
+          "optional": false
+        },
+        {
+          "id": "save",
+          "title": "POST /api/metadata/versions (or Studio Save version)",
+          "expectedResult": "Version saved; 503 MAGIT_UNAVAILABLE if disabled",
+          "optional": false
+        },
+        {
+          "id": "history",
+          "title": "GET /api/metadata/versions?agentId=…",
+          "expectedResult": "New entry appears in history",
+          "optional": false
+        },
+        {
+          "id": "confirm-not-live",
+          "title": "Confirm effective metadata unchanged",
+          "expectedResult": "Runtime still on previous install",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "History lists the new message",
+        "Effective metadata unchanged until install"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "pack-versioning",
+        "explicit-metadata-installation"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": [
+        "save-version-not-install",
+        "magit-unavailable"
+      ]
+    },
+    {
+      "summary": "Save a Magit version from a proposal draft without changing live metadata; install explicitly afterward.",
+      "why": "Propose never goes live; stage creates a reviewable version; install is a separate confirm.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "pack-versioning",
+        "intelligence-proposals",
+        "explicit-metadata-installation"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Stage does not change live metadata",
+        "Install requires confirm:true"
+      ],
+      "alternatives": [],
+      "confirmationRequired": false,
+      "tags": [
+        "metadata",
+        "intelligence",
+        "versions"
+      ],
+      "id": "stage-proposal",
+      "type": "guide",
+      "title": "Stage an intelligence proposal as a pack version",
+      "useWhen": [
+        "Pack versioning is enabled (default with durable Mongo; METADATA_MAGIT=0 disables)",
+        "You have a proposal id and want a version before promote"
+      ],
+      "doNotUseWhen": [
+        "You intend to change live metadata without a staged commit — use validate-install-pack instead"
+      ],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "open",
+          "title": "Open the proposal (Studio Intelligence or GET /api/intelligence/proposals/:id)",
+          "expectedResult": "Draft summary visible",
+          "optional": false
+        },
+        {
+          "id": "stage",
+          "title": "Stage version (POST /api/metadata/proposals/:id/stage or Studio Stage version)",
+          "expectedResult": "commit + validation returned; installed: false",
+          "optional": false
+        },
+        {
+          "id": "review",
+          "title": "Review commit and validation before promote",
+          "expectedResult": "Ready to install or discard",
+          "optional": false
+        },
+        {
+          "id": "install",
+          "title": "Install staged with confirm:true + commit + proposalId",
+          "expectedResult": "Live metadata updated; lineage source proposal-install",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "After stage, raw/effective metadata still lacks the draft until install",
+        "After install, ledger source is proposal-install and magitCommit matches the staged commit"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "pack-versioning",
+        "intelligence-proposals",
+        "explicit-metadata-installation"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": [
+        "magit-unavailable"
+      ]
+    },
+    {
+      "summary": "Diff two Magit commits (or live/HEAD) and review kind/id/field changes before restore or publish.",
+      "why": "Operators need a readable change list before promoting or rolling back.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "pack-versioning"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Diff is read-only",
+        "Clients use HTTP only"
+      ],
+      "alternatives": [],
+      "confirmationRequired": false,
+      "tags": [
+        "metadata",
+        "versions"
+      ],
+      "id": "compare-pack-versions",
+      "type": "guide",
+      "title": "Compare pack versions",
+      "useWhen": [
+        "You need to see what changed between two pack versions before restore or publish"
+      ],
+      "doNotUseWhen": [
+        "You intend to change live metadata — use restore-pack-version or publish-pack-release"
+      ],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "open",
+          "title": "Open Design → Pack versions (or Versions in an edit dialog)",
+          "expectedResult": "History visible",
+          "optional": false
+        },
+        {
+          "id": "select",
+          "title": "Select from / to (commits, or live / HEAD)",
+          "expectedResult": "Compare range chosen",
+          "optional": false
+        },
+        {
+          "id": "review",
+          "title": "Review kind / id / change rows and field details (or POST /api/metadata/diff)",
+          "expectedResult": "Change list understood",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Diff response lists kind/id/change (and optional fields/labels)",
+        "Live metadata unchanged"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "pack-versioning"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Roll live metadata back to a saved Magit commit with explicit confirm.",
+      "why": "Builders need a safe undo after a bad install without rewriting subject data.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "pack-versioning",
+        "explicit-metadata-installation"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Restore requires confirm:true",
+        "Subject data is not versioned by Magit"
+      ],
+      "alternatives": [],
+      "confirmationRequired": true,
+      "tags": [
+        "metadata",
+        "versions"
+      ],
+      "id": "restore-pack-version",
+      "type": "guide",
+      "title": "Restore a previous pack version",
+      "useWhen": [
+        "A prior pack version should become live again"
+      ],
+      "doNotUseWhen": [
+        "You only want to inspect differences — use compare-pack-versions"
+      ],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "list",
+          "title": "List versions (Design → Pack versions or GET /api/metadata/versions)",
+          "expectedResult": "History listed",
+          "optional": false
+        },
+        {
+          "id": "compare",
+          "title": "Compare first if unsure (POST /api/metadata/diff)",
+          "expectedResult": "Target commit chosen",
+          "optional": true
+        },
+        {
+          "id": "restore",
+          "title": "Restore (Studio Restore or POST /api/metadata/rollback with confirm + commit)",
+          "expectedResult": "Live pack matches the chosen commit",
+          "optional": false
+        },
+        {
+          "id": "verify",
+          "title": "Verify lineage on GET /api/metadata/raw",
+          "expectedResult": "magitCommit matches restored tip",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Effective metadata matches the restored pack",
+        "Lineage magitCommit equals the restored commit"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "pack-versioning",
+        "explicit-metadata-installation"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Promote one Magit commit to live for one or more agents under a shared release name; failure rolls back applied agents.",
+      "why": "Named releases need atomic multi-agent apply without Magit jargon in the builder UX.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "pack-versioning",
+        "explicit-metadata-installation"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Publish requires confirm:true",
+        "Multi-agent failure restores priors"
+      ],
+      "alternatives": [],
+      "confirmationRequired": true,
+      "tags": [
+        "metadata",
+        "versions",
+        "publish"
+      ],
+      "id": "publish-pack-release",
+      "type": "guide",
+      "title": "Publish a named pack release set",
+      "useWhen": [
+        "You are promoting a named release for one or more agents in scope"
+      ],
+      "doNotUseWhen": [
+        "You only need a single-agent install without a release name — use validate-install-pack"
+      ],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "prepare",
+          "title": "Save or stage versions so the tip commit includes each agent pack",
+          "expectedResult": "Tip commit ready",
+          "optional": false
+        },
+        {
+          "id": "plan",
+          "title": "Open Pack versions → Publish; name release; select agents; review plan",
+          "expectedResult": "Plan summary understood",
+          "optional": false
+        },
+        {
+          "id": "confirm",
+          "title": "Confirm publish (or POST /api/metadata/publish with confirm, release, commit, agentIds)",
+          "expectedResult": "Agents live; ledger shares magitRelease",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Ledger entries share magitRelease",
+        "On failure, already-applied agents are restored to prior packs"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "pack-versioning",
+        "explicit-metadata-installation"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Author a definition, store a reference, traverse forward/inverse.",
+      "why": "Traversal is only predictable with explicit definitions.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "relationship-definitions",
+        "traversal"
+      ],
+      "next": [],
+      "exampleIds": [
+        "relationship-def-and-ref",
+        "traversal-resolved-unresolved"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "relationships"
+      ],
+      "id": "define-traverse-relationship",
+      "type": "guide",
+      "title": "Define and traverse a relationship",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "define",
+          "title": "Author relationship definition",
+          "expectedResult": "Definition installed",
+          "optional": false
+        },
+        {
+          "id": "store",
+          "title": "Store relationship reference",
+          "expectedResult": "Ref on record",
+          "optional": false
+        },
+        {
+          "id": "traverse",
+          "title": "Traverse with chosen direction",
+          "expectedResult": "Targets returned",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Forward and inverse match the definition"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "relationship-definitions",
+        "traversal"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Distinguish intentional unresolved from broken targets.",
+      "why": "Unresolved is retained as a first-class state.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "resolved-unresolved"
+      ],
+      "next": [],
+      "exampleIds": [
+        "traversal-resolved-unresolved"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "relationships"
+      ],
+      "id": "diagnose-unresolved",
+      "type": "guide",
+      "title": "Diagnose an unresolved relationship target",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "inspect",
+          "title": "Inspect unresolved marker and definition",
+          "expectedResult": "Cause classified",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Chosen repair/wait/escalate path documented"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "resolved-unresolved"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": [
+        "unresolved-relationship"
+      ]
+    },
+    {
+      "summary": "Load composition for a subject the UI will render.",
+      "why": "UIs need the bag of content instances, not only raw.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "composition"
+      ],
+      "next": [],
+      "exampleIds": [
+        "raw-vs-composed"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "composition"
+      ],
+      "id": "compose-subject-ui",
+      "type": "guide",
+      "title": "Compose same-subject content for a UI",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "compose",
+          "title": "Request same-subject composition",
+          "expectedResult": "Composed payload",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Expected content types present"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "composition"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Read employees and contractors through People bindings.",
+      "why": "Abstract projection avoids hand-merged lists.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "inspect-effective-metadata"
+      ],
+      "related": [
+        "people-union"
+      ],
+      "next": [],
+      "exampleIds": [
+        "people-abstract-query"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "abstracts"
+      ],
+      "id": "query-people-abstract",
+      "type": "guide",
+      "title": "Query the People abstract view",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "query",
+          "title": "Query People abstract",
+          "expectedResult": "Mixed concrete types under People",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Bindings explain each member"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "people-union"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Record analysis, then a distinct decision.",
+      "why": "Keeping them separate preserves auditability.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "analysis-objects",
+        "decisions-content"
+      ],
+      "next": [],
+      "exampleIds": [
+        "analysis-decision-records"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "workflow"
+      ],
+      "id": "evidence-to-decision",
+      "type": "guide",
+      "title": "Move from evidence to analysis and a decision",
+      "useWhen": [],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "analysis",
+          "title": "Create analysis from evidence",
+          "expectedResult": "Analysis object",
+          "optional": false
+        },
+        {
+          "id": "decision",
+          "title": "Record decision",
+          "expectedResult": "Decision object",
+          "optional": false,
+          "confirmationRequired": true
+        }
+      ],
+      "verification": [
+        "Decision references analysis"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "analysis-objects",
+        "decisions-content"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Confirm parent contributions before relying on local agent files.",
+      "why": "Local files alone hide oldest-parent-first resolution.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [
+        "apply-scope"
+      ],
+      "related": [
+        "agents-inheritance",
+        "effective-metadata"
+      ],
+      "next": [],
+      "exampleIds": [
+        "agent-inheritance-chain",
+        "effective-metadata-view"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "agents"
+      ],
+      "id": "inspect-agent-inheritance",
+      "type": "guide",
+      "title": "Inspect agent inheritance and effective definitions",
+      "useWhen": [
+        "Debugging missing or conflicting agent definitions"
+      ],
+      "doNotUseWhen": [
+        "You only need to select org/agent scope"
+      ],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "open-agent",
+          "title": "Open the agent and its parent chain",
+          "expectedResult": "Parents listed oldest-first",
+          "optional": false
+        },
+        {
+          "id": "compare-effective",
+          "title": "Compare local files to effective metadata",
+          "expectedResult": "Inherited contributions visible",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Effective view matches expected inheritance"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "agents-inheritance",
+        "effective-metadata"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Follow ingest from Source validation into a durable Memory record.",
+      "why": "Separating ingest from storage keeps provenance and retries clear.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "sources-and-memory",
+        "raw-records"
+      ],
+      "next": [],
+      "exampleIds": [
+        "memorix-record-envelope",
+        "raw-vs-composed",
+        "source-to-memory-flow"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "memory"
+      ],
+      "id": "trace-source-to-memory",
+      "type": "guide",
+      "title": "Trace content from a Source into Memory",
+      "useWhen": [
+        "Debugging missing Memory records after ingest"
+      ],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "identify-source",
+          "title": "Identify the Source and payload",
+          "expectedResult": "Source known",
+          "optional": false
+        },
+        {
+          "id": "validate",
+          "title": "Confirm validation succeeded",
+          "expectedResult": "Validated content",
+          "optional": false
+        },
+        {
+          "id": "locate-record",
+          "title": "Locate the Memory record by identity",
+          "expectedResult": "Durable record found",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Record provenance points back to the Source"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "sources-and-memory",
+        "raw-records"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Pick the three identity axes without collapsing them.",
+      "why": "Memorix needs the same subject to carry multiple content shapes.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "object-content-category",
+        "raw-records"
+      ],
+      "next": [],
+      "exampleIds": [
+        "raw-vs-composed",
+        "memorix-record-envelope",
+        "object-content-category-axes"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "model"
+      ],
+      "id": "choose-object-content-category",
+      "type": "guide",
+      "title": "Choose object type, content type, and data category",
+      "useWhen": [
+        "Designing a new record shape or metadata pack"
+      ],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "object",
+          "title": "Choose stable object identity",
+          "expectedResult": "objectType selected",
+          "optional": false
+        },
+        {
+          "id": "content",
+          "title": "Choose content type for the payload shape",
+          "expectedResult": "contentType selected",
+          "optional": false
+        },
+        {
+          "id": "category",
+          "title": "Choose data category",
+          "expectedResult": "category selected",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Axes are stored separately on the record/metadata"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "object-content-category",
+        "raw-records"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Configure abstract bindings so union/projection queries resolve.",
+      "why": "Abstracts without bindings return empty or wrong projections.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "abstracts-bindings",
+        "people-union"
+      ],
+      "next": [],
+      "exampleIds": [
+        "people-abstract-query",
+        "abstract-binding-config"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "abstracts"
+      ],
+      "id": "bind-abstract-view",
+      "type": "guide",
+      "title": "Bind an abstract view to underlying content",
+      "useWhen": [
+        "Adding or fixing an abstract such as People"
+      ],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "define-abstract",
+          "title": "Define the abstract object",
+          "expectedResult": "Abstract exists",
+          "optional": false
+        },
+        {
+          "id": "bind",
+          "title": "Bind source content types to the abstract",
+          "expectedResult": "Bindings listed",
+          "optional": false
+        },
+        {
+          "id": "query",
+          "title": "Query the abstract and verify members",
+          "expectedResult": "Expected subjects appear",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Abstract query returns bound members"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "abstracts-bindings",
+        "people-union"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Select and run a mapping so payload fields land in the target shape.",
+      "why": "Wrong or missing mappings break ingest and composition.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "mappings-transforms",
+        "raw-records"
+      ],
+      "next": [],
+      "exampleIds": [
+        "memorix-record-envelope",
+        "raw-vs-composed",
+        "mapping-transform-sample"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "mapping"
+      ],
+      "id": "apply-mapping-transform",
+      "type": "guide",
+      "title": "Apply a mapping transform to content",
+      "useWhen": [
+        "Configuring transforms between content shapes"
+      ],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "select-mapping",
+          "title": "Select the mapping definition",
+          "expectedResult": "Mapping known",
+          "optional": false
+        },
+        {
+          "id": "apply",
+          "title": "Apply transform to sample input",
+          "expectedResult": "Output matches target schema",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Transformed payload validates against target content type"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "mappings-transforms",
+        "raw-records"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Read a relationship reference and distinguish it from the definition.",
+      "why": "Operators confuse metadata definitions with stored four-field refs.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "relationship-references",
+        "relationship-definitions"
+      ],
+      "next": [],
+      "exampleIds": [
+        "relationship-def-and-ref"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "relationships"
+      ],
+      "id": "inspect-relationship-reference",
+      "type": "guide",
+      "title": "Inspect a stored relationship reference",
+      "useWhen": [
+        "Debugging traversal or unresolved targets"
+      ],
+      "doNotUseWhen": [],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "open-ref",
+          "title": "Open the stored relationship reference",
+          "expectedResult": "Four fields visible",
+          "optional": false
+        },
+        {
+          "id": "compare-def",
+          "title": "Compare to the relationship definition",
+          "expectedResult": "Definition vs instance clear",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Reference fields match the intended definition id"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "relationship-references",
+        "relationship-definitions"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    },
+    {
+      "summary": "Open a proposal, validate impact, and leave install explicit.",
+      "why": "Proposals must never silently change effective metadata.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "intelligence-proposals",
+        "explicit-metadata-installation",
+        "pack-versioning",
+        "stage-proposal"
+      ],
+      "next": [],
+      "exampleIds": [
+        "metadata-pack-install",
+        "intelligence-proposal-review"
+      ],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Intelligence proposals never auto-install"
+      ],
+      "alternatives": [],
+      "confirmationRequired": true,
+      "tags": [
+        "metadata",
+        "intelligence"
+      ],
+      "id": "review-intelligence-proposal",
+      "type": "guide",
+      "title": "Review an intelligence proposal without auto-install",
+      "useWhen": [
+        "An intelligence proposal is pending review"
+      ],
+      "doNotUseWhen": [
+        "You intend to install a pack (use validate-install-pack or stage-proposal then install)"
+      ],
+      "inputs": [],
+      "permissions": [],
+      "steps": [
+        {
+          "id": "open",
+          "title": "Open the proposal and summary of changes",
+          "expectedResult": "Diff visible",
+          "optional": false
+        },
+        {
+          "id": "validate",
+          "title": "Validate without installing (optional: Stage version for a Magit snapshot)",
+          "expectedResult": "Validation result known; optional staged commit",
+          "optional": false
+        },
+        {
+          "id": "decide",
+          "title": "Approve, reject, or defer — install only via explicit pack install / Install staged",
+          "expectedResult": "Decision recorded; metadata unchanged unless install follows",
+          "optional": false
+        }
+      ],
+      "verification": [
+        "Effective metadata unchanged until explicit install"
+      ],
+      "recovery": [],
+      "conceptIds": [
+        "intelligence-proposals",
+        "explicit-metadata-installation",
+        "pack-versioning"
+      ],
+      "tutorialIds": [],
+      "referenceIds": [],
+      "scenarioIds": []
+    }
+  ],
+  "scenarios": [
+    {
+      "summary": "Detected organization/agent scope differs from the task.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Do not write while scope is wrong"
+      ],
+      "alternatives": [],
+      "tags": [],
+      "id": "scope-mismatch",
+      "type": "scenario",
+      "title": "Scope does not match the intended workspace",
+      "situation": "Studio or API session is scoped to a different org/agent than intended.",
+      "preconditions": [],
+      "signals": [
+        "Wrong org label",
+        "Unexpected agent inheritance set"
+      ],
+      "decisionQuestion": "Apply a different scope or stop?",
+      "paths": [
+        {
+          "id": "reapply",
+          "label": "Apply correct scope",
+          "when": "You can select the intended org/agent",
+          "rationale": "Isolation is restored before any mutation.",
+          "guideIds": [
+            "apply-scope"
+          ]
+        },
+        {
+          "id": "stop",
+          "label": "Stop",
+          "when": "Correct scope is unavailable or unauthorized",
+          "rationale": "Escalate rather than act in the wrong workspace.",
+          "guideIds": [],
+          "confirmationRequired": true
+        }
+      ],
+      "verification": [
+        "Subsequent operations show the intended scope"
+      ],
+      "recovery": [],
+      "escalation": "Ask an operator for access to the intended workspace."
+    },
+    {
+      "summary": "PATCH/PUT rejected because expected revision was stale.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Conflict means the prior write did not apply"
+      ],
+      "alternatives": [],
+      "tags": [],
+      "id": "stale-revision-conflict",
+      "type": "scenario",
+      "title": "A write returns a stale-revision conflict",
+      "situation": "API returned a revision conflict; record unchanged.",
+      "preconditions": [],
+      "signals": [
+        "409/conflict",
+        "expectedRevision mismatch"
+      ],
+      "decisionQuestion": "Reapply from current revision or escalate?",
+      "paths": [
+        {
+          "id": "retry",
+          "label": "Reload and retry",
+          "when": "Intended change still valid against current meaning",
+          "rationale": "Safe recovery path.",
+          "guideIds": [
+            "reload-retry-conflict"
+          ]
+        },
+        {
+          "id": "escalate",
+          "label": "Escalate",
+          "when": "Current meaning changed in a conflicting way",
+          "guideIds": [],
+          "confirmationRequired": true
+        }
+      ],
+      "verification": [
+        "No forced overwrite without compare"
+      ],
+      "recovery": [
+        "Use reload-retry-conflict guide"
+      ]
+    },
+    {
+      "summary": "Traversal returns an unresolved target marker.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Do not hide unresolved targets"
+      ],
+      "alternatives": [],
+      "tags": [],
+      "id": "unresolved-relationship",
+      "type": "scenario",
+      "title": "A relationship target is unresolved",
+      "situation": "Related record cannot be resolved under the active definition.",
+      "preconditions": [],
+      "signals": [],
+      "decisionQuestion": "Repair, wait, or preserve/escalate?",
+      "paths": [
+        {
+          "id": "repair",
+          "label": "Repair target",
+          "when": "Target should exist and can be created/linked",
+          "guideIds": [
+            "diagnose-unresolved",
+            "define-traverse-relationship"
+          ]
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve unresolved",
+          "when": "Unresolved is intentional",
+          "guideIds": [
+            "diagnose-unresolved"
+          ]
+        }
+      ],
+      "verification": [
+        "Chosen path matches authored relationship semantics"
+      ],
+      "recovery": []
+    },
+    {
+      "summary": "Validation succeeded; runtime still on previous effective metadata.",
+      "audiences": [
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Intelligence proposals never auto-install"
+      ],
+      "alternatives": [],
+      "tags": [],
+      "id": "pack-valid-not-installed",
+      "type": "scenario",
+      "title": "A metadata pack is valid but not installed",
+      "situation": "Validate passed; install not confirmed.",
+      "preconditions": [],
+      "signals": [],
+      "decisionQuestion": "Explicitly install or cancel?",
+      "paths": [
+        {
+          "id": "install",
+          "label": "Install",
+          "when": "Change is reviewed and approved",
+          "guideIds": [
+            "validate-install-pack"
+          ],
+          "confirmationRequired": true
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "when": "Not ready to change runtime",
+          "rationale": "Validation alone must leave runtime unchanged.",
+          "guideIds": []
+        }
+      ],
+      "verification": [
+        "Cancel leaves effective metadata unchanged"
+      ],
+      "recovery": []
+    },
+    {
+      "summary": "Save version succeeded; effective metadata is still the previous install.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Save version does not change effective metadata"
+      ],
+      "alternatives": [],
+      "tags": [],
+      "id": "save-version-not-install",
+      "type": "scenario",
+      "title": "A pack version was saved but not installed",
+      "situation": "Builder or API saved a pack version with a message; install was not confirmed.",
+      "preconditions": [],
+      "signals": [
+        "Version appears in history",
+        "Effective metadata unchanged"
+      ],
+      "decisionQuestion": "Install to go live, save another version, or leave history as-is?",
+      "paths": [
+        {
+          "id": "install",
+          "label": "Install (optional versionMessage)",
+          "when": "Reviewed pack should become live",
+          "rationale": "Only install makes the pack effective; Magit may stamp magitCommit lineage.",
+          "guideIds": [
+            "validate-install-pack"
+          ],
+          "confirmationRequired": true
+        },
+        {
+          "id": "keep-history",
+          "label": "Keep snapshot only",
+          "when": "Not ready to change runtime",
+          "rationale": "History is useful without going live.",
+          "guideIds": [
+            "save-pack-version"
+          ]
+        }
+      ],
+      "verification": [
+        "Without install, effective metadata matches the prior live pack"
+      ],
+      "recovery": []
+    },
+    {
+      "summary": "POST|GET /api/metadata/versions returns 503; install still works without Magit lineage.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [
+        "Install works without Magit; magitCommit stays unset"
+      ],
+      "alternatives": [],
+      "tags": [],
+      "id": "magit-unavailable",
+      "type": "scenario",
+      "title": "Pack versioning returns MAGIT_UNAVAILABLE",
+      "situation": "METADATA_MAGIT=0 (or false/off/no), durable Mongo is missing, or Magit platform is null. Pack versioning is on by default when durable Mongo is configured — unset does not mean off.",
+      "preconditions": [],
+      "signals": [
+        "503 MAGIT_UNAVAILABLE",
+        "Studio banner: pack versioning disabled via METADATA_MAGIT=0",
+        "Studio Save version control hidden"
+      ],
+      "decisionQuestion": "Continue install without versions, or leave Magit enabled (default) with durable Mongo?",
+      "paths": [
+        {
+          "id": "install-without-versions",
+          "label": "Install without pack versions",
+          "when": "Live metadata change is needed now and Magit is intentionally off",
+          "rationale": "Checksum install path remains available.",
+          "guideIds": [
+            "validate-install-pack"
+          ],
+          "confirmationRequired": true
+        },
+        {
+          "id": "keep-magit-default",
+          "label": "Keep Magit versioning (default)",
+          "when": "Durable Mongo is configured and Magit was not disabled with METADATA_MAGIT=0",
+          "rationale": "Versions, stage, restore, and publish are available.",
+          "guideIds": [
+            "save-pack-version",
+            "stage-proposal"
+          ]
+        }
+      ],
+      "verification": [
+        "Install without Magit leaves magitCommit unset on lineage"
+      ],
+      "recovery": []
+    },
+    {
+      "summary": "Choose raw, composition, or abstract based on fidelity needs.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [],
+      "id": "choose-subject-view",
+      "type": "scenario",
+      "title": "A caller needs a subject view",
+      "situation": "UI or API caller needs subject data and is unsure which access method to use.",
+      "preconditions": [],
+      "signals": [],
+      "decisionQuestion": "Raw, composed, or abstract?",
+      "paths": [
+        {
+          "id": "raw",
+          "label": "Raw",
+          "when": "Need original payload/envelope fidelity",
+          "guideIds": [
+            "choose-access-method"
+          ]
+        },
+        {
+          "id": "composed",
+          "label": "Composition",
+          "when": "Need same-subject content instances for a UI",
+          "guideIds": [
+            "compose-subject-ui"
+          ]
+        },
+        {
+          "id": "abstract",
+          "label": "Abstract",
+          "when": "Need a projected union such as People",
+          "guideIds": [
+            "query-people-abstract"
+          ]
+        }
+      ],
+      "verification": [
+        "Returned shape matches the caller goal"
+      ],
+      "recovery": []
+    },
+    {
+      "summary": "Choose forward/inverse and expanded/unexpanded handling.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [],
+      "id": "traversal-direction",
+      "type": "scenario",
+      "title": "Relationship traversal direction and expansion",
+      "situation": "Caller must traverse a relationship and pick direction/expansion.",
+      "preconditions": [],
+      "signals": [],
+      "decisionQuestion": "Which direction and expansion?",
+      "paths": [
+        {
+          "id": "forward",
+          "label": "Forward",
+          "when": "Following the definition's forward semantics",
+          "guideIds": [
+            "define-traverse-relationship"
+          ]
+        },
+        {
+          "id": "inverse",
+          "label": "Inverse",
+          "when": "Need inbound links",
+          "guideIds": [
+            "define-traverse-relationship"
+          ]
+        }
+      ],
+      "verification": [
+        "Results match definition direction"
+      ],
+      "recovery": []
+    }
+  ],
+  "decisions": [],
+  "glossary": [
+    {
+      "id": "agent",
+      "term": "Agent",
+      "meaning": "An inheritance and configuration unit inside an organization.",
+      "technicalName": "agent",
+      "aliases": [],
+      "relatedConceptIds": [
+        "agents-inheritance"
+      ]
+    },
+    {
+      "id": "scope",
+      "term": "Scope",
+      "meaning": "Selected organization and agent context for reads and writes.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "org-agent-scope"
+      ]
+    },
+    {
+      "id": "source",
+      "term": "Source",
+      "meaning": "Origin that feeds content into Memory.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "sources-and-memory"
+      ]
+    },
+    {
+      "id": "memory",
+      "term": "Memory",
+      "meaning": "Durable store of Memorix records.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "sources-and-memory"
+      ]
+    },
+    {
+      "id": "object-type",
+      "term": "Object type",
+      "meaning": "Identity kind for a record subject.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "object-content-category"
+      ]
+    },
+    {
+      "id": "content-type",
+      "term": "Content type",
+      "meaning": "Shape of a content instance on a subject.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "object-content-category"
+      ]
+    },
+    {
+      "id": "data-category",
+      "term": "Data category",
+      "meaning": "Category axis distinct from object and content type.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "object-content-category"
+      ]
+    },
+    {
+      "id": "abstract",
+      "term": "Abstract",
+      "meaning": "Virtual projected union over concrete types via bindings.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "abstracts-bindings"
+      ]
+    },
+    {
+      "id": "binding",
+      "term": "Binding",
+      "meaning": "Maps concrete members into an abstract.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "abstracts-bindings"
+      ]
+    },
+    {
+      "id": "effective-metadata",
+      "term": "Effective metadata",
+      "meaning": "Resolved definitions after inheritance and installation.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "effective-metadata"
+      ]
+    },
+    {
+      "id": "mapping",
+      "term": "Mapping",
+      "meaning": "Declared transform from source shape to Memory content.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "mappings-transforms"
+      ]
+    },
+    {
+      "id": "composition",
+      "term": "Composition",
+      "meaning": "Explicit same-subject aggregation of content instances.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "composition"
+      ]
+    },
+    {
+      "id": "relationship-definition",
+      "term": "Relationship definition",
+      "meaning": "Metadata describing an allowed relationship kind.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "relationship-definitions"
+      ]
+    },
+    {
+      "id": "relationship-reference",
+      "term": "Relationship reference",
+      "meaning": "Stored link instance on a record.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "relationship-references"
+      ]
+    },
+    {
+      "id": "traversal",
+      "term": "Traversal",
+      "meaning": "Forward or inverse walk of relationship references.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "traversal"
+      ]
+    },
+    {
+      "id": "revision",
+      "term": "Revision",
+      "meaning": "Optimistic concurrency token on a record.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "record-revisions"
+      ]
+    },
+    {
+      "id": "analysis",
+      "term": "Analysis",
+      "meaning": "Evaluated evidence content distinct from a decision.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "analysis-objects"
+      ]
+    },
+    {
+      "id": "decision",
+      "term": "Decision",
+      "meaning": "Committed choice recorded separately from analysis.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "decisions-content"
+      ]
+    },
+    {
+      "id": "intelligence-proposal",
+      "term": "Intelligence proposal",
+      "meaning": "Suggested change that never auto-installs.",
+      "aliases": [],
+      "relatedConceptIds": [
+        "intelligence-proposals"
+      ]
+    },
+    {
+      "id": "pack-version",
+      "term": "pack version",
+      "meaning": "Optional Magit-backed org pack snapshot (save version). Distinct from install and from subject-data record revisions.",
+      "aliases": [
+        "pack snapshot",
+        "save version"
+      ],
+      "relatedConceptIds": []
+    }
+  ],
+  "visuals": [
+    {
+      "id": "scope-apply",
+      "src": "images/scope-apply.png",
+      "alt": "Studio scope selector with organization and agent chosen before Apply scope",
+      "caption": "Scope must be applied explicitly before work begins.",
+      "conceptIds": [
+        "org-agent-scope"
+      ],
+      "guideIds": [],
+      "whatToNotice": [
+        "Organization and agent are named",
+        "Apply scope is a deliberate action",
+        "Scope is not decorative chrome"
+      ],
+      "whyItMatters": "Wrong scope risks cross-workspace writes.",
+      "clientId": "memorix-studio",
+      "screenId": "scope",
+      "flowId": "apply-scope"
+    },
+    {
+      "id": "revision-conflict",
+      "src": "images/revision-conflict.png",
+      "alt": "Conflict dialog showing stale expected revision while record remains unchanged",
+      "caption": "Stale writers are rejected; the record stays at the newer revision.",
+      "conceptIds": [
+        "record-revisions"
+      ],
+      "guideIds": [],
+      "whatToNotice": [
+        "Expected revision is shown",
+        "Record was not mutated",
+        "Recovery is reload and retry"
+      ],
+      "whyItMatters": "Revision preconditions preserve newer data.",
+      "clientId": "memorix-studio",
+      "screenId": "workflow",
+      "flowId": "handle-revision-conflict"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "memorix-central-journey",
+      "type": "journey",
+      "title": "Memorix central product journey",
+      "summary": "Conceptual path from scope through metadata, records, relationships, analysis, and decisions.",
+      "why": "Orients every concept page in the same mental model.",
+      "nodes": [
+        {
+          "id": "scope",
+          "label": "Scope",
+          "conceptId": "org-agent-scope"
+        },
+        {
+          "id": "metadata",
+          "label": "Explicit metadata",
+          "conceptId": "explicit-metadata-installation"
+        },
+        {
+          "id": "effective",
+          "label": "Effective model",
+          "conceptId": "effective-metadata"
+        },
+        {
+          "id": "raw",
+          "label": "Raw/concrete",
+          "conceptId": "raw-records"
+        },
+        {
+          "id": "compose",
+          "label": "Composition/abstracts",
+          "conceptId": "composition"
+        },
+        {
+          "id": "rels",
+          "label": "Relationships",
+          "conceptId": "relationship-definitions"
+        },
+        {
+          "id": "analysis",
+          "label": "Analysis",
+          "conceptId": "analysis-objects"
+        },
+        {
+          "id": "decisions",
+          "label": "Decisions",
+          "conceptId": "decisions-content"
+        }
+      ],
+      "edges": [
+        {
+          "from": "scope",
+          "to": "metadata",
+          "label": "select"
+        },
+        {
+          "from": "metadata",
+          "to": "effective",
+          "label": "install/resolve"
+        },
+        {
+          "from": "effective",
+          "to": "raw",
+          "label": "shape data"
+        },
+        {
+          "from": "raw",
+          "to": "compose",
+          "label": "project"
+        },
+        {
+          "from": "compose",
+          "to": "rels",
+          "label": "link"
+        },
+        {
+          "from": "rels",
+          "to": "analysis",
+          "label": "evaluate"
+        },
+        {
+          "from": "analysis",
+          "to": "decisions",
+          "label": "commit"
+        }
+      ],
+      "howToRead": "Left to right is conceptual learning order — not an auto-discovered runtime trace.",
+      "keyTakeaways": [
+        "Conceptual journey",
+        "Each stage links to concepts",
+        "Not a discovered trace"
+      ],
+      "textAlternative": "Scope leads to explicit metadata and an effective model, then to concrete/raw data, composition and abstracts, relationships, analysis, and decisions/operation.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "related": [],
+      "tags": [
+        "overview"
+      ]
+    },
+    {
+      "id": "agent-inheritance",
+      "type": "hierarchy",
+      "title": "Agent inheritance",
+      "summary": "Parent and child agents resolve into effective definitions.",
+      "why": "Explains why Studio shows effective results, not only local files.",
+      "nodes": [
+        {
+          "id": "parent",
+          "label": "Parent agent",
+          "conceptId": "agents-inheritance"
+        },
+        {
+          "id": "child",
+          "label": "Child agent",
+          "conceptId": "agents-inheritance"
+        },
+        {
+          "id": "effective",
+          "label": "Effective definitions",
+          "conceptId": "effective-metadata"
+        }
+      ],
+      "edges": [
+        {
+          "from": "parent",
+          "to": "child",
+          "label": "inherit"
+        },
+        {
+          "from": "child",
+          "to": "effective",
+          "label": "resolve"
+        }
+      ],
+      "howToRead": "Parents contribute first; children may replace or add.",
+      "keyTakeaways": [],
+      "textAlternative": "Parent agent definitions flow to a child agent; the effective model is what runtime uses after resolution.",
+      "audiences": [],
+      "related": [],
+      "tags": []
+    },
+    {
+      "id": "metadata-lifecycle",
+      "type": "flow",
+      "title": "Metadata lifecycle",
+      "summary": "Pack → optional save/stage version → validate → explicit install → effective resolution → runtime; proposals stage then install explicitly.",
+      "why": "Separates proposal, stage, approval, optional pack snapshot, installation, and use.",
+      "nodes": [
+        {
+          "id": "pack",
+          "label": "Pack",
+          "conceptId": "explicit-metadata-installation"
+        },
+        {
+          "id": "saveVersion",
+          "label": "Save version",
+          "conceptId": "pack-versioning"
+        },
+        {
+          "id": "stage",
+          "label": "Stage proposal",
+          "conceptId": "pack-versioning"
+        },
+        {
+          "id": "validate",
+          "label": "Validate"
+        },
+        {
+          "id": "install",
+          "label": "Explicit install"
+        },
+        {
+          "id": "publish",
+          "label": "Publish release set",
+          "conceptId": "pack-versioning"
+        },
+        {
+          "id": "effective",
+          "label": "Effective",
+          "conceptId": "effective-metadata"
+        },
+        {
+          "id": "runtime",
+          "label": "Runtime"
+        },
+        {
+          "id": "proposal",
+          "label": "Intelligence proposal",
+          "conceptId": "intelligence-proposals"
+        }
+      ],
+      "edges": [
+        {
+          "from": "pack",
+          "to": "saveVersion",
+          "label": "snapshot, not live"
+        },
+        {
+          "from": "pack",
+          "to": "validate",
+          "label": "check"
+        },
+        {
+          "from": "validate",
+          "to": "install",
+          "label": "confirm"
+        },
+        {
+          "from": "install",
+          "to": "effective",
+          "label": "resolve"
+        },
+        {
+          "from": "effective",
+          "to": "runtime",
+          "label": "use"
+        },
+        {
+          "from": "proposal",
+          "to": "stage",
+          "label": "stage ≠ install"
+        },
+        {
+          "from": "stage",
+          "to": "validate",
+          "label": "review"
+        },
+        {
+          "from": "saveVersion",
+          "to": "publish",
+          "label": "named release"
+        },
+        {
+          "from": "publish",
+          "to": "install",
+          "label": "atomic multi-agent"
+        }
+      ],
+      "howToRead": "Follow the solid path; save/stage version is a side snapshot (not live); proposals stage then join install only with confirm.",
+      "keyTakeaways": [],
+      "textAlternative": "A metadata pack may be saved or staged as a non-live version, then validated and explicitly installed, resolved into the effective model, and consumed at runtime. Intelligence proposals stage a Magit version then require explicit install — never auto-install. Save/stage alone does not change effective metadata. Multi-agent publish shares a release name and rolls back on failure.",
+      "audiences": [],
+      "related": [],
+      "tags": []
+    },
+    {
+      "id": "record-content-model",
+      "type": "entity-relationship",
+      "title": "Record and content model",
+      "summary": "Record identity relates to object type, content type, category, raw, snapshots, and composition.",
+      "why": "Keeps identity and payload axes distinct.",
+      "nodes": [
+        {
+          "id": "record",
+          "label": "Record identity",
+          "conceptId": "raw-records"
+        },
+        {
+          "id": "object",
+          "label": "Object type",
+          "conceptId": "object-content-category"
+        },
+        {
+          "id": "content",
+          "label": "Content type"
+        },
+        {
+          "id": "category",
+          "label": "Data category"
+        },
+        {
+          "id": "raw",
+          "label": "Raw"
+        },
+        {
+          "id": "snap",
+          "label": "Snapshot"
+        },
+        {
+          "id": "compose",
+          "label": "Composition",
+          "conceptId": "composition"
+        }
+      ],
+      "edges": [
+        {
+          "from": "record",
+          "to": "object"
+        },
+        {
+          "from": "record",
+          "to": "content"
+        },
+        {
+          "from": "record",
+          "to": "category"
+        },
+        {
+          "from": "record",
+          "to": "raw"
+        },
+        {
+          "from": "record",
+          "to": "snap"
+        },
+        {
+          "from": "raw",
+          "to": "compose"
+        },
+        {
+          "from": "snap",
+          "to": "compose"
+        }
+      ],
+      "howToRead": "Center on the record; spokes are model axes and views.",
+      "keyTakeaways": [],
+      "textAlternative": "A record identity has an object type, content type, and data category. Raw content and snapshots are content instances that can be composed for the same subject.",
+      "audiences": [],
+      "related": [],
+      "tags": []
+    },
+    {
+      "id": "people-union-diagram",
+      "type": "relationship-map",
+      "title": "People abstract union",
+      "summary": "Employees and contractors bind into the People abstract projection.",
+      "why": "Shows virtual union without stored merged rows.",
+      "nodes": [
+        {
+          "id": "employees",
+          "label": "employees"
+        },
+        {
+          "id": "contractors",
+          "label": "contractors"
+        },
+        {
+          "id": "bindings",
+          "label": "Bindings",
+          "conceptId": "abstracts-bindings"
+        },
+        {
+          "id": "people",
+          "label": "People",
+          "conceptId": "people-union"
+        }
+      ],
+      "edges": [
+        {
+          "from": "employees",
+          "to": "bindings"
+        },
+        {
+          "from": "contractors",
+          "to": "bindings"
+        },
+        {
+          "from": "bindings",
+          "to": "people",
+          "label": "project"
+        }
+      ],
+      "howToRead": "Concrete types feed bindings into People.",
+      "keyTakeaways": [],
+      "textAlternative": "Employees and contractors are bound into the People abstract. Combined reads return concrete members under the People projection.",
+      "audiences": [],
+      "related": [],
+      "tags": []
+    },
+    {
+      "id": "relationship-traversal",
+      "type": "flow",
+      "title": "Relationship definition to traversal",
+      "summary": "Definition versus stored reference; forward/inverse; resolved versus unresolved.",
+      "why": "Prevents treating definitions as edges.",
+      "nodes": [
+        {
+          "id": "def",
+          "label": "Definition",
+          "conceptId": "relationship-definitions"
+        },
+        {
+          "id": "ref",
+          "label": "Stored ref",
+          "conceptId": "relationship-references"
+        },
+        {
+          "id": "fwd",
+          "label": "Forward",
+          "conceptId": "traversal"
+        },
+        {
+          "id": "inv",
+          "label": "Inverse"
+        },
+        {
+          "id": "resolved",
+          "label": "Resolved",
+          "conceptId": "resolved-unresolved"
+        },
+        {
+          "id": "unresolved",
+          "label": "Unresolved"
+        }
+      ],
+      "edges": [
+        {
+          "from": "def",
+          "to": "ref"
+        },
+        {
+          "from": "ref",
+          "to": "fwd"
+        },
+        {
+          "from": "ref",
+          "to": "inv"
+        },
+        {
+          "from": "fwd",
+          "to": "resolved"
+        },
+        {
+          "from": "fwd",
+          "to": "unresolved"
+        }
+      ],
+      "howToRead": "Definition enables references; traversal yields resolved or unresolved targets.",
+      "keyTakeaways": [],
+      "textAlternative": "A relationship definition enables stored references. Traversal may go forward or inverse and can return resolved or unresolved targets.",
+      "audiences": [],
+      "related": [],
+      "tags": []
+    },
+    {
+      "id": "revision-safe-write",
+      "type": "state",
+      "title": "Revision-safe write flow",
+      "summary": "Load, write with expected revision, success or conflict with reload/retry.",
+      "why": "Makes stale-write recovery explicit.",
+      "nodes": [
+        {
+          "id": "load",
+          "label": "Load",
+          "conceptId": "record-revisions"
+        },
+        {
+          "id": "write",
+          "label": "Write + expected rev"
+        },
+        {
+          "id": "ok",
+          "label": "Success"
+        },
+        {
+          "id": "conflict",
+          "label": "Conflict"
+        },
+        {
+          "id": "reload",
+          "label": "Reload/retry"
+        }
+      ],
+      "edges": [
+        {
+          "from": "load",
+          "to": "write"
+        },
+        {
+          "from": "write",
+          "to": "ok",
+          "label": "match"
+        },
+        {
+          "from": "write",
+          "to": "conflict",
+          "label": "stale"
+        },
+        {
+          "from": "conflict",
+          "to": "reload"
+        },
+        {
+          "from": "reload",
+          "to": "write"
+        }
+      ],
+      "howToRead": "Conflict path returns to reload; success updates revision.",
+      "keyTakeaways": [],
+      "textAlternative": "Load a record and its revision. Write with that expected revision. On success the revision advances. On conflict, reload and retry or escalate; the record was not changed by the failed write.",
+      "audiences": [],
+      "related": [],
+      "tags": []
+    },
+    {
+      "id": "intelligence-journey",
+      "type": "flow",
+      "title": "Intelligence journey",
+      "summary": "Evidence can yield analysis, decision, and proposals that still require explicit install.",
+      "why": "Keeps human confirmation on runtime-changing actions.",
+      "nodes": [
+        {
+          "id": "evidence",
+          "label": "Evidence"
+        },
+        {
+          "id": "analysis",
+          "label": "Analysis",
+          "conceptId": "analysis-objects"
+        },
+        {
+          "id": "decision",
+          "label": "Decision",
+          "conceptId": "decisions-content"
+        },
+        {
+          "id": "proposal",
+          "label": "Proposal",
+          "conceptId": "intelligence-proposals"
+        },
+        {
+          "id": "install",
+          "label": "Explicit action",
+          "conceptId": "explicit-metadata-installation"
+        }
+      ],
+      "edges": [
+        {
+          "from": "evidence",
+          "to": "analysis"
+        },
+        {
+          "from": "analysis",
+          "to": "decision"
+        },
+        {
+          "from": "decision",
+          "to": "proposal"
+        },
+        {
+          "from": "proposal",
+          "to": "install",
+          "label": "confirm"
+        }
+      ],
+      "howToRead": "Proposals do not skip the install confirmation gate.",
+      "keyTakeaways": [],
+      "textAlternative": "Source and content evidence can produce analysis and a decision. An intelligence proposal may follow but requires explicit human-controlled installation or operational action.",
+      "audiences": [],
+      "related": [],
+      "tags": []
+    }
+  ],
+  "plantuml": [],
+  "relationships": [
+    {
+      "id": "scope-prereq-effective",
+      "type": "prerequisiteOf",
+      "from": "org-agent-scope",
+      "to": "effective-metadata"
+    },
+    {
+      "id": "install-explains-proposals",
+      "type": "explains",
+      "from": "explicit-metadata-installation",
+      "to": "intelligence-proposals"
+    },
+    {
+      "id": "install-prereq-pack-versioning",
+      "type": "prerequisiteOf",
+      "from": "explicit-metadata-installation",
+      "to": "pack-versioning"
+    },
+    {
+      "id": "pack-versioning-related-install",
+      "type": "relatedTo",
+      "from": "pack-versioning",
+      "to": "explicit-metadata-installation"
+    },
+    {
+      "id": "pack-versioning-not-record-revisions",
+      "type": "contrastsWith",
+      "from": "pack-versioning",
+      "to": "record-revisions",
+      "label": "Pack versions are not subject-data revisions"
+    },
+    {
+      "id": "proposals-related-pack-versioning",
+      "type": "relatedTo",
+      "from": "intelligence-proposals",
+      "to": "pack-versioning",
+      "label": "Stage proposal then explicit install"
+    },
+    {
+      "id": "people-part-of-abstracts",
+      "type": "partOf",
+      "from": "people-union",
+      "to": "abstracts-bindings"
+    }
+  ],
+  "tutorials": [
+    {
+      "summary": "Load the synthetic dataset and confirm scope.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "org-agent-scope"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [],
+      "id": "start-with-sample-data",
+      "type": "tutorial",
+      "title": "Start Memorix with the sample dataset",
+      "requiredServices": [],
+      "datasetId": "memorix-synthetic-basic",
+      "setup": [
+        "Start local Memorix stack",
+        "Load sample dataset"
+      ],
+      "steps": [
+        {
+          "id": "scope",
+          "kind": "ui",
+          "title": "Apply demo scope",
+          "expected": "Scope applied"
+        },
+        {
+          "id": "verify",
+          "kind": "verification",
+          "title": "List sample subjects",
+          "expected": "Stable fictional IDs visible"
+        }
+      ],
+      "verification": [
+        "Sample entities listed"
+      ],
+      "reset": [
+        "Reset sample dataset"
+      ],
+      "troubleshooting": [],
+      "runnable": false
+    },
+    {
+      "summary": "Practice expected-revision writes on sample data.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "record-revisions"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [],
+      "id": "first-revision-safe-record",
+      "type": "tutorial",
+      "title": "Read and write the first revision-safe record",
+      "requiredServices": [],
+      "datasetId": "memorix-synthetic-basic",
+      "setup": [],
+      "steps": [
+        {
+          "id": "read",
+          "kind": "api",
+          "title": "Read record",
+          "expected": "Revision present"
+        },
+        {
+          "id": "write",
+          "kind": "api",
+          "title": "Write with expected revision",
+          "expected": "Success"
+        }
+      ],
+      "verification": [
+        "Revision advanced"
+      ],
+      "reset": [
+        "Restore sample record"
+      ],
+      "troubleshooting": [],
+      "runnable": false
+    },
+    {
+      "summary": "See fidelity differences on the same subjects.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "composition",
+        "people-union"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [],
+      "id": "compare-views",
+      "type": "tutorial",
+      "title": "Compare raw, composed, and abstract views",
+      "requiredServices": [],
+      "datasetId": "memorix-synthetic-basic",
+      "setup": [],
+      "steps": [
+        {
+          "id": "raw",
+          "kind": "ui",
+          "title": "Open raw",
+          "expected": "Envelope + raw"
+        },
+        {
+          "id": "compose",
+          "kind": "ui",
+          "title": "Open composition",
+          "expected": "Multiple instances"
+        },
+        {
+          "id": "people",
+          "kind": "ui",
+          "title": "Open People",
+          "expected": "Union projection"
+        }
+      ],
+      "verification": [
+        "Each view explained"
+      ],
+      "reset": [],
+      "troubleshooting": [],
+      "runnable": false
+    },
+    {
+      "summary": "Hands-on relationship definition and traversal.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "traversal"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [],
+      "id": "relationships-lab",
+      "type": "tutorial",
+      "title": "Define, store, and traverse relationships",
+      "requiredServices": [],
+      "datasetId": "memorix-synthetic-basic",
+      "setup": [],
+      "steps": [
+        {
+          "id": "def",
+          "kind": "explanation",
+          "title": "Review definition",
+          "body": "Use sample relationship definition."
+        },
+        {
+          "id": "traverse",
+          "kind": "api",
+          "title": "Traverse forward and inverse",
+          "expected": "Resolved and unresolved cases"
+        }
+      ],
+      "verification": [
+        "Unresolved retained"
+      ],
+      "reset": [],
+      "troubleshooting": [],
+      "runnable": false
+    },
+    {
+      "summary": "Trigger and recover from a conflict using sample data.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "record-revisions"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [],
+      "id": "conflict-lab",
+      "type": "tutorial",
+      "title": "Recover from a stale revision conflict",
+      "requiredServices": [],
+      "datasetId": "memorix-synthetic-basic",
+      "setup": [],
+      "steps": [
+        {
+          "id": "stale",
+          "kind": "api",
+          "title": "Submit stale revision",
+          "expected": "Conflict"
+        },
+        {
+          "id": "retry",
+          "kind": "api",
+          "title": "Reload and retry",
+          "expected": "Success"
+        }
+      ],
+      "verification": [
+        "Record unchanged by failed write"
+      ],
+      "reset": [],
+      "troubleshooting": [],
+      "runnable": false
+    },
+    {
+      "summary": "Practice validation versus confirmation.",
+      "audiences": [
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "explicit-metadata-installation"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [],
+      "id": "install-pack-lab",
+      "type": "tutorial",
+      "title": "Validate and explicitly install a metadata pack",
+      "requiredServices": [],
+      "setup": [],
+      "steps": [
+        {
+          "id": "validate",
+          "kind": "ui",
+          "title": "Validate",
+          "expected": "Valid"
+        },
+        {
+          "id": "cancel",
+          "kind": "ui",
+          "title": "Cancel once",
+          "expected": "Runtime unchanged"
+        },
+        {
+          "id": "install",
+          "kind": "ui",
+          "title": "Confirm install",
+          "expected": "Effective updated"
+        }
+      ],
+      "verification": [
+        "Cancel path proven"
+      ],
+      "reset": [],
+      "troubleshooting": [],
+      "runnable": false
+    },
+    {
+      "summary": "Create analysis then a distinct decision on sample evidence.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "analysis-objects",
+        "decisions-content"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [],
+      "id": "analysis-decision-lab",
+      "type": "tutorial",
+      "title": "Move from records to analysis and a decision",
+      "requiredServices": [],
+      "datasetId": "memorix-synthetic-basic",
+      "setup": [],
+      "steps": [
+        {
+          "id": "analysis",
+          "kind": "api",
+          "title": "Write analysis",
+          "expected": "Analysis stored"
+        },
+        {
+          "id": "decision",
+          "kind": "api",
+          "title": "Write decision",
+          "expected": "Decision stored"
+        }
+      ],
+      "verification": [
+        "Types remain distinct"
+      ],
+      "reset": [],
+      "troubleshooting": [],
+      "runnable": false
+    },
+    {
+      "summary": "Declare capabilities.simulation, ship pack.simulation.json assets, and wire Studio simulation mode — always via @x12i/api-simulator, never a private mock server.",
+      "audiences": [
+        "developers"
+      ],
+      "whenItMatters": [],
+      "whenNotToUse": [],
+      "prerequisites": [],
+      "related": [
+        "sources-and-memory"
+      ],
+      "next": [],
+      "exampleIds": [],
+      "commonMistakes": [],
+      "successCriteria": [],
+      "invariants": [],
+      "alternatives": [],
+      "tags": [
+        "simulation",
+        "aps",
+        "connectors",
+        "studio"
+      ],
+      "id": "add-aps-simulation-to-service",
+      "type": "tutorial",
+      "title": "Add APS simulation to a service or connector",
+      "requiredServices": [],
+      "setup": [
+        "Read docs/connector-framework/APS-CF-requirements.md APS-CF-FR-009…012",
+        "Read docs/connector-framework/MX-CF-simulation-requirements.md",
+        "Pin @x12i/api-simulator (cert ^1.2.0; package-sim after CR-005)"
+      ],
+      "steps": [
+        {
+          "id": "capability",
+          "kind": "sdk",
+          "title": "Set capabilities.simulation: true on defineConnector",
+          "body": "Same connector code must run against an APS baseUrl when Studio simulation is ON (MX-CF-FR-019).",
+          "expected": "Manifest and GET /api/connectors project simulation: true"
+        },
+        {
+          "id": "assets",
+          "kind": "explanation",
+          "title": "Ship pack simulation assets",
+          "body": "Add simulation/pack.simulation.json + data/ in your pack (see memorix-opx-pack/simulation and memorix-knowx-pack/simulation). Do not invent a private mock HTTP server.",
+          "expected": "Scenario ids and dataRefs documented for APS package-sim load"
+        },
+        {
+          "id": "host",
+          "kind": "explanation",
+          "title": "Host via APS package-sim (blocked until APS-CF-CR-005)",
+          "body": "Long-lived Studio host + health.simulation contract are APS-CF-FR-010/011. Until published, list blockedOn — do not workaround.",
+          "expected": "/health reports simulation.supported and apsPackageSim status"
+        },
+        {
+          "id": "studio",
+          "kind": "ui",
+          "title": "Toggle Simulation in Studio scope bar",
+          "expected": "x-memorix-simulation header sent; service /health shows sim ON/OFF"
+        },
+        {
+          "id": "verify",
+          "kind": "verification",
+          "title": "Confirm catalog and health",
+          "expected": "Connectors list simulation capability; no private mock server introduced"
+        }
+      ],
+      "verification": [
+        "capabilities.simulation advertised",
+        "Pack ships simulation/ assets for APS",
+        "Studio toggle persists and hits memorix-service"
+      ],
+      "reset": [],
+      "troubleshooting": [
+        "If APS package-sim APIs are missing, write/extend APS-CF-FR — do not grow opx-source/knowx-source as a second simulator",
+        "Unit-only mock-provider.ts must not become Studio simulation"
+      ],
+      "runnable": false
+    }
+  ],
+  "examples": [
+    {
+      "id": "memorix-record-envelope",
+      "type": "record",
+      "title": "memorix-record/2 envelope",
+      "purpose": "Show identity, revision, and content envelope fields.",
+      "explanation": "Envelope metadata is distinct from product payload.",
+      "audiences": [
+        "developers"
+      ],
+      "datasetId": "memorix-synthetic-basic",
+      "conceptIds": [
+        "raw-records",
+        "record-revisions"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "revision-safe-write",
+      "type": "api",
+      "title": "Revision-safe write",
+      "purpose": "Write with expected revision.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "record-revisions"
+      ],
+      "operationIds": [
+        "patch-record"
+      ]
+    },
+    {
+      "id": "revision-conflict-response",
+      "type": "error",
+      "title": "Revision conflict response and retry",
+      "purpose": "Show conflict payload and retry input.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "record-revisions"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "raw-vs-composed",
+      "type": "api",
+      "title": "Raw versus composed subject responses",
+      "purpose": "Compare fidelity of raw and composition.",
+      "audiences": [],
+      "conceptIds": [
+        "raw-records",
+        "composition"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "people-abstract-query",
+      "type": "api",
+      "title": "People abstract query/result",
+      "purpose": "Demonstrate union projection.",
+      "audiences": [],
+      "conceptIds": [
+        "people-union"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "relationship-def-and-ref",
+      "type": "record",
+      "title": "Relationship definition and stored reference",
+      "purpose": "Contrast metadata definition with stored ref.",
+      "audiences": [],
+      "conceptIds": [
+        "relationship-definitions",
+        "relationship-references"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "traversal-resolved-unresolved",
+      "type": "api",
+      "title": "Forward/inverse traversal with resolved and unresolved targets",
+      "purpose": "Show both target states.",
+      "audiences": [],
+      "conceptIds": [
+        "traversal",
+        "resolved-unresolved"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "metadata-pack-install",
+      "type": "ui",
+      "title": "Metadata-pack validation and explicit installation",
+      "purpose": "Evidence that validate ≠ install.",
+      "audiences": [],
+      "conceptIds": [
+        "explicit-metadata-installation"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "analysis-decision-records",
+      "type": "record",
+      "title": "Analysis and decision records",
+      "purpose": "Keep analysis and decision content types distinct.",
+      "audiences": [],
+      "conceptIds": [
+        "analysis-objects",
+        "decisions-content"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "org-agent-scope-selection",
+      "type": "ui",
+      "title": "Scope selection before session work",
+      "purpose": "Show that org and agent must be chosen before reads/writes.",
+      "explanation": "Scope is a workspace lock.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "conceptIds": [
+        "org-agent-scope"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "agent-inheritance-chain",
+      "type": "config",
+      "title": "Agent parent chain (oldest-first)",
+      "purpose": "Illustrate inherited definitions resolving into effective metadata.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "agents-inheritance",
+        "effective-metadata"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "source-to-memory-flow",
+      "type": "before-after",
+      "title": "Source payload becomes Memory record",
+      "purpose": "Contrast ingest input with durable Memory identity.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "sources-and-memory"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "object-content-category-axes",
+      "type": "record",
+      "title": "Three identity axes on one subject",
+      "purpose": "Show objectType × contentType × category kept separate.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "object-content-category"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "pack-version-save-not-install",
+      "type": "cli",
+      "title": "Save pack version without install",
+      "purpose": "Evidence that save version does not change effective metadata.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "conceptIds": [
+        "pack-versioning"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "effective-metadata-view",
+      "type": "ui",
+      "title": "Effective metadata view",
+      "purpose": "Show resolved definitions used at runtime.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "conceptIds": [
+        "effective-metadata"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "abstract-binding-config",
+      "type": "config",
+      "title": "Abstract binding to content types",
+      "purpose": "Bind source content into an abstract projection.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "abstracts-bindings"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "mapping-transform-sample",
+      "type": "mapping",
+      "title": "Mapping transform sample",
+      "purpose": "Map fields from source content shape to target.",
+      "audiences": [
+        "developers"
+      ],
+      "conceptIds": [
+        "mappings-transforms"
+      ],
+      "operationIds": []
+    },
+    {
+      "id": "intelligence-proposal-review",
+      "type": "ui",
+      "title": "Intelligence proposal review (no auto-install)",
+      "purpose": "Show proposal review without changing live metadata.",
+      "audiences": [
+        "builders"
+      ],
+      "conceptIds": [
+        "intelligence-proposals"
+      ],
+      "operationIds": []
+    }
+  ],
+  "sampleData": [
+    {
+      "id": "memorix-synthetic-basic",
+      "version": "1.0.0",
+      "purpose": "Deterministic synthetic Memorix subjects for docs, screenshots, and tutorials.",
+      "files": [
+        "files/README.md"
+      ],
+      "schemas": [],
+      "seedInstructions": "Load the synthetic fixture pack into a local Memorix workspace reserved for docs.",
+      "resetInstructions": "Re-seed the fixture pack; do not use production data.",
+      "entities": [
+        "employee-e1",
+        "contractor-c1",
+        "work-item-w1",
+        "procedure-p1",
+        "analysis-a1",
+        "decision-d1"
+      ],
+      "expectedRelationships": [
+        "employee-e1 reports-to unresolved-manager",
+        "work-item-w1 assigned-to employee-e1"
+      ],
+      "sensitivity": "public",
+      "origin": "synthetic"
+    }
+  ],
+  "uiClients": [
+    {
+      "id": "memorix-studio",
+      "title": "Memorix Studio",
+      "summary": "Service-oriented UI for designing, operating, and exploring Memorix.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "baseUrl": "http://127.0.0.1:4173",
+      "screenIds": [
+        "scope",
+        "agents",
+        "raw-records",
+        "composition",
+        "abstracts",
+        "relationships",
+        "workflow"
+      ],
+      "flowIds": [
+        "apply-scope",
+        "inspect-effective-metadata",
+        "load-raw",
+        "load-composition",
+        "query-abstract",
+        "traverse-relationship",
+        "handle-unresolved",
+        "handle-revision-conflict",
+        "validate-install-metadata"
+      ],
+      "screens": [
+        {
+          "id": "scope",
+          "title": "Scope selector",
+          "route": "/",
+          "purpose": "Choose organization and agent scope.",
+          "audiences": [
+            "builders"
+          ],
+          "prerequisites": [],
+          "controls": [],
+          "states": [
+            "empty",
+            "selected",
+            "applied"
+          ],
+          "screenshotIds": [],
+          "conceptIds": [
+            "org-agent-scope"
+          ],
+          "operationIds": [],
+          "next": []
+        },
+        {
+          "id": "workflow",
+          "title": "Workflow explorer",
+          "route": "/explore/workflow",
+          "purpose": "Inspect workflow records and conflicts.",
+          "audiences": [],
+          "prerequisites": [],
+          "controls": [],
+          "states": [
+            "loading",
+            "success",
+            "conflict"
+          ],
+          "screenshotIds": [],
+          "conceptIds": [
+            "record-revisions"
+          ],
+          "operationIds": [],
+          "next": []
+        }
+      ],
+      "flows": [
+        {
+          "id": "apply-scope",
+          "title": "Apply scope",
+          "goal": "Lock the intended workspace.",
+          "steps": [
+            {
+              "id": "select",
+              "action": "Select org and agent",
+              "expectedState": "Selected"
+            },
+            {
+              "id": "apply",
+              "action": "Apply scope",
+              "expectedState": "Applied"
+            }
+          ],
+          "operationIds": []
+        },
+        {
+          "id": "handle-revision-conflict",
+          "title": "Handle revision conflict",
+          "goal": "Recover from stale write.",
+          "steps": [
+            {
+              "id": "submit",
+              "action": "Submit stale update",
+              "expectedState": "conflict"
+            },
+            {
+              "id": "reload",
+              "action": "Reload and retry",
+              "expectedState": "success"
+            }
+          ],
+          "sampleDataId": "memorix-synthetic-basic",
+          "operationIds": []
+        },
+        {
+          "id": "validate-install-metadata",
+          "title": "Validate and explicitly install metadata",
+          "goal": "Install only after confirmation.",
+          "steps": [
+            {
+              "id": "validate",
+              "action": "Validate pack",
+              "expectedState": "valid"
+            },
+            {
+              "id": "confirm",
+              "action": "Confirm install",
+              "expectedState": "installed"
+            }
+          ],
+          "operationIds": []
+        }
+      ]
+    }
+  ],
+  "apis": [
+    {
+      "id": "memorix-records",
+      "title": "Memorix records API",
+      "summary": "Read and conditionally write Memorix records with revision preconditions.",
+      "why": "Agents and services need exact revision-safe operations.",
+      "audiences": [
+        "developers"
+      ],
+      "basePaths": [
+        "/api/records"
+      ],
+      "authExplanation": "Uses the product's configured auth; never embed secrets in docs.",
+      "operations": [
+        {
+          "id": "get-record",
+          "title": "Get record",
+          "summary": "Read a record envelope and content.",
+          "whenToUse": "Need current revision and payload",
+          "method": "GET",
+          "path": "/api/records/{id}",
+          "exampleIds": [],
+          "conceptIds": [
+            "raw-records",
+            "record-revisions"
+          ],
+          "guideIds": []
+        },
+        {
+          "id": "patch-record",
+          "title": "Patch record",
+          "summary": "Conditionally update a record with expected revision.",
+          "whenToUse": "Safe write",
+          "whenNotToUse": "When you do not know the current revision",
+          "method": "PATCH",
+          "path": "/api/records/{id}",
+          "exampleIds": [
+            "revision-safe-write"
+          ],
+          "conceptIds": [
+            "record-revisions"
+          ],
+          "guideIds": []
+        }
+      ],
+      "related": [
+        "record-revisions",
+        "first-revision-safe-write"
+      ]
+    }
+  ]
+}

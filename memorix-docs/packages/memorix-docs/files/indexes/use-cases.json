@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "start-from-zero",
+      "title": "Start Memorix from zero",
+      "summary": "Install docs for your agents, set scope, run the stack, and walk the tutorials to the core loop.",
+      "path": "use-cases/start-from-zero.md"
+    },
+    {
+      "id": "orient-platform",
+      "title": "Orient on Memorix",
+      "summary": "Understand surfaces, packages, hard rules, and which ebook to open next.",
+      "path": "use-cases/orient-platform.md"
+    },
+    {
+      "id": "learn-record-envelope",
+      "title": "Learn the memorix-record/2 envelope",
+      "summary": "Internalize OT/CT, composition, discriminators, and what must not live on the record.",
+      "path": "use-cases/learn-record-envelope.md"
+    },
+    {
+      "id": "client-first-read-write",
+      "title": "Product backend first safe read/write",
+      "summary": "Call /api/data (or @x12i/memorix-sdk/client Explore helpers) correctly with scope, revision preconditions, and explicit compose.",
+      "path": "use-cases/client-first-read-write.md"
+    },
+    {
+      "id": "choose-access-method",
+      "title": "Choose the right access method",
+      "summary": "Map a task to best / acceptable / forbidden calls using the patterns matrix.",
+      "path": "use-cases/choose-access-method.md"
+    },
+    {
+      "id": "lists-cursors-pagination",
+      "title": "List, filter, and paginate correctly",
+      "summary": "Use cursors, pageInfo, and query grammar without inventing offsets.",
+      "path": "use-cases/lists-cursors-pagination.md"
+    },
+    {
+      "id": "compose-for-ui",
+      "title": "Compose a subject for a UI view",
+      "summary": "Use explicit composition instead of N+1 gets for a subject screen.",
+      "path": "use-cases/compose-for-ui.md"
+    },
+    {
+      "id": "abstract-people-list",
+      "title": "Multi-type abstract list (People)",
+      "summary": "List across concrete types via abstracts and reverse-map writes.",
+      "path": "use-cases/abstract-people-list.md"
+    },
+    {
+      "id": "metadata-before-write",
+      "title": "Discover effective metadata before writing",
+      "summary": "Load views/writes from /api/metadata so clients do not invent shapes.",
+      "path": "use-cases/metadata-before-write.md"
+    },
+    {
+      "id": "revision-stale-conflicts",
+      "title": "Handle revision / stale conflicts",
+      "summary": "Patch with revision preconditions and recover when another writer won.",
+      "path": "use-cases/revision-stale-conflicts.md"
+    },
+    {
+      "id": "discriminated-content-writes",
+      "title": "Write analysis / decision / narrative content",
+      "summary": "Use discriminators correctly for sibling content types.",
+      "path": "use-cases/discriminated-content-writes.md"
+    },
+    {
+      "id": "memory-hourly-ingest",
+      "title": "Ingest an external system on a schedule",
+      "summary": "Land exact provider payloads in Memory, then map/write via pipeline.",
+      "path": "use-cases/memory-hourly-ingest.md"
+    },
+    {
+      "id": "implement-memorix-connector",
+      "title": "Implement a Memorix connector",
+      "summary": "Author a provider connector with @x12i/memorix-connector-sdk so operators can run one source-level Pull that lands exact raw with safe checkpoints.",
+      "path": "use-cases/implement-memorix-connector.md"
+    },
+    {
+      "id": "certify-connector-aps",
+      "title": "Certify a connector against API Simulator",
+      "summary": "Run APS named scenarios via startApsSession and prove pull/push evidence without a live provider estate.",
+      "path": "use-cases/certify-connector-aps.md"
+    },
+    {
+      "id": "enable-studio-simulation",
+      "title": "Enable Studio simulation via API Simulator",
+      "summary": "Turn simulation on in Studio, advertise capabilities.simulation on connectors, and ship pack APS scenario assets — never a private mock server.",
+      "path": "use-cases/enable-studio-simulation.md"
+    },
+    {
+      "id": "operate-connector-source",
+      "title": "Operate a connector-backed source in Studio",
+      "summary": "Configure streams and run Memory Pulls without per-endpoint actions or pasted secrets.",
+      "path": "use-cases/operate-connector-source.md"
+    },
+    {
+      "id": "four-field-links",
+      "title": "Link subjects with four-field relationships",
+      "summary": "Define relationships, expand on read, never store associated* on records.",
+      "path": "use-cases/four-field-links.md"
+    },
+    {
+      "id": "relationship-rebuild-verify",
+      "title": "Rebuild and verify relationship links",
+      "summary": "Run discover / verify / rebuild / cleanup through the relationship engine.",
+      "path": "use-cases/relationship-rebuild-verify.md"
+    },
+    {
+      "id": "install-metadata-pack",
+      "title": "Author and install a metadata pack",
+      "summary": "Shape agents/OT/CT/abstracts and install/publish deliberately — never auto. Install is metadata only.",
+      "path": "use-cases/install-metadata-pack.md"
+    },
+    {
+      "id": "save-and-install-pack-version",
+      "title": "Save a pack version then install with lineage",
+      "summary": "With pack versioning (default-on with durable Mongo; METADATA_MAGIT=0 disables), save or stage a non-live snapshot, install deliberately (optional versionMessage / proposalId), compare/restore/publish release sets, and verify lineage on /raw. Save/stage ≠ install; checksum ≠ magitCommit.",
+      "path": "use-cases/save-and-install-pack-version.md"
+    },
+    {
+      "id": "author-new-agent-pack",
+      "title": "Author a new agent pack (phased)",
+      "summary": "Add a child or domain agent with new object types and optional services — vocabulary first, pipeline last — then install on fresh sandbox*.",
+      "path": "use-cases/author-new-agent-pack.md"
+    },
+    {
+      "id": "custom-kind-descriptors",
+      "title": "Store custom UI kind descriptors",
+      "summary": "Use kindDeclarations / extensions for client-owned tabs without a new engine.",
+      "path": "use-cases/custom-kind-descriptors.md"
+    },
+    {
+      "id": "build-callable-service",
+      "title": "Build a service Memorix pipelines invoke",
+      "summary": "Decide you need a service, define it, implement handlers, bind, and invoke from a step.",
+      "path": "use-cases/build-callable-service.md"
+    },
+    {
+      "id": "bi-dir-callable-service",
+      "title": "Build a bi-directional called service",
+      "summary": "Declare memorixAccess (explore|checkpoints|raw), receive CapabilityInvocation with HMAC grant, and call back via @x12i/memorix-sdk/client (fromInvokeContext) — Explore / checkpoints / raw / commitPage during internal multi-step work.",
+      "path": "use-cases/bi-dir-callable-service.md"
+    },
+    {
+      "id": "source-checkpoints-reset",
+      "title": "Inspect and reset source checkpoints",
+      "summary": "See per-route pull positions in Studio, reset a checkpoint, and confirm the next pull starts from the beginning.",
+      "path": "use-cases/source-checkpoints-reset.md"
+    },
+    {
+      "id": "http-process-compliance",
+      "title": "HTTP process compliance (ports / health / live)",
+      "summary": "Wire core-service, ports-manager, and api-live-view for any process that binds HTTP.",
+      "path": "use-cases/http-process-compliance.md"
+    },
+    {
+      "id": "author-pipeline-e2e",
+      "title": "Author and run a pipeline end-to-end",
+      "summary": "Define steps, execute under sandbox*, and observe runs/artifacts.",
+      "path": "use-cases/author-pipeline-e2e.md"
+    },
+    {
+      "id": "ai-pipeline-fail-closed",
+      "title": "AI pipeline steps fail closed",
+      "summary": "Add AI steps without silent invention; keep validation and retries honest.",
+      "path": "use-cases/ai-pipeline-fail-closed.md"
+    },
+    {
+      "id": "pipeline-retry-evidence",
+      "title": "Retry a failed pipeline step with evidence",
+      "summary": "Operate failed attempts, retry safely, and keep artifacts for forensics.",
+      "path": "use-cases/pipeline-retry-evidence.md"
+    },
+    {
+      "id": "embed-studio-host",
+      "title": "Embed Studio in a host app",
+      "summary": "Map scope bar to HTTP headers and embed the sole product UI correctly.",
+      "path": "use-cases/embed-studio-host.md"
+    },
+    {
+      "id": "workflow-sibling-api",
+      "title": "Work with workflow sibling content via API",
+      "summary": "Treat workflow as sibling content under /api/workflow, not a separate product.",
+      "path": "use-cases/workflow-sibling-api.md"
+    },
+    {
+      "id": "intelligence-propose-install",
+      "title": "Intelligence propose → human install",
+      "summary": "Profile and propose metadata, then install only via deliberate human action.",
+      "path": "use-cases/intelligence-propose-install.md"
+    },
+    {
+      "id": "opx-pack-fixtures",
+      "title": "Package opx fixtures and acceptance harness",
+      "summary": "Build or extend an agent pack with sandbox* acceptance, goldens, and harness commands.",
+      "path": "use-cases/opx-pack-fixtures.md"
+    },
+    {
+      "id": "knowx-claims-review",
+      "title": "Build KnowX claims with extract → associate pipeline",
+      "summary": "Install the knowx agent pack, run ingest-associate, and review NODE/EDGE claims with provenance (no live AI required).",
+      "path": "use-cases/knowx-claims-review.md"
+    },
+    {
+      "id": "migrate-associated-star",
+      "title": "Migrate associated* present format to V2",
+      "summary": "Reject associated* payloads and migrate envelopes with memorix-format tooling.",
+      "path": "use-cases/migrate-associated-star.md"
+    },
+    {
+      "id": "troubleshoot-http-matrix",
+      "title": "Troubleshoot runtime HTTP failures",
+      "summary": "Use the failure matrix and escalate packet when stuck.",
+      "path": "use-cases/troubleshoot-http-matrix.md"
+    },
+    {
+      "id": "trusted-in-process-embed",
+      "title": "Embed Memorix engines in a trusted host",
+      "summary": "Know when in-process packages are allowed vs remote HTTP-only clients.",
+      "path": "use-cases/trusted-in-process-embed.md"
+    },
+    {
+      "id": "data-journey-evidence",
+      "title": "Use data-journey matrix and evidence APIs",
+      "summary": "Drive Explore/evidence UIs via /api/data-journey without inventing coverage rules.",
+      "path": "use-cases/data-journey-evidence.md"
+    },
+    {
+      "id": "local-acceptance-sandbox",
+      "title": "Run local acceptance on sandbox*",
+      "summary": "Bring up the stack with opx-pack and prove the opx narrative in an isolated org.",
+      "path": "use-cases/local-acceptance-sandbox.md"
+    },
+    {
+      "id": "openapi-typed-client",
+      "title": "Orient on OpenAPI / typed clients",
+      "summary": "Find OpenAPI generation workflow and keep clients aligned with the service.",
+      "path": "use-cases/openapi-typed-client.md"
+    },
+    {
+      "id": "studio-design-types",
+      "title": "Design object and content types in Studio",
+      "summary": "Change product shape in Design without shipping engine code.",
+      "path": "use-cases/studio-design-types.md"
+    },
+    {
+      "id": "studio-operate-pipelines",
+      "title": "Operate pipelines in Studio",
+      "summary": "Run, retry, and inspect pipeline health from Operate.",
+      "path": "use-cases/studio-operate-pipelines.md"
+    },
+    {
+      "id": "studio-explore-subject",
+      "title": "Explore a composed subject in Studio",
+      "summary": "Read composition vs relationships visually in Explore.",
+      "path": "use-cases/studio-explore-subject.md"
+    },
+    {
+      "id": "studio-review-intelligence",
+      "title": "Review intelligence proposals in Studio",
+      "summary": "Accept evidence, reject bad proposals, install only deliberately.",
+      "path": "use-cases/studio-review-intelligence.md"
+    },
+    {
+      "id": "studio-stale-conflict-ui",
+      "title": "Resolve stale conflicts from the UI",
+      "summary": "Recognize revision conflicts and recover without losing the other writer’s work blindly.",
+      "path": "use-cases/studio-stale-conflict-ui.md"
+    },
+    {
+      "id": "studio-scope-isolation",
+      "title": "Keep workspaces isolated via the scope bar",
+      "summary": "Never mix orgs/workspaces; treat scope as the product boundary.",
+      "path": "use-cases/studio-scope-isolation.md"
+    },
+    {
+      "id": "builder-acceptance-opx",
+      "title": "Acceptance tour on the opx narrative",
+      "summary": "Walk WI-100 / employees success path in Studio without API deep-dive.",
+      "path": "use-cases/builder-acceptance-opx.md"
+    }
+  ]
+}

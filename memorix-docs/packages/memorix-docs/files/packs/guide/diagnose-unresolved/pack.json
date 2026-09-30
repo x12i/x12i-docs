@@ -1,0 +1,14 @@
+{
+  "id": "guide/diagnose-unresolved",
+  "type": "guide",
+  "title": "Diagnose an unresolved relationship target",
+  "summary": "Distinguish intentional unresolved from broken targets.",
+  "markdownPath": "guides/diagnose-unresolved.md",
+  "files": [
+    "guides/diagnose-unresolved.md"
+  ],
+  "related": [
+    "resolved-unresolved",
+    "resolved-unresolved"
+  ]
+}

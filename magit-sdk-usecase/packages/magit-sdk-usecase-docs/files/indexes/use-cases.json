@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "memorix-embeds-magit-sdk",
+      "title": "Embed Magit like Memorix",
+      "summary": "Wrap @x12i/magit in a service façade so UIs call product HTTP only — never Magit tokens or store selectors.",
+      "path": "use-cases/memorix-embeds-magit-sdk.md"
+    }
+  ]
+}

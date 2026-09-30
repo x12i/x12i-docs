@@ -1,0 +1,13 @@
+{
+  "id": "concept/decisions-content",
+  "type": "concept",
+  "title": "Decisions",
+  "summary": "Decisions record chosen actions distinct from analysis content.",
+  "markdownPath": "concepts/decisions-content.md",
+  "files": [
+    "concepts/decisions-content.md"
+  ],
+  "related": [
+    "intelligence-proposals"
+  ]
+}

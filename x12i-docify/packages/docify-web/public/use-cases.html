@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use cases</title>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/extras.css">
+</head>
+<body>
+<div id="topbar-slot"></div>
+<main>
+ <div class="catalog-header">
+ <div class="kicker">task → books → chapters</div>
+ <h1>Use cases</h1>
+ <p>Pick what you need to do. Each card links into the right books and chapters, and downloads as one Markdown pack for agents.</p>
+ </div>
+ <div class="filter-bar">
+ <label>Audience</label>
+ <select id="audience">
+ <option value="">All</option>
+ <option value="developers">Developers</option>
+ <option value="builders">Builders</option>
+ </select>
+ <label>Search</label>
+ <input id="q" type="search" placeholder="Filter…" style="min-width:180px">
+ </div>
+ <div class="uc-grid" id="grid"></div>
+</main>
+<footer class="site-footer" id="footer"></footer>
+<script src="/app.js"></script>
+<script>
+ let all = [];
+ let catalog = null;
+ let site = null;
+
+ function render() {
+ const aud = document.getElementById("audience").value;
+ const q = document.getElementById("q").value.trim().toLowerCase();
+ const list = all.filter((uc) => {
+ if (aud && !(uc.audiences || []).includes(aud)) return false;
+ if (q) {
+ const blob = `${uc.id} ${uc.title} ${uc.goal} ${(uc.tags||[]).join(" ")}`.toLowerCase();
+ if (!blob.includes(q)) return false;
+ }
+ return true;
+ });
+ document.getElementById("grid").innerHTML = list.map((uc) => {
+ const pathHtml = (uc.path || []).map((step) => {
+ const book = catalog.books.find((b) => b.id === step.bookId);
+ const first = (step.chapters && step.chapters[0]) || "";
+ const href = `/read?book=${encodeURIComponent(step.bookId)}&role=${encodeURIComponent(step.audience)}${first ? "#" + first : ""}`;
+ return `<li><a href="${href}"><strong>${escapeHtml(book?.title || step.bookId)}</strong></a> — ${escapeHtml((step.chapters||[]).join(", "))}</li>`;
+ }).join("");
+ return `
+ <article class="uc-card">
+ <h3>${escapeHtml(uc.title)}</h3>
+ <p class="goal">${escapeHtml(uc.goal)}</p>
+ <ol class="path">${pathHtml}</ol>
+ <div class="actions">
+ <a class="btn btn-primary btn-sm" href="/downloads/use-cases/${encodeURIComponent(uc.id)}.md" download>Download .md</a>
+ <a class="btn btn-secondary btn-sm" href="/read?book=${encodeURIComponent(uc.path[0].bookId)}&role=${encodeURIComponent(uc.path[0].audience)}#${encodeURIComponent(uc.path[0].chapters[0]||"")}">Open path</a>
+ </div>
+ </article>`;
+ }).join("") || `<p class="empty-state">No use cases match.</p>`;
+ }
+
+ Promise.all([loadCatalog(), loadUseCases(), loadSite()]).then(([c, uc, s]) => {
+ catalog = c; all = uc; site = s;
+ document.title = "Use cases · " + site.brand;
+ document.getElementById("footer").innerHTML = renderSiteFooter(site);
+ document.getElementById("topbar-slot").innerHTML = renderTopbar(site.brand, site.brandAccent);
+ document.getElementById("audience").addEventListener("change", render);
+ document.getElementById("q").addEventListener("input", render);
+ render();
+ });
+</script>
+</body>
+</html>

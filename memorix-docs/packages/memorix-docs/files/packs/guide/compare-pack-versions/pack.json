@@ -1,0 +1,14 @@
+{
+  "id": "guide/compare-pack-versions",
+  "type": "guide",
+  "title": "Compare pack versions",
+  "summary": "Diff two Magit commits (or live/HEAD) and review kind/id/field changes before restore or publish.",
+  "markdownPath": "guides/compare-pack-versions.md",
+  "files": [
+    "guides/compare-pack-versions.md"
+  ],
+  "related": [
+    "pack-versioning",
+    "pack-versioning"
+  ]
+}

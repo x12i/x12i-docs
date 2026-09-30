@@ -1,0 +1,15 @@
+{
+  "id": "concept/explicit-metadata-installation",
+  "type": "concept",
+  "title": "Explicit metadata validation and installation",
+  "summary": "Validation does not install; installation requires confirmation.",
+  "markdownPath": "concepts/explicit-metadata-installation.md",
+  "files": [
+    "concepts/explicit-metadata-installation.md"
+  ],
+  "related": [
+    "intelligence-proposals",
+    "effective-metadata",
+    "pack-versioning"
+  ]
+}

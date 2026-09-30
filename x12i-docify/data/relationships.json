@@ -1,0 +1,34 @@
+{
+  "relationships": [
+    {
+      "id": "explicit-to-open-md",
+      "type": "prerequisiteOf",
+      "from": "explicit-authoring",
+      "to": "open-markdown",
+      "label": "enables",
+      "description": "Explicit authorship feeds open Markdown packaging"
+    },
+    {
+      "id": "types-related",
+      "type": "relatedTo",
+      "from": "guide-vs-scenario",
+      "to": "explicit-authoring",
+      "description": "Type selection is part of the authoring method"
+    },
+    {
+      "id": "code-map-boundary",
+      "type": "contrastsWith",
+      "from": "code-map-vs-product-knowledge",
+      "to": "explicit-authoring",
+      "label": "boundary",
+      "description": "Code maps must not override explicit authoring"
+    },
+    {
+      "id": "open-md-includes-graph",
+      "type": "partOf",
+      "from": "code-map-vs-product-knowledge",
+      "to": "open-markdown",
+      "description": "Authored GRAPH.json ships with open Markdown agent artifacts"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "guide/apply-mapping-transform",
+  "type": "guide",
+  "title": "Apply a mapping transform to content",
+  "summary": "Select and run a mapping so payload fields land in the target shape.",
+  "markdownPath": "guides/apply-mapping-transform.md",
+  "files": [
+    "guides/apply-mapping-transform.md"
+  ],
+  "related": [
+    "mappings-transforms",
+    "raw-records",
+    "mappings-transforms",
+    "raw-records"
+  ]
+}

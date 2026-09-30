@@ -1,0 +1,16 @@
+{
+  "id": "concept/pack-versioning",
+  "type": "concept",
+  "title": "Pack versioning (save version ≠ install)",
+  "summary": "Magit-backed org pack snapshots and install lineage — not subject-data revisions.",
+  "markdownPath": "concepts/pack-versioning.md",
+  "files": [
+    "concepts/pack-versioning.md"
+  ],
+  "related": [
+    "explicit-metadata-installation",
+    "effective-metadata",
+    "record-revisions",
+    "intelligence-proposals"
+  ]
+}

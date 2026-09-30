@@ -1,0 +1,122 @@
+{
+  "useCases": [
+    {
+      "id": "orient-docify",
+      "title": "Orient on x12i-docify",
+      "goal": "Understand the dual-audience platform and where product libraries fit.",
+      "audiences": ["developers", "builders"],
+      "tags": ["platform", "start-here"],
+      "path": [
+        {
+          "bookId": "00-platform-overview",
+          "audience": "developers",
+          "chapters": [
+            "the-central-idea",
+            "1-what-x12i-docify-is",
+            "2-layers",
+            "4-where-to-go-next"
+          ]
+        }
+      ],
+      "alsoSee": ["00-platform-overview"]
+    },
+    {
+      "id": "map-packages",
+      "title": "Map the @x12i/docify-* packages",
+      "goal": "Know which package owns schemas, theme, render, export, SDK, web, and screenshots.",
+      "audiences": ["developers"],
+      "tags": ["packages", "npm"],
+      "path": [
+        {
+          "bookId": "01-packages",
+          "audience": "developers",
+          "chapters": [
+            "1-package-table",
+            "2-dependency-shape",
+            "3-publish-and-install"
+          ]
+        }
+      ],
+      "alsoSee": ["01-packages"]
+    },
+    {
+      "id": "wire-product-library",
+      "title": "Wire a product docs library",
+      "goal": "Add books, data/*.json, site-pages, and build scripts in another monorepo without forking theme or web.",
+      "audiences": ["developers", "builders"],
+      "tags": ["authoring", "getting-started"],
+      "path": [
+        {
+          "bookId": "02-authoring",
+          "audience": "developers",
+          "chapters": [
+            "1-recipe",
+            "2-content-layout",
+            "3-data-contracts",
+            "4-build-pipeline"
+          ]
+        }
+      ],
+      "alsoSee": ["02-authoring", "05-design"]
+    },
+    {
+      "id": "ship-human-site",
+      "title": "Ship the human web app",
+      "goal": "Build and serve dist/web with roles, use cases, catalog, and chapter reader.",
+      "audiences": ["developers", "builders"],
+      "tags": ["humans", "web"],
+      "path": [
+        {
+          "bookId": "03-for-humans",
+          "audience": "developers",
+          "chapters": [
+            "1-best-form-for-humans",
+            "2-typical-flow",
+            "3-what-the-bundle-emits"
+          ]
+        }
+      ],
+      "alsoSee": ["03-for-humans"]
+    },
+    {
+      "id": "ship-agent-packs",
+      "title": "Ship agent markdown and knowledge SDK",
+      "goal": "Export MD packs, agent-manifest.json, and a product @…-docs package for npm i -D.",
+      "audiences": ["developers"],
+      "tags": ["agents", "sdk"],
+      "path": [
+        {
+          "bookId": "04-for-agents",
+          "audience": "developers",
+          "chapters": [
+            "1-best-form-for-agents",
+            "2-discovery",
+            "3-knowledge-sdk",
+            "4-install-contract"
+          ]
+        }
+      ],
+      "alsoSee": ["04-for-agents"]
+    },
+    {
+      "id": "keep-one-design",
+      "title": "Keep one design system",
+      "goal": "Change product naming and content only — never fork theme or invent a competing palette.",
+      "audiences": ["developers", "builders"],
+      "tags": ["design", "theme"],
+      "path": [
+        {
+          "bookId": "05-design",
+          "audience": "builders",
+          "chapters": [
+            "1-principle",
+            "2-identity",
+            "3-surfaces",
+            "4-do-not"
+          ]
+        }
+      ],
+      "alsoSee": ["05-design"]
+    }
+  ]
+}

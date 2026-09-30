@@ -1,0 +1,143 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "apply-scope",
+      "title": "Select and apply organization/agent scope",
+      "summary": "Set the workspace scope before reading or writing.",
+      "path": "guides/apply-scope.md"
+    },
+    {
+      "id": "inspect-effective-metadata",
+      "title": "Inspect effective metadata before read/write",
+      "summary": "Confirm effective definitions before mutating records.",
+      "path": "guides/inspect-effective-metadata.md"
+    },
+    {
+      "id": "choose-access-method",
+      "title": "Choose raw, composed, or abstract access",
+      "summary": "Pick the fidelity that matches the caller goal.",
+      "path": "guides/choose-access-method.md"
+    },
+    {
+      "id": "first-revision-safe-write",
+      "title": "Perform a first revision-safe read/write",
+      "summary": "Read a record, write with expected revision, verify.",
+      "path": "guides/first-revision-safe-write.md"
+    },
+    {
+      "id": "reload-retry-conflict",
+      "title": "Reload, compare, and retry after a revision conflict",
+      "summary": "Recover safely when a stale write is rejected.",
+      "path": "guides/reload-retry-conflict.md"
+    },
+    {
+      "id": "validate-install-pack",
+      "title": "Validate and explicitly install a metadata pack",
+      "summary": "Validate first, then confirm installation; optionally save a version and verify install lineage.",
+      "path": "guides/validate-install-pack.md"
+    },
+    {
+      "id": "save-pack-version",
+      "title": "Save a pack version without installing",
+      "summary": "Record an org pack snapshot with a message; confirm live metadata is unchanged.",
+      "path": "guides/save-pack-version.md"
+    },
+    {
+      "id": "stage-proposal",
+      "title": "Stage an intelligence proposal as a pack version",
+      "summary": "Save a Magit version from a proposal draft without changing live metadata; install explicitly afterward.",
+      "path": "guides/stage-proposal.md"
+    },
+    {
+      "id": "compare-pack-versions",
+      "title": "Compare pack versions",
+      "summary": "Diff two Magit commits (or live/HEAD) and review kind/id/field changes before restore or publish.",
+      "path": "guides/compare-pack-versions.md"
+    },
+    {
+      "id": "restore-pack-version",
+      "title": "Restore a previous pack version",
+      "summary": "Roll live metadata back to a saved Magit commit with explicit confirm.",
+      "path": "guides/restore-pack-version.md"
+    },
+    {
+      "id": "publish-pack-release",
+      "title": "Publish a named pack release set",
+      "summary": "Promote one Magit commit to live for one or more agents under a shared release name; failure rolls back applied agents.",
+      "path": "guides/publish-pack-release.md"
+    },
+    {
+      "id": "define-traverse-relationship",
+      "title": "Define and traverse a relationship",
+      "summary": "Author a definition, store a reference, traverse forward/inverse.",
+      "path": "guides/define-traverse-relationship.md"
+    },
+    {
+      "id": "diagnose-unresolved",
+      "title": "Diagnose an unresolved relationship target",
+      "summary": "Distinguish intentional unresolved from broken targets.",
+      "path": "guides/diagnose-unresolved.md"
+    },
+    {
+      "id": "compose-subject-ui",
+      "title": "Compose same-subject content for a UI",
+      "summary": "Load composition for a subject the UI will render.",
+      "path": "guides/compose-subject-ui.md"
+    },
+    {
+      "id": "query-people-abstract",
+      "title": "Query the People abstract view",
+      "summary": "Read employees and contractors through People bindings.",
+      "path": "guides/query-people-abstract.md"
+    },
+    {
+      "id": "evidence-to-decision",
+      "title": "Move from evidence to analysis and a decision",
+      "summary": "Record analysis, then a distinct decision.",
+      "path": "guides/evidence-to-decision.md"
+    },
+    {
+      "id": "inspect-agent-inheritance",
+      "title": "Inspect agent inheritance and effective definitions",
+      "summary": "Confirm parent contributions before relying on local agent files.",
+      "path": "guides/inspect-agent-inheritance.md"
+    },
+    {
+      "id": "trace-source-to-memory",
+      "title": "Trace content from a Source into Memory",
+      "summary": "Follow ingest from Source validation into a durable Memory record.",
+      "path": "guides/trace-source-to-memory.md"
+    },
+    {
+      "id": "choose-object-content-category",
+      "title": "Choose object type, content type, and data category",
+      "summary": "Pick the three identity axes without collapsing them.",
+      "path": "guides/choose-object-content-category.md"
+    },
+    {
+      "id": "bind-abstract-view",
+      "title": "Bind an abstract view to underlying content",
+      "summary": "Configure abstract bindings so union/projection queries resolve.",
+      "path": "guides/bind-abstract-view.md"
+    },
+    {
+      "id": "apply-mapping-transform",
+      "title": "Apply a mapping transform to content",
+      "summary": "Select and run a mapping so payload fields land in the target shape.",
+      "path": "guides/apply-mapping-transform.md"
+    },
+    {
+      "id": "inspect-relationship-reference",
+      "title": "Inspect a stored relationship reference",
+      "summary": "Read a relationship reference and distinguish it from the definition.",
+      "path": "guides/inspect-relationship-reference.md"
+    },
+    {
+      "id": "review-intelligence-proposal",
+      "title": "Review an intelligence proposal without auto-install",
+      "summary": "Open a proposal, validate impact, and leave install explicit.",
+      "path": "guides/review-intelligence-proposal.md"
+    }
+  ]
+}

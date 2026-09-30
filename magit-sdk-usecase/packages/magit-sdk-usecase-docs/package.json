@@ -1,0 +1,60 @@
+{
+  "name": "@x12i/magit-sdk-usecase-docs",
+  "version": "1.0.0",
+  "description": "Magit SDK use-case knowledge pack — Memorix as the reference Magit embedder. Install as a devDependency only.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "magit-sdk-usecase-docs": "bin/magit-sdk-usecase-docs.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "files",
+    "README.md"
+  ],
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsc -p tsconfig.build.json && node -e \"import('node:fs').then(fs=>fs.chmodSync('dist/cli.js',0o755))\"",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@x12i/docify-core": "^1.1.0",
+    "@x12i/docify-sdk": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/x12i/x12i-docs.git",
+    "directory": "magit-sdk-usecase/packages/magit-sdk-usecase-docs"
+  },
+  "keywords": [
+    "x12i",
+    "magit",
+    "memorix",
+    "sdk",
+    "docs",
+    "knowledge",
+    "devDependency"
+  ],
+  "license": "exellix-license"
+}

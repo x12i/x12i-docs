@@ -1,0 +1,14 @@
+{
+  "id": "tutorial/compare-views",
+  "type": "tutorial",
+  "title": "Compare raw, composed, and abstract views",
+  "summary": "See fidelity differences on the same subjects.",
+  "markdownPath": "tutorials/compare-views.md",
+  "files": [
+    "tutorials/compare-views.md"
+  ],
+  "related": [
+    "composition",
+    "people-union"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "product": "opx",
+  "site": "https://docs.opx.x12i.com",
+  "knowledgePackage": "@x12i/opx-docs",
+  "packageVersion": "1.1.0",
+  "generatedAt": "2026-07-31T09:15:23.520Z",
+  "platformVersion": "1.6.0",
+  "roles": [
+    "developers",
+    "builders"
+  ],
+  "books": [
+    {
+      "id": "00-opx-agent-pack",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "md": {
+        "developers": "downloads/books/00-opx-agent-pack/developers.md",
+        "builders": "downloads/books/00-opx-agent-pack/builders.md"
+      },
+      "pdf": {
+        "developers": null,
+        "builders": null
+      },
+      "chapters": {
+        "developers": "downloads/books/00-opx-agent-pack/developers.chapters.json",
+        "builders": "downloads/books/00-opx-agent-pack/builders.chapters.json"
+      }
+    }
+  ],
+  "useCases": [
+    {
+      "id": "install-opx-pack",
+      "title": "Install the OpX pack",
+      "md": "downloads/use-cases/install-opx-pack.md",
+      "path": [
+        {
+          "bookId": "00-opx-agent-pack",
+          "audience": "developers",
+          "chapters": [
+            "d-install-and-sandbox-run",
+            "the-central-mental-model"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wire-opx-source",
+      "title": "Wire opx-source",
+      "md": "downloads/use-cases/wire-opx-source.md",
+      "path": [
+        {
+          "bookId": "00-opx-agent-pack",
+          "audience": "developers",
+          "chapters": [
+            "b-opx-source",
+            "a-vocabulary",
+            "c-harness"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "run-opx-harness",
+      "title": "Run the OpX harness",
+      "md": "downloads/use-cases/run-opx-harness.md",
+      "path": [
+        {
+          "bookId": "00-opx-agent-pack",
+          "audience": "developers",
+          "chapters": [
+            "c-harness",
+            "d-install-and-sandbox-run"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "validate-opx-goldens",
+      "title": "Validate OpX V2 goldens",
+      "md": "downloads/use-cases/validate-opx-goldens.md",
+      "path": [
+        {
+          "bookId": "00-opx-agent-pack",
+          "audience": "developers",
+          "chapters": [
+            "e-v2-goldens",
+            "a-vocabulary"
+          ]
+        }
+      ]
+    }
+  ],
+  "library": {
+    "md": "downloads/library/all.md",
+    "pdf": null,
+    "byAudience": {
+      "developers": {
+        "md": "downloads/library/developers.md",
+        "pdf": null
+      },
+      "builders": {
+        "md": "downloads/library/builders.md",
+        "pdf": null
+      }
+    }
+  },
+  "indexes": {
+    "indexMd": "INDEX.md",
+    "searchJson": "SEARCH.json"
+  },
+  "concepts": [],
+  "guides": [],
+  "scenarios": [],
+  "decisions": [],
+  "glossary": [],
+  "visuals": [],
+  "diagrams": [],
+  "relationships": [],
+  "tutorials": [],
+  "examples": [],
+  "sampleData": [],
+  "uiClients": [],
+  "apis": [],
+  "packs": []
+}

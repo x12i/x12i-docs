@@ -1,0 +1,14 @@
+{
+  "id": "guide/compose-subject-ui",
+  "type": "guide",
+  "title": "Compose same-subject content for a UI",
+  "summary": "Load composition for a subject the UI will render.",
+  "markdownPath": "guides/compose-subject-ui.md",
+  "files": [
+    "guides/compose-subject-ui.md"
+  ],
+  "related": [
+    "composition",
+    "composition"
+  ]
+}

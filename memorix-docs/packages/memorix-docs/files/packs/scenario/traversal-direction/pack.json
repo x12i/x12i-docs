@@ -1,0 +1,11 @@
+{
+  "id": "scenario/traversal-direction",
+  "type": "scenario",
+  "title": "Relationship traversal direction and expansion",
+  "summary": "Choose forward/inverse and expanded/unexpanded handling.",
+  "markdownPath": "scenarios/traversal-direction.md",
+  "files": [
+    "scenarios/traversal-direction.md"
+  ],
+  "related": []
+}

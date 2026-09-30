@@ -1,0 +1,15 @@
+{
+  "id": "guide/derive-approve-product-site-copy",
+  "type": "guide",
+  "title": "Derive and approve product-site copy",
+  "summary": "Draft marketing copy from docs, review gaps, and get owner approval before publish.",
+  "markdownPath": "guides/derive-approve-product-site-copy.md",
+  "files": [
+    "guides/derive-approve-product-site-copy.md"
+  ],
+  "related": [
+    "product-site-copy-policy",
+    "explicit-authoring",
+    "product-site-copy-policy"
+  ]
+}

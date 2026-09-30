@@ -1,0 +1,19 @@
+{
+  "id": "guide/review-intelligence-proposal",
+  "type": "guide",
+  "title": "Review an intelligence proposal without auto-install",
+  "summary": "Open a proposal, validate impact, and leave install explicit.",
+  "markdownPath": "guides/review-intelligence-proposal.md",
+  "files": [
+    "guides/review-intelligence-proposal.md"
+  ],
+  "related": [
+    "intelligence-proposals",
+    "explicit-metadata-installation",
+    "pack-versioning",
+    "stage-proposal",
+    "intelligence-proposals",
+    "explicit-metadata-installation",
+    "pack-versioning"
+  ]
+}

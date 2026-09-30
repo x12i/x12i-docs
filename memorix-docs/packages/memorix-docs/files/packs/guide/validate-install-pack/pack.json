@@ -1,0 +1,16 @@
+{
+  "id": "guide/validate-install-pack",
+  "type": "guide",
+  "title": "Validate and explicitly install a metadata pack",
+  "summary": "Validate first, then confirm installation; optionally save a version and verify install lineage.",
+  "markdownPath": "guides/validate-install-pack.md",
+  "files": [
+    "guides/validate-install-pack.md"
+  ],
+  "related": [
+    "explicit-metadata-installation",
+    "pack-versioning",
+    "explicit-metadata-installation",
+    "pack-versioning"
+  ]
+}

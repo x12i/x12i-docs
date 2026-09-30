@@ -1,0 +1,13 @@
+{
+  "id": "concept/abstracts-bindings",
+  "type": "concept",
+  "title": "Abstracts and bindings",
+  "summary": "An abstract is a virtual union projected through bindings — not stored rows.",
+  "markdownPath": "concepts/abstracts-bindings.md",
+  "files": [
+    "concepts/abstracts-bindings.md"
+  ],
+  "related": [
+    "people-union"
+  ]
+}

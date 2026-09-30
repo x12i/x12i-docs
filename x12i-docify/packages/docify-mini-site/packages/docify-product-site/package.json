@@ -1,0 +1,22 @@
+{
+  "name": "@x12i/docify-product-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Template SDK: render Docify product mini-sites (business-value surface) from Markdown models.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./theme/*": "./src/theme/*",
+    "./client/*": "./src/client/*"
+  },
+  "files": [
+    "src",
+    "templates"
+  ],
+  "peerDependencies": {
+    "@x12i/docify-core": "*"
+  },
+  "scripts": {
+    "check": "node -e \"console.log('stub package — integrate into monorepo')\""
+  }
+}

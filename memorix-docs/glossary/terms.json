@@ -1,0 +1,167 @@
+{
+  "terms": [
+    {
+      "id": "agent",
+      "term": "Agent",
+      "meaning": "An inheritance and configuration unit inside an organization.",
+      "technicalName": "agent",
+      "aliases": [],
+      "relatedConceptIds": [
+        "agents-inheritance"
+      ]
+    },
+    {
+      "id": "scope",
+      "term": "Scope",
+      "meaning": "Selected organization and agent context for reads and writes.",
+      "relatedConceptIds": [
+        "org-agent-scope"
+      ]
+    },
+    {
+      "id": "source",
+      "term": "Source",
+      "meaning": "Origin that feeds content into Memory.",
+      "relatedConceptIds": [
+        "sources-and-memory"
+      ]
+    },
+    {
+      "id": "memory",
+      "term": "Memory",
+      "meaning": "Durable store of Memorix records.",
+      "relatedConceptIds": [
+        "sources-and-memory"
+      ]
+    },
+    {
+      "id": "object-type",
+      "term": "Object type",
+      "meaning": "Identity kind for a record subject.",
+      "relatedConceptIds": [
+        "object-content-category"
+      ]
+    },
+    {
+      "id": "content-type",
+      "term": "Content type",
+      "meaning": "Shape of a content instance on a subject.",
+      "relatedConceptIds": [
+        "object-content-category"
+      ]
+    },
+    {
+      "id": "data-category",
+      "term": "Data category",
+      "meaning": "Category axis distinct from object and content type.",
+      "relatedConceptIds": [
+        "object-content-category"
+      ]
+    },
+    {
+      "id": "abstract",
+      "term": "Abstract",
+      "meaning": "Virtual projected union over concrete types via bindings.",
+      "relatedConceptIds": [
+        "abstracts-bindings"
+      ]
+    },
+    {
+      "id": "binding",
+      "term": "Binding",
+      "meaning": "Maps concrete members into an abstract.",
+      "relatedConceptIds": [
+        "abstracts-bindings"
+      ]
+    },
+    {
+      "id": "effective-metadata",
+      "term": "Effective metadata",
+      "meaning": "Resolved definitions after inheritance and installation.",
+      "relatedConceptIds": [
+        "effective-metadata"
+      ]
+    },
+    {
+      "id": "mapping",
+      "term": "Mapping",
+      "meaning": "Declared transform from source shape to Memory content.",
+      "relatedConceptIds": [
+        "mappings-transforms"
+      ]
+    },
+    {
+      "id": "composition",
+      "term": "Composition",
+      "meaning": "Explicit same-subject aggregation of content instances.",
+      "relatedConceptIds": [
+        "composition"
+      ]
+    },
+    {
+      "id": "relationship-definition",
+      "term": "Relationship definition",
+      "meaning": "Metadata describing an allowed relationship kind.",
+      "relatedConceptIds": [
+        "relationship-definitions"
+      ]
+    },
+    {
+      "id": "relationship-reference",
+      "term": "Relationship reference",
+      "meaning": "Stored link instance on a record.",
+      "relatedConceptIds": [
+        "relationship-references"
+      ]
+    },
+    {
+      "id": "traversal",
+      "term": "Traversal",
+      "meaning": "Forward or inverse walk of relationship references.",
+      "relatedConceptIds": [
+        "traversal"
+      ]
+    },
+    {
+      "id": "revision",
+      "term": "Revision",
+      "meaning": "Optimistic concurrency token on a record.",
+      "relatedConceptIds": [
+        "record-revisions"
+      ]
+    },
+    {
+      "id": "analysis",
+      "term": "Analysis",
+      "meaning": "Evaluated evidence content distinct from a decision.",
+      "relatedConceptIds": [
+        "analysis-objects"
+      ]
+    },
+    {
+      "id": "decision",
+      "term": "Decision",
+      "meaning": "Committed choice recorded separately from analysis.",
+      "relatedConceptIds": [
+        "decisions-content"
+      ]
+    },
+    {
+      "id": "intelligence-proposal",
+      "term": "Intelligence proposal",
+      "meaning": "Suggested change that never auto-installs.",
+      "relatedConceptIds": [
+        "intelligence-proposals"
+      ]
+    },
+    {
+      "id": "pack-version",
+      "term": "pack version",
+      "meaning": "Optional Magit-backed org pack snapshot (save version). Distinct from install and from subject-data record revisions.",
+      "aliases": [
+        "pack snapshot",
+        "save version"
+      ]
+    }
+  ]
+}

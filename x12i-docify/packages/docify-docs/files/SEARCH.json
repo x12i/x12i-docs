@@ -1,0 +1,771 @@
+{
+  "version": 1,
+  "product": "docify",
+  "generatedAt": "2026-08-05T09:51:16.933Z",
+  "records": [
+    {
+      "id": "explicit-authoring",
+      "type": "concept",
+      "title": "Explicit authoring",
+      "summary": "Docify only builds knowledge that authors declare — it never discovers product truth from source.",
+      "aliases": [
+        "what is Explicit authoring",
+        "what is explicit-authoring"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "authoring",
+        "boundary"
+      ],
+      "goals": [],
+      "path": "concepts/explicit-authoring.md",
+      "webPath": "/concepts/explicit-authoring",
+      "prerequisites": [],
+      "related": [
+        "open-markdown",
+        "knowledge-relationships",
+        "what-is-how-to-cluster",
+        "code-map-vs-product-knowledge",
+        "scaffold-concept",
+        "author-a-topic-cluster"
+      ],
+      "packIds": [
+        "concept/explicit-authoring"
+      ]
+    },
+    {
+      "id": "open-markdown",
+      "type": "concept",
+      "title": "Open Markdown baseline",
+      "summary": "Every knowledge item ships as readable Markdown plus indexes — the SDK is optional.",
+      "aliases": [
+        "what is Open Markdown baseline",
+        "what is open-markdown"
+      ],
+      "audiences": [
+        "developers"
+      ],
+      "tags": [
+        "agents",
+        "packaging"
+      ],
+      "goals": [],
+      "path": "concepts/open-markdown.md",
+      "webPath": "/concepts/open-markdown",
+      "prerequisites": [],
+      "related": [
+        "explicit-authoring",
+        "what-is-how-to-cluster",
+        "code-map-vs-product-knowledge",
+        "scaffold-concept"
+      ],
+      "packIds": [
+        "concept/open-markdown"
+      ]
+    },
+    {
+      "id": "guide-vs-scenario",
+      "type": "concept",
+      "title": "Guides vs scenarios vs journeys",
+      "summary": "Guides are How-to procedures; scenarios branch on state; journeys compose an end-to-end outcome.",
+      "aliases": [
+        "what is Guides vs scenarios vs journeys",
+        "what is guide-vs-scenario"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "authoring"
+      ],
+      "goals": [],
+      "path": "concepts/guide-vs-scenario.md",
+      "webPath": "/concepts/guide-vs-scenario",
+      "prerequisites": [],
+      "related": [
+        "explicit-authoring",
+        "what-is-how-to-cluster",
+        "author-a-topic-cluster"
+      ],
+      "packIds": [
+        "concept/guide-vs-scenario"
+      ]
+    },
+    {
+      "id": "what-is-how-to-cluster",
+      "type": "concept",
+      "title": "What-is / How-to topic cluster",
+      "summary": "Every documented thing is a Concept (What is…) hub with related Guide (How to…) procedures and Examples.",
+      "aliases": [
+        "what is What-is / How-to topic cluster",
+        "what is what-is-how-to-cluster"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "authoring",
+        "methodology"
+      ],
+      "goals": [],
+      "path": "concepts/what-is-how-to-cluster.md",
+      "webPath": "/concepts/what-is-how-to-cluster",
+      "prerequisites": [],
+      "related": [
+        "explicit-authoring",
+        "guide-vs-scenario",
+        "open-markdown",
+        "author-a-topic-cluster",
+        "suggest-topics-from-code-map"
+      ],
+      "packIds": [
+        "concept/what-is-how-to-cluster"
+      ]
+    },
+    {
+      "id": "code-map-vs-product-knowledge",
+      "type": "concept",
+      "title": "Code map vs product knowledge",
+      "summary": "Authored GRAPH.json is product truth; optional Graphify code maps are an authoring sidecar only.",
+      "aliases": [
+        "what is Code map vs product knowledge",
+        "what is code-map-vs-product-knowledge"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [],
+      "goals": [],
+      "path": "concepts/code-map-vs-product-knowledge.md",
+      "webPath": "/concepts/code-map-vs-product-knowledge",
+      "prerequisites": [],
+      "related": [
+        "explicit-authoring",
+        "open-markdown",
+        "what-is-how-to-cluster",
+        "suggest-topics-from-code-map"
+      ],
+      "packIds": [
+        "concept/code-map-vs-product-knowledge"
+      ]
+    },
+    {
+      "id": "product-site-copy-policy",
+      "type": "concept",
+      "title": "Product-site copy is derived, then approved",
+      "summary": "Marketing copy is a projection of existing docs truth — never invented — and only approved copy is publishable.",
+      "aliases": [
+        "what is Product-site copy is derived, then approved",
+        "what is product-site-copy-policy"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "product-site",
+        "guardrail",
+        "policy"
+      ],
+      "goals": [],
+      "path": "concepts/product-site-copy-policy.md",
+      "webPath": "/concepts/product-site-copy-policy",
+      "prerequisites": [],
+      "related": [
+        "explicit-authoring",
+        "derive-approve-product-site-copy"
+      ],
+      "packIds": [
+        "concept/product-site-copy-policy"
+      ]
+    },
+    {
+      "id": "scaffold-concept",
+      "type": "guide",
+      "title": "Scaffold a concept page",
+      "summary": "Create a validated What-is concept with problem, why, and mental model.",
+      "aliases": [
+        "how to Scaffold a concept page",
+        "howto scaffold-concept"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "authoring"
+      ],
+      "goals": [],
+      "path": "guides/scaffold-concept.md",
+      "webPath": "/guides/scaffold-concept",
+      "prerequisites": [],
+      "related": [
+        "explicit-authoring",
+        "what-is-how-to-cluster",
+        "explicit-authoring",
+        "what-is-how-to-cluster"
+      ],
+      "packIds": [
+        "guide/scaffold-concept"
+      ]
+    },
+    {
+      "id": "author-a-topic-cluster",
+      "type": "guide",
+      "title": "Author a What-is / How-to topic cluster",
+      "summary": "Create Concept + Guide + Example and link them as one documented thing.",
+      "aliases": [
+        "how to Author a What-is / How-to topic cluster",
+        "howto author-a-topic-cluster"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "authoring",
+        "methodology"
+      ],
+      "goals": [],
+      "path": "guides/author-a-topic-cluster.md",
+      "webPath": "/guides/author-a-topic-cluster",
+      "prerequisites": [],
+      "related": [
+        "what-is-how-to-cluster",
+        "scaffold-concept",
+        "what-is-how-to-cluster",
+        "guide-vs-scenario"
+      ],
+      "packIds": [
+        "guide/author-a-topic-cluster"
+      ]
+    },
+    {
+      "id": "suggest-topics-from-code-map",
+      "type": "guide",
+      "title": "Suggest topics from a code map",
+      "summary": "Use optional Graphify extract + docify graphify suggest to draft candidate concepts — then author for real.",
+      "aliases": [
+        "how to Suggest topics from a code map",
+        "howto suggest-topics-from-code-map"
+      ],
+      "audiences": [
+        "developers"
+      ],
+      "tags": [],
+      "goals": [],
+      "path": "guides/suggest-topics-from-code-map.md",
+      "webPath": "/guides/suggest-topics-from-code-map",
+      "prerequisites": [],
+      "related": [
+        "code-map-vs-product-knowledge",
+        "author-a-topic-cluster",
+        "scaffold-concept",
+        "code-map-vs-product-knowledge",
+        "explicit-authoring"
+      ],
+      "packIds": [
+        "guide/suggest-topics-from-code-map"
+      ]
+    },
+    {
+      "id": "derive-approve-product-site-copy",
+      "type": "guide",
+      "title": "Derive and approve product-site copy",
+      "summary": "Draft marketing copy from docs, review gaps, and get owner approval before publish.",
+      "aliases": [
+        "how to Derive and approve product-site copy",
+        "howto derive-approve-product-site-copy"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [],
+      "goals": [],
+      "path": "guides/derive-approve-product-site-copy.md",
+      "webPath": "/guides/derive-approve-product-site-copy",
+      "prerequisites": [],
+      "related": [
+        "product-site-copy-policy",
+        "explicit-authoring",
+        "product-site-copy-policy"
+      ],
+      "packIds": [
+        "guide/derive-approve-product-site-copy"
+      ]
+    },
+    {
+      "id": "choose-content-type",
+      "type": "scenario",
+      "title": "Choose the right Docify content type",
+      "summary": "Pick Concept (What is…), Guide (How to…), scenario, journey, tutorial, example, or reference from the reader goal.",
+      "aliases": [],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [],
+      "goals": [
+        "Which Docify content type fits this goal?"
+      ],
+      "path": "scenarios/choose-content-type.md",
+      "webPath": "/scenarios/choose-content-type",
+      "prerequisites": [],
+      "related": [],
+      "packIds": [
+        "scenario/choose-content-type"
+      ]
+    },
+    {
+      "id": "docify",
+      "type": "glossary",
+      "title": "Docify",
+      "summary": "x12i framework that turns explicitly authored product knowledge into a website and agent package.",
+      "aliases": [
+        "x12i-docify"
+      ],
+      "audiences": [],
+      "tags": [],
+      "goals": [],
+      "path": "glossary/docify.md",
+      "prerequisites": [],
+      "related": [
+        "explicit-authoring"
+      ],
+      "packIds": []
+    },
+    {
+      "id": "search-json",
+      "type": "glossary",
+      "title": "SEARCH.json",
+      "summary": "Deterministic local search index over all addressable knowledge items.",
+      "aliases": [
+        "search index"
+      ],
+      "audiences": [],
+      "tags": [],
+      "goals": [],
+      "path": "glossary/search-json.md",
+      "prerequisites": [],
+      "related": [
+        "open-markdown"
+      ],
+      "packIds": []
+    },
+    {
+      "id": "docify-dual-audience",
+      "type": "diagram",
+      "title": "One library, two consumption surfaces",
+      "summary": "Explicitly authored content becomes a human website and an agent knowledge package.",
+      "aliases": [],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "platform"
+      ],
+      "goals": [],
+      "path": "diagrams/docify-dual-audience.md",
+      "webPath": "/diagrams/docify-dual-audience",
+      "prerequisites": [],
+      "related": [
+        "explicit-authoring",
+        "open-markdown"
+      ],
+      "packIds": []
+    },
+    {
+      "id": "auth-flow",
+      "type": "plantuml",
+      "title": "Authentication flow",
+      "summary": "Sequence showing client login and JWT return.\nClient sends POST /login to Auth Service; Auth Service returns 200 OK with a JWT to the client.\nRead top to bottom. Left lifeline is the client UI; right is the auth service.",
+      "aliases": [],
+      "audiences": [],
+      "tags": [
+        "auth",
+        "sequence"
+      ],
+      "goals": [],
+      "path": "diagrams/auth-flow.md",
+      "webPath": "/diagrams/auth-flow",
+      "prerequisites": [],
+      "related": [],
+      "packIds": []
+    },
+    {
+      "id": "topic-cluster-frontmatter",
+      "type": "example",
+      "title": "Topic cluster link fields",
+      "summary": "Show the minimum Concept/Guide front-matter fields that wire a What-is / How-to cluster.",
+      "aliases": [],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [],
+      "goals": [],
+      "path": "examples/topic-cluster-frontmatter.md",
+      "prerequisites": [],
+      "related": [
+        "what-is-how-to-cluster",
+        "explicit-authoring"
+      ],
+      "packIds": []
+    },
+    {
+      "id": "product-site-copy-status",
+      "type": "example",
+      "title": "copyStatus lifecycle",
+      "summary": "Show placeholder → derived → approved (or gap) before product-site publish.",
+      "aliases": [],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [],
+      "goals": [],
+      "path": "examples/product-site-copy-status.md",
+      "prerequisites": [],
+      "related": [
+        "product-site-copy-policy"
+      ],
+      "packIds": []
+    },
+    {
+      "id": "orient-docify",
+      "type": "use-case",
+      "title": "Orient on x12i-docify",
+      "summary": "Understand the dual-audience platform and where product libraries fit.",
+      "aliases": [],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "platform",
+        "start-here"
+      ],
+      "goals": [
+        "Understand the dual-audience platform and where product libraries fit."
+      ],
+      "path": "use-cases/orient-docify.md",
+      "webPath": "/use-cases#orient-docify",
+      "prerequisites": [],
+      "related": [
+        "00-platform-overview"
+      ],
+      "packIds": [
+        "use-case/orient-docify"
+      ]
+    },
+    {
+      "id": "map-packages",
+      "type": "use-case",
+      "title": "Map the @x12i/docify-* packages",
+      "summary": "Know which package owns schemas, theme, render, export, SDK, web, and screenshots.",
+      "aliases": [],
+      "audiences": [
+        "developers"
+      ],
+      "tags": [
+        "packages",
+        "npm"
+      ],
+      "goals": [
+        "Know which package owns schemas, theme, render, export, SDK, web, and screenshots."
+      ],
+      "path": "use-cases/map-packages.md",
+      "webPath": "/use-cases#map-packages",
+      "prerequisites": [],
+      "related": [
+        "01-packages"
+      ],
+      "packIds": [
+        "use-case/map-packages"
+      ]
+    },
+    {
+      "id": "wire-product-library",
+      "type": "use-case",
+      "title": "Wire a product docs library",
+      "summary": "Add books, data/*.json, site-pages, and build scripts in another monorepo without forking theme or web.",
+      "aliases": [],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "authoring",
+        "getting-started"
+      ],
+      "goals": [
+        "Add books, data/*.json, site-pages, and build scripts in another monorepo without forking theme or web."
+      ],
+      "path": "use-cases/wire-product-library.md",
+      "webPath": "/use-cases#wire-product-library",
+      "prerequisites": [],
+      "related": [
+        "02-authoring",
+        "05-design"
+      ],
+      "packIds": [
+        "use-case/wire-product-library"
+      ]
+    },
+    {
+      "id": "ship-human-site",
+      "type": "use-case",
+      "title": "Ship the human web app",
+      "summary": "Build and serve dist/web with roles, use cases, catalog, and chapter reader.",
+      "aliases": [],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "humans",
+        "web"
+      ],
+      "goals": [
+        "Build and serve dist/web with roles, use cases, catalog, and chapter reader."
+      ],
+      "path": "use-cases/ship-human-site.md",
+      "webPath": "/use-cases#ship-human-site",
+      "prerequisites": [],
+      "related": [
+        "03-for-humans"
+      ],
+      "packIds": [
+        "use-case/ship-human-site"
+      ]
+    },
+    {
+      "id": "ship-agent-packs",
+      "type": "use-case",
+      "title": "Ship agent markdown and knowledge SDK",
+      "summary": "Export MD packs, agent-manifest.json, and a product @…-docs package for npm i -D.",
+      "aliases": [],
+      "audiences": [
+        "developers"
+      ],
+      "tags": [
+        "agents",
+        "sdk"
+      ],
+      "goals": [
+        "Export MD packs, agent-manifest.json, and a product @…-docs package for npm i -D."
+      ],
+      "path": "use-cases/ship-agent-packs.md",
+      "webPath": "/use-cases#ship-agent-packs",
+      "prerequisites": [],
+      "related": [
+        "04-for-agents"
+      ],
+      "packIds": [
+        "use-case/ship-agent-packs"
+      ]
+    },
+    {
+      "id": "keep-one-design",
+      "type": "use-case",
+      "title": "Keep one design system",
+      "summary": "Change product naming and content only — never fork theme or invent a competing palette.",
+      "aliases": [],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "design",
+        "theme"
+      ],
+      "goals": [
+        "Change product naming and content only — never fork theme or invent a competing palette."
+      ],
+      "path": "use-cases/keep-one-design.md",
+      "webPath": "/use-cases#keep-one-design",
+      "prerequisites": [],
+      "related": [
+        "05-design"
+      ],
+      "packIds": [
+        "use-case/keep-one-design"
+      ]
+    },
+    {
+      "id": "00-platform-overview",
+      "type": "book",
+      "title": "Platform Overview",
+      "summary": "What x12i-docify is, who it serves, and how product libraries plug in without forking UI.",
+      "aliases": [
+        "CASE FILE · DOC-00"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "platform",
+        "start-here",
+        "overview"
+      ],
+      "goals": [],
+      "path": "books/00-platform-overview/",
+      "webPath": "/books/00-platform-overview",
+      "prerequisites": [],
+      "related": [],
+      "packIds": []
+    },
+    {
+      "id": "01-packages",
+      "type": "book",
+      "title": "Packages",
+      "summary": "Core, theme, render, export, SDK, web, and screenshots — what each package owns.",
+      "aliases": [
+        "CASE FILE · DOC-01"
+      ],
+      "audiences": [
+        "developers"
+      ],
+      "tags": [
+        "packages",
+        "npm",
+        "platform"
+      ],
+      "goals": [],
+      "path": "books/01-packages/",
+      "webPath": "/books/01-packages",
+      "prerequisites": [],
+      "related": [],
+      "packIds": []
+    },
+    {
+      "id": "02-authoring",
+      "type": "book",
+      "title": "Authoring a Library",
+      "summary": "Recipe to ship a product docs library: BOOK.md layout, data/*.json, site-pages, and the build pipeline.",
+      "aliases": [
+        "CASE FILE · DOC-02"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "authoring",
+        "content",
+        "getting-started"
+      ],
+      "goals": [],
+      "path": "books/02-authoring/",
+      "webPath": "/books/02-authoring",
+      "prerequisites": [],
+      "related": [],
+      "packIds": []
+    },
+    {
+      "id": "03-for-humans",
+      "type": "book",
+      "title": "For Humans",
+      "summary": "How people use @x12i/docify-web — roles, use cases, catalog, chapter reader, downloads.",
+      "aliases": [
+        "CASE FILE · DOC-03"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "humans",
+        "web",
+        "reader"
+      ],
+      "goals": [],
+      "path": "books/03-for-humans/",
+      "webPath": "/books/03-for-humans",
+      "prerequisites": [],
+      "related": [],
+      "packIds": []
+    },
+    {
+      "id": "04-for-agents",
+      "type": "book",
+      "title": "For Agents",
+      "summary": "MD packs, chapter indexes, agent-manifest.json, and createEbooksSdk — install knowledge as a devDependency.",
+      "aliases": [
+        "CASE FILE · DOC-04"
+      ],
+      "audiences": [
+        "developers"
+      ],
+      "tags": [
+        "agents",
+        "sdk",
+        "markdown"
+      ],
+      "goals": [],
+      "path": "books/04-for-agents/",
+      "webPath": "/books/04-for-agents",
+      "prerequisites": [],
+      "related": [],
+      "packIds": []
+    },
+    {
+      "id": "05-design",
+      "type": "book",
+      "title": "Design System",
+      "summary": "Shared theme tokens and surfaces — products change naming and content only.",
+      "aliases": [
+        "CASE FILE · DOC-05"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "design",
+        "theme",
+        "brand"
+      ],
+      "goals": [],
+      "path": "books/05-design/",
+      "webPath": "/books/05-design",
+      "prerequisites": [],
+      "related": [],
+      "packIds": []
+    },
+    {
+      "id": "06-getting-started-and-tutorials",
+      "type": "book",
+      "title": "Getting Started & Tutorials",
+      "summary": "Start here — why agents install @x12i/docify as a devDependency, the authoring order, and hands-on tutorials.",
+      "aliases": [
+        "CASE FILE · DOC-06"
+      ],
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "tags": [
+        "getting-started",
+        "tutorials",
+        "install",
+        "start-here"
+      ],
+      "goals": [],
+      "path": "books/06-getting-started-and-tutorials/",
+      "webPath": "/books/06-getting-started-and-tutorials",
+      "prerequisites": [],
+      "related": [],
+      "packIds": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "guide/inspect-effective-metadata",
+  "type": "guide",
+  "title": "Inspect effective metadata before read/write",
+  "summary": "Confirm effective definitions before mutating records.",
+  "markdownPath": "guides/inspect-effective-metadata.md",
+  "files": [
+    "guides/inspect-effective-metadata.md"
+  ],
+  "related": [
+    "effective-metadata",
+    "effective-metadata"
+  ]
+}

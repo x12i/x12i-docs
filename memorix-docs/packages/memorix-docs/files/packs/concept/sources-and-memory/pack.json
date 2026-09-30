@@ -1,0 +1,13 @@
+{
+  "id": "concept/sources-and-memory",
+  "type": "concept",
+  "title": "Sources and Memory",
+  "summary": "Sources feed Memory; Memory holds durable product records.",
+  "markdownPath": "concepts/sources-and-memory.md",
+  "files": [
+    "concepts/sources-and-memory.md"
+  ],
+  "related": [
+    "raw-records"
+  ]
+}

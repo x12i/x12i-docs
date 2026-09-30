@@ -1,0 +1,17 @@
+{
+  "id": "guide/suggest-topics-from-code-map",
+  "type": "guide",
+  "title": "Suggest topics from a code map",
+  "summary": "Use optional Graphify extract + docify graphify suggest to draft candidate concepts — then author for real.",
+  "markdownPath": "guides/suggest-topics-from-code-map.md",
+  "files": [
+    "guides/suggest-topics-from-code-map.md"
+  ],
+  "related": [
+    "code-map-vs-product-knowledge",
+    "author-a-topic-cluster",
+    "scaffold-concept",
+    "code-map-vs-product-knowledge",
+    "explicit-authoring"
+  ]
+}

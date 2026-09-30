@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "00-platform-overview",
+      "title": "Platform Overview",
+      "summary": "Surfaces, packages, hard rules, and where to start — developers and builders twins.",
+      "path": "books/00-platform-overview/"
+    },
+    {
+      "id": "01-format-for-dummies",
+      "title": "Format for Dummies",
+      "summary": "Mental model of the record envelope — OT/CT, composition, discriminators, and what is not stored on the record.",
+      "path": "books/01-format-for-dummies/"
+    },
+    {
+      "id": "02-runtime-data-client",
+      "title": "Runtime Data Client",
+      "summary": "Connection, scope, exact reads, writes, compose, abstracts, and client anti-patterns through Memorix Service / OpenAPI.",
+      "path": "books/02-runtime-data-client/"
+    },
+    {
+      "id": "03-lists-queries-pagination",
+      "title": "Lists, Queries, Pagination",
+      "summary": "List contracts, query grammar, cursors, page size, and multi-resource listing without foot-guns.",
+      "path": "books/03-lists-queries-pagination/"
+    },
+    {
+      "id": "04-data-access-patterns",
+      "title": "Data Access Patterns",
+      "summary": "Decision matrix — best / acceptable / forbidden access methods for real client tasks.",
+      "path": "books/04-data-access-patterns/"
+    },
+    {
+      "id": "05-metadata-agents-abstracts",
+      "title": "Metadata, Agents, Abstracts & Mappings",
+      "summary": "Agents, OT/CT, virtual abstracts, mappings, install/publish — never auto-install from intelligence.",
+      "path": "books/05-metadata-agents-abstracts/"
+    },
+    {
+      "id": "06-relationships-and-memory",
+      "title": "Relationships & Memory",
+      "summary": "Exact Memory ingest and relationship engine links — never associated* payloads on records.",
+      "path": "books/06-relationships-and-memory/"
+    },
+    {
+      "id": "07-services",
+      "title": "Building Services",
+      "summary": "When to build a service, handlers, pipeline invoke, and core-service / ports-manager / api-live-view.",
+      "path": "books/07-services/"
+    },
+    {
+      "id": "08-pipelines",
+      "title": "Building Pipelines",
+      "summary": "Pipeline definition, step kinds, AI fail-closed, operations, and the complete opx tutorial.",
+      "path": "books/08-pipelines/"
+    },
+    {
+      "id": "09-workflow-and-studio",
+      "title": "Workflow & Studio",
+      "summary": "Design · Operate · Explore — scope bar ≡ headers, workflow siblings, embedding guidance. Builders primary.",
+      "path": "books/09-workflow-and-studio/"
+    },
+    {
+      "id": "10-intelligence",
+      "title": "Structural Intelligence",
+      "summary": "Profile data, proposals with evidence, human install boundary.",
+      "path": "books/10-intelligence/"
+    },
+    {
+      "id": "11-agent-packs-and-opx",
+      "title": "Agent Packs & OpX",
+      "summary": "Pack layout, harness, sandbox* acceptance, custom kinds, golden V2 validation.",
+      "path": "books/11-agent-packs-and-opx/"
+    },
+    {
+      "id": "12-knowx",
+      "title": "Building KnowX",
+      "summary": "First-party knowx agent: vocabulary, three services (extract / associate knowledge / associate entities), ingest-associate pipeline, Memorix contracts for implementers.",
+      "path": "books/12-knowx/"
+    },
+    {
+      "id": "13-migration-troubleshooting",
+      "title": "Migration & Troubleshooting",
+      "summary": "associated* rejection, stale revisions, HTTP failure matrix, escalate packets.",
+      "path": "books/13-migration-troubleshooting/"
+    },
+    {
+      "id": "14-getting-started-and-tutorials",
+      "title": "Getting Started & Tutorials",
+      "summary": "Start here — install @x12i/memorix-docs for agents, set scope, best-practice pipeline order, and hands-on tutorials.",
+      "path": "books/14-getting-started-and-tutorials/"
+    },
+    {
+      "id": "15-connector-framework",
+      "title": "Connector Framework",
+      "summary": "Author provider connectors with memorix-connector/1 — streams, workflows, collectStream, Credorix credentials, and APS certification.",
+      "path": "books/15-connector-framework/"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "scaffold-concept",
+      "title": "Scaffold a concept page",
+      "summary": "Create a validated What-is concept with problem, why, and mental model.",
+      "path": "guides/scaffold-concept.md"
+    },
+    {
+      "id": "author-a-topic-cluster",
+      "title": "Author a What-is / How-to topic cluster",
+      "summary": "Create Concept + Guide + Example and link them as one documented thing.",
+      "path": "guides/author-a-topic-cluster.md"
+    },
+    {
+      "id": "suggest-topics-from-code-map",
+      "title": "Suggest topics from a code map",
+      "summary": "Use optional Graphify extract + docify graphify suggest to draft candidate concepts — then author for real.",
+      "path": "guides/suggest-topics-from-code-map.md"
+    },
+    {
+      "id": "derive-approve-product-site-copy",
+      "title": "Derive and approve product-site copy",
+      "summary": "Draft marketing copy from docs, review gaps, and get owner approval before publish.",
+      "path": "guides/derive-approve-product-site-copy.md"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "concept/raw-records",
+  "type": "concept",
+  "title": "Raw records",
+  "summary": "Raw retains the original payload beside envelope metadata.",
+  "markdownPath": "concepts/raw-records.md",
+  "files": [
+    "concepts/raw-records.md"
+  ],
+  "related": [
+    "composition",
+    "object-content-category"
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "tutorials": [
+    {
+      "id": "start-with-sample-data",
+      "title": "Start Memorix with the sample dataset",
+      "summary": "Load the synthetic dataset and confirm scope.",
+      "audiences": ["developers", "builders"],
+      "datasetId": "memorix-synthetic-basic",
+      "setup": ["Start local Memorix stack", "Load sample dataset"],
+      "steps": [
+        { "id": "scope", "kind": "ui", "title": "Apply demo scope", "expected": "Scope applied" },
+        { "id": "verify", "kind": "verification", "title": "List sample subjects", "expected": "Stable fictional IDs visible" }
+      ],
+      "verification": ["Sample entities listed"],
+      "reset": ["Reset sample dataset"],
+      "runnable": false,
+      "related": ["org-agent-scope"]
+    },
+    {
+      "id": "first-revision-safe-record",
+      "title": "Read and write the first revision-safe record",
+      "summary": "Practice expected-revision writes on sample data.",
+      "audiences": ["developers"],
+      "datasetId": "memorix-synthetic-basic",
+      "steps": [
+        { "id": "read", "kind": "api", "title": "Read record", "expected": "Revision present" },
+        { "id": "write", "kind": "api", "title": "Write with expected revision", "expected": "Success" }
+      ],
+      "verification": ["Revision advanced"],
+      "reset": ["Restore sample record"],
+      "related": ["record-revisions"]
+    },
+    {
+      "id": "compare-views",
+      "title": "Compare raw, composed, and abstract views",
+      "summary": "See fidelity differences on the same subjects.",
+      "audiences": ["developers", "builders"],
+      "datasetId": "memorix-synthetic-basic",
+      "steps": [
+        { "id": "raw", "kind": "ui", "title": "Open raw", "expected": "Envelope + raw" },
+        { "id": "compose", "kind": "ui", "title": "Open composition", "expected": "Multiple instances" },
+        { "id": "people", "kind": "ui", "title": "Open People", "expected": "Union projection" }
+      ],
+      "verification": ["Each view explained"],
+      "related": ["composition", "people-union"]
+    },
+    {
+      "id": "relationships-lab",
+      "title": "Define, store, and traverse relationships",
+      "summary": "Hands-on relationship definition and traversal.",
+      "audiences": ["developers"],
+      "datasetId": "memorix-synthetic-basic",
+      "steps": [
+        { "id": "def", "kind": "explanation", "title": "Review definition", "body": "Use sample relationship definition." },
+        { "id": "traverse", "kind": "api", "title": "Traverse forward and inverse", "expected": "Resolved and unresolved cases" }
+      ],
+      "verification": ["Unresolved retained"],
+      "related": ["traversal"]
+    },
+    {
+      "id": "conflict-lab",
+      "title": "Recover from a stale revision conflict",
+      "summary": "Trigger and recover from a conflict using sample data.",
+      "audiences": ["developers"],
+      "datasetId": "memorix-synthetic-basic",
+      "steps": [
+        { "id": "stale", "kind": "api", "title": "Submit stale revision", "expected": "Conflict" },
+        { "id": "retry", "kind": "api", "title": "Reload and retry", "expected": "Success" }
+      ],
+      "verification": ["Record unchanged by failed write"],
+      "related": ["record-revisions"]
+    },
+    {
+      "id": "install-pack-lab",
+      "title": "Validate and explicitly install a metadata pack",
+      "summary": "Practice validation versus confirmation.",
+      "audiences": ["builders"],
+      "steps": [
+        { "id": "validate", "kind": "ui", "title": "Validate", "expected": "Valid" },
+        { "id": "cancel", "kind": "ui", "title": "Cancel once", "expected": "Runtime unchanged" },
+        { "id": "install", "kind": "ui", "title": "Confirm install", "expected": "Effective updated" }
+      ],
+      "verification": ["Cancel path proven"],
+      "related": ["explicit-metadata-installation"]
+    },
+    {
+      "id": "analysis-decision-lab",
+      "title": "Move from records to analysis and a decision",
+      "summary": "Create analysis then a distinct decision on sample evidence.",
+      "audiences": ["developers", "builders"],
+      "datasetId": "memorix-synthetic-basic",
+      "steps": [
+        { "id": "analysis", "kind": "api", "title": "Write analysis", "expected": "Analysis stored" },
+        { "id": "decision", "kind": "api", "title": "Write decision", "expected": "Decision stored" }
+      ],
+      "verification": ["Types remain distinct"],
+      "related": ["analysis-objects", "decisions-content"]
+    },
+    {
+      "id": "add-aps-simulation-to-service",
+      "title": "Add APS simulation to a service or connector",
+      "summary": "Declare capabilities.simulation, ship pack.simulation.json assets, and wire Studio simulation mode — always via @x12i/api-simulator, never a private mock server.",
+      "audiences": ["developers"],
+      "setup": [
+        "Read docs/connector-framework/APS-CF-requirements.md APS-CF-FR-009…012",
+        "Read docs/connector-framework/MX-CF-simulation-requirements.md",
+        "Pin @x12i/api-simulator (cert ^1.2.0; package-sim after CR-005)"
+      ],
+      "steps": [
+        {
+          "id": "capability",
+          "kind": "sdk",
+          "title": "Set capabilities.simulation: true on defineConnector",
+          "body": "Same connector code must run against an APS baseUrl when Studio simulation is ON (MX-CF-FR-019).",
+          "expected": "Manifest and GET /api/connectors project simulation: true"
+        },
+        {
+          "id": "assets",
+          "kind": "explanation",
+          "title": "Ship pack simulation assets",
+          "body": "Add simulation/pack.simulation.json + data/ in your pack (see memorix-opx-pack/simulation and memorix-knowx-pack/simulation). Do not invent a private mock HTTP server.",
+          "expected": "Scenario ids and dataRefs documented for APS package-sim load"
+        },
+        {
+          "id": "host",
+          "kind": "explanation",
+          "title": "Host via APS package-sim (blocked until APS-CF-CR-005)",
+          "body": "Long-lived Studio host + health.simulation contract are APS-CF-FR-010/011. Until published, list blockedOn — do not workaround.",
+          "expected": "/health reports simulation.supported and apsPackageSim status"
+        },
+        {
+          "id": "studio",
+          "kind": "ui",
+          "title": "Toggle Simulation in Studio scope bar",
+          "expected": "x-memorix-simulation header sent; service /health shows sim ON/OFF"
+        },
+        {
+          "id": "verify",
+          "kind": "verification",
+          "title": "Confirm catalog and health",
+          "expected": "Connectors list simulation capability; no private mock server introduced"
+        }
+      ],
+      "verification": [
+        "capabilities.simulation advertised",
+        "Pack ships simulation/ assets for APS",
+        "Studio toggle persists and hits memorix-service"
+      ],
+      "troubleshooting": [
+        "If APS package-sim APIs are missing, write/extend APS-CF-FR — do not grow opx-source/knowx-source as a second simulator",
+        "Unit-only mock-provider.ts must not become Studio simulation"
+      ],
+      "runnable": false,
+      "related": ["sources-and-memory"],
+      "tags": ["simulation", "aps", "connectors", "studio"]
+    }
+  ]
+}

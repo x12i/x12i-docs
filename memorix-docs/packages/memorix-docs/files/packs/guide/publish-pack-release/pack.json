@@ -1,0 +1,16 @@
+{
+  "id": "guide/publish-pack-release",
+  "type": "guide",
+  "title": "Publish a named pack release set",
+  "summary": "Promote one Magit commit to live for one or more agents under a shared release name; failure rolls back applied agents.",
+  "markdownPath": "guides/publish-pack-release.md",
+  "files": [
+    "guides/publish-pack-release.md"
+  ],
+  "related": [
+    "pack-versioning",
+    "explicit-metadata-installation",
+    "pack-versioning",
+    "explicit-metadata-installation"
+  ]
+}

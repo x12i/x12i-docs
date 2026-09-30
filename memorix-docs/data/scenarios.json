@@ -1,0 +1,223 @@
+{
+  "scenarios": [
+    {
+      "id": "scope-mismatch",
+      "title": "Scope does not match the intended workspace",
+      "summary": "Detected organization/agent scope differs from the task.",
+      "situation": "Studio or API session is scoped to a different org/agent than intended.",
+      "decisionQuestion": "Apply a different scope or stop?",
+      "audiences": ["builders", "developers"],
+      "signals": ["Wrong org label", "Unexpected agent inheritance set"],
+      "invariants": ["Do not write while scope is wrong"],
+      "paths": [
+        {
+          "id": "reapply",
+          "label": "Apply correct scope",
+          "when": "You can select the intended org/agent",
+          "guideIds": ["apply-scope"],
+          "rationale": "Isolation is restored before any mutation."
+        },
+        {
+          "id": "stop",
+          "label": "Stop",
+          "when": "Correct scope is unavailable or unauthorized",
+          "guideIds": [],
+          "rationale": "Escalate rather than act in the wrong workspace.",
+          "confirmationRequired": true
+        }
+      ],
+      "verification": ["Subsequent operations show the intended scope"],
+      "escalation": "Ask an operator for access to the intended workspace."
+    },
+    {
+      "id": "stale-revision-conflict",
+      "title": "A write returns a stale-revision conflict",
+      "summary": "PATCH/PUT rejected because expected revision was stale.",
+      "situation": "API returned a revision conflict; record unchanged.",
+      "decisionQuestion": "Reapply from current revision or escalate?",
+      "audiences": ["developers"],
+      "signals": ["409/conflict", "expectedRevision mismatch"],
+      "invariants": ["Conflict means the prior write did not apply"],
+      "paths": [
+        {
+          "id": "retry",
+          "label": "Reload and retry",
+          "when": "Intended change still valid against current meaning",
+          "guideIds": ["reload-retry-conflict"],
+          "rationale": "Safe recovery path."
+        },
+        {
+          "id": "escalate",
+          "label": "Escalate",
+          "when": "Current meaning changed in a conflicting way",
+          "guideIds": [],
+          "confirmationRequired": true
+        }
+      ],
+      "verification": ["No forced overwrite without compare"],
+      "recovery": ["Use reload-retry-conflict guide"]
+    },
+    {
+      "id": "unresolved-relationship",
+      "title": "A relationship target is unresolved",
+      "summary": "Traversal returns an unresolved target marker.",
+      "situation": "Related record cannot be resolved under the active definition.",
+      "decisionQuestion": "Repair, wait, or preserve/escalate?",
+      "audiences": ["developers", "builders"],
+      "paths": [
+        {
+          "id": "repair",
+          "label": "Repair target",
+          "when": "Target should exist and can be created/linked",
+          "guideIds": ["diagnose-unresolved", "define-traverse-relationship"]
+        },
+        {
+          "id": "preserve",
+          "label": "Preserve unresolved",
+          "when": "Unresolved is intentional",
+          "guideIds": ["diagnose-unresolved"]
+        }
+      ],
+      "invariants": ["Do not hide unresolved targets"],
+      "verification": ["Chosen path matches authored relationship semantics"]
+    },
+    {
+      "id": "pack-valid-not-installed",
+      "title": "A metadata pack is valid but not installed",
+      "summary": "Validation succeeded; runtime still on previous effective metadata.",
+      "situation": "Validate passed; install not confirmed.",
+      "decisionQuestion": "Explicitly install or cancel?",
+      "audiences": ["builders"],
+      "invariants": ["Intelligence proposals never auto-install"],
+      "paths": [
+        {
+          "id": "install",
+          "label": "Install",
+          "when": "Change is reviewed and approved",
+          "guideIds": ["validate-install-pack"],
+          "confirmationRequired": true
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "when": "Not ready to change runtime",
+          "guideIds": [],
+          "rationale": "Validation alone must leave runtime unchanged."
+        }
+      ],
+      "verification": ["Cancel leaves effective metadata unchanged"]
+    },
+    {
+      "id": "save-version-not-install",
+      "title": "A pack version was saved but not installed",
+      "summary": "Save version succeeded; effective metadata is still the previous install.",
+      "situation": "Builder or API saved a pack version with a message; install was not confirmed.",
+      "decisionQuestion": "Install to go live, save another version, or leave history as-is?",
+      "audiences": ["builders", "developers"],
+      "signals": ["Version appears in history", "Effective metadata unchanged"],
+      "invariants": ["Save version does not change effective metadata"],
+      "paths": [
+        {
+          "id": "install",
+          "label": "Install (optional versionMessage)",
+          "when": "Reviewed pack should become live",
+          "guideIds": ["validate-install-pack"],
+          "confirmationRequired": true,
+          "rationale": "Only install makes the pack effective; Magit may stamp magitCommit lineage."
+        },
+        {
+          "id": "keep-history",
+          "label": "Keep snapshot only",
+          "when": "Not ready to change runtime",
+          "guideIds": ["save-pack-version"],
+          "rationale": "History is useful without going live."
+        }
+      ],
+      "verification": ["Without install, effective metadata matches the prior live pack"]
+    },
+    {
+      "id": "magit-unavailable",
+      "title": "Pack versioning returns MAGIT_UNAVAILABLE",
+      "summary": "POST|GET /api/metadata/versions returns 503; install still works without Magit lineage.",
+      "situation": "METADATA_MAGIT=0 (or false/off/no), durable Mongo is missing, or Magit platform is null. Pack versioning is on by default when durable Mongo is configured — unset does not mean off.",
+      "decisionQuestion": "Continue install without versions, or leave Magit enabled (default) with durable Mongo?",
+      "audiences": ["developers", "builders"],
+      "signals": [
+        "503 MAGIT_UNAVAILABLE",
+        "Studio banner: pack versioning disabled via METADATA_MAGIT=0",
+        "Studio Save version control hidden"
+      ],
+      "invariants": ["Install works without Magit; magitCommit stays unset"],
+      "paths": [
+        {
+          "id": "install-without-versions",
+          "label": "Install without pack versions",
+          "when": "Live metadata change is needed now and Magit is intentionally off",
+          "guideIds": ["validate-install-pack"],
+          "confirmationRequired": true,
+          "rationale": "Checksum install path remains available."
+        },
+        {
+          "id": "keep-magit-default",
+          "label": "Keep Magit versioning (default)",
+          "when": "Durable Mongo is configured and Magit was not disabled with METADATA_MAGIT=0",
+          "guideIds": ["save-pack-version", "stage-proposal"],
+          "rationale": "Versions, stage, restore, and publish are available."
+        }
+      ],
+      "verification": ["Install without Magit leaves magitCommit unset on lineage"]
+    },
+    {
+      "id": "choose-subject-view",
+      "title": "A caller needs a subject view",
+      "summary": "Choose raw, composition, or abstract based on fidelity needs.",
+      "situation": "UI or API caller needs subject data and is unsure which access method to use.",
+      "decisionQuestion": "Raw, composed, or abstract?",
+      "audiences": ["developers"],
+      "paths": [
+        {
+          "id": "raw",
+          "label": "Raw",
+          "when": "Need original payload/envelope fidelity",
+          "guideIds": ["choose-access-method"]
+        },
+        {
+          "id": "composed",
+          "label": "Composition",
+          "when": "Need same-subject content instances for a UI",
+          "guideIds": ["compose-subject-ui"]
+        },
+        {
+          "id": "abstract",
+          "label": "Abstract",
+          "when": "Need a projected union such as People",
+          "guideIds": ["query-people-abstract"]
+        }
+      ],
+      "verification": ["Returned shape matches the caller goal"]
+    },
+    {
+      "id": "traversal-direction",
+      "title": "Relationship traversal direction and expansion",
+      "summary": "Choose forward/inverse and expanded/unexpanded handling.",
+      "situation": "Caller must traverse a relationship and pick direction/expansion.",
+      "decisionQuestion": "Which direction and expansion?",
+      "audiences": ["developers"],
+      "paths": [
+        {
+          "id": "forward",
+          "label": "Forward",
+          "when": "Following the definition's forward semantics",
+          "guideIds": ["define-traverse-relationship"]
+        },
+        {
+          "id": "inverse",
+          "label": "Inverse",
+          "when": "Need inbound links",
+          "guideIds": ["define-traverse-relationship"]
+        }
+      ],
+      "verification": ["Results match definition direction"]
+    }
+  ]
+}

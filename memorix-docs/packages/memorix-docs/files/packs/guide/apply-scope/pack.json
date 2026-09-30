@@ -1,0 +1,14 @@
+{
+  "id": "guide/apply-scope",
+  "type": "guide",
+  "title": "Select and apply organization/agent scope",
+  "summary": "Set the workspace scope before reading or writing.",
+  "markdownPath": "guides/apply-scope.md",
+  "files": [
+    "guides/apply-scope.md"
+  ],
+  "related": [
+    "org-agent-scope",
+    "org-agent-scope"
+  ]
+}

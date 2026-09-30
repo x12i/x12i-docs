@@ -1,0 +1,18 @@
+{
+  "id": "guide/stage-proposal",
+  "type": "guide",
+  "title": "Stage an intelligence proposal as a pack version",
+  "summary": "Save a Magit version from a proposal draft without changing live metadata; install explicitly afterward.",
+  "markdownPath": "guides/stage-proposal.md",
+  "files": [
+    "guides/stage-proposal.md"
+  ],
+  "related": [
+    "pack-versioning",
+    "intelligence-proposals",
+    "explicit-metadata-installation",
+    "pack-versioning",
+    "intelligence-proposals",
+    "explicit-metadata-installation"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "guide/choose-access-method",
+  "type": "guide",
+  "title": "Choose raw, composed, or abstract access",
+  "summary": "Pick the fidelity that matches the caller goal.",
+  "markdownPath": "guides/choose-access-method.md",
+  "files": [
+    "guides/choose-access-method.md"
+  ],
+  "related": [
+    "raw-records",
+    "composition",
+    "people-union",
+    "raw-records",
+    "composition",
+    "people-union"
+  ]
+}

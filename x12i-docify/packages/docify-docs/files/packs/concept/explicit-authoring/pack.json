@@ -1,0 +1,16 @@
+{
+  "id": "concept/explicit-authoring",
+  "type": "concept",
+  "title": "Explicit authoring",
+  "summary": "Docify only builds knowledge that authors declare — it never discovers product truth from source.",
+  "markdownPath": "concepts/explicit-authoring.md",
+  "files": [
+    "concepts/explicit-authoring.md"
+  ],
+  "related": [
+    "open-markdown",
+    "knowledge-relationships",
+    "what-is-how-to-cluster",
+    "code-map-vs-product-knowledge"
+  ]
+}

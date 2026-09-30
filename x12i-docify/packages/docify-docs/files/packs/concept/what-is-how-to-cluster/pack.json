@@ -1,0 +1,15 @@
+{
+  "id": "concept/what-is-how-to-cluster",
+  "type": "concept",
+  "title": "What-is / How-to topic cluster",
+  "summary": "Every documented thing is a Concept (What is…) hub with related Guide (How to…) procedures and Examples.",
+  "markdownPath": "concepts/what-is-how-to-cluster.md",
+  "files": [
+    "concepts/what-is-how-to-cluster.md"
+  ],
+  "related": [
+    "explicit-authoring",
+    "guide-vs-scenario",
+    "open-markdown"
+  ]
+}

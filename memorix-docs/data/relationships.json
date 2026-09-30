@@ -1,0 +1,48 @@
+{
+  "relationships": [
+    {
+      "id": "scope-prereq-effective",
+      "type": "prerequisiteOf",
+      "from": "org-agent-scope",
+      "to": "effective-metadata"
+    },
+    {
+      "id": "install-explains-proposals",
+      "type": "explains",
+      "from": "explicit-metadata-installation",
+      "to": "intelligence-proposals"
+    },
+    {
+      "id": "install-prereq-pack-versioning",
+      "type": "prerequisiteOf",
+      "from": "explicit-metadata-installation",
+      "to": "pack-versioning"
+    },
+    {
+      "id": "pack-versioning-related-install",
+      "type": "relatedTo",
+      "from": "pack-versioning",
+      "to": "explicit-metadata-installation"
+    },
+    {
+      "id": "pack-versioning-not-record-revisions",
+      "type": "contrastsWith",
+      "from": "pack-versioning",
+      "to": "record-revisions",
+      "label": "Pack versions are not subject-data revisions"
+    },
+    {
+      "id": "proposals-related-pack-versioning",
+      "type": "relatedTo",
+      "from": "intelligence-proposals",
+      "to": "pack-versioning",
+      "label": "Stage proposal then explicit install"
+    },
+    {
+      "id": "people-part-of-abstracts",
+      "type": "partOf",
+      "from": "people-union",
+      "to": "abstracts-bindings"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "00-platform-overview",
+      "title": "Platform Overview",
+      "summary": "What x12i-docify is, who it serves, and how product libraries plug in without forking UI.",
+      "path": "books/00-platform-overview/"
+    },
+    {
+      "id": "01-packages",
+      "title": "Packages",
+      "summary": "Core, theme, render, export, SDK, web, and screenshots — what each package owns.",
+      "path": "books/01-packages/"
+    },
+    {
+      "id": "02-authoring",
+      "title": "Authoring a Library",
+      "summary": "Recipe to ship a product docs library: BOOK.md layout, data/*.json, site-pages, and the build pipeline.",
+      "path": "books/02-authoring/"
+    },
+    {
+      "id": "03-for-humans",
+      "title": "For Humans",
+      "summary": "How people use @x12i/docify-web — roles, use cases, catalog, chapter reader, downloads.",
+      "path": "books/03-for-humans/"
+    },
+    {
+      "id": "04-for-agents",
+      "title": "For Agents",
+      "summary": "MD packs, chapter indexes, agent-manifest.json, and createEbooksSdk — install knowledge as a devDependency.",
+      "path": "books/04-for-agents/"
+    },
+    {
+      "id": "05-design",
+      "title": "Design System",
+      "summary": "Shared theme tokens and surfaces — products change naming and content only.",
+      "path": "books/05-design/"
+    },
+    {
+      "id": "06-getting-started-and-tutorials",
+      "title": "Getting Started & Tutorials",
+      "summary": "Start here — why agents install @x12i/docify as a devDependency, the authoring order, and hands-on tutorials.",
+      "path": "books/06-getting-started-and-tutorials/"
+    }
+  ]
+}

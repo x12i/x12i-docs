@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "product": "acme",
+  "productName": "Acme",
+  "tagline": "Business value in one operating surface",
+  "description": "Acme helps teams ship safely with a clear contract between tools, humans, and agents.",
+  "logoText": "acme",
+  "knowledgePackage": "@acme/acme-docs",
+  "docsUrl": "https://docs.acme.example.com",
+  "primaryCta": {
+    "label": "Get Acme",
+    "href": "/install"
+  },
+  "secondaryCta": {
+    "label": "Read the docs",
+    "href": "https://docs.acme.example.com"
+  },
+  "nav": [
+    { "label": "Why", "href": "/why" },
+    { "label": "Features", "href": "/features" },
+    { "label": "Install", "href": "/install" },
+    { "label": "FAQ", "href": "/faq" },
+    { "label": "Guides", "href": "/guides" }
+  ],
+  "footerLinks": [
+    { "label": "Docs", "href": "https://docs.acme.example.com" }
+  ],
+  "brand": {
+    "accent": "#00D4AA",
+    "accentDim": "#004D3D",
+    "bg": "#0A0B0E",
+    "surface": "#111318",
+    "surface2": "#1A1F2A",
+    "border": "#232830",
+    "text": "#E8EAED",
+    "muted": "#6B7280",
+    "danger": "#FF6B6B",
+    "warning": "#F59E0B",
+    "fontSans": "Inter, system-ui, sans-serif",
+    "fontMono": "'JetBrains Mono', ui-monospace, monospace"
+  },
+  "publish": {
+    "enabled": false,
+    "provider": "cloudflare-pages",
+    "projectName": "acme-site",
+    "baseDomain": "example.com",
+    "subdomain": "acme",
+    "hostname": "acme.example.com"
+  },
+  "seo": {
+    "titleTemplate": "{page} — {productName}",
+    "defaultTitle": "{productName} — {tagline}"
+  }
+}

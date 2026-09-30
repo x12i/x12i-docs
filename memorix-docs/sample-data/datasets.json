@@ -1,0 +1,26 @@
+{
+  "datasets": [
+    {
+      "id": "memorix-synthetic-basic",
+      "version": "1.0.0",
+      "purpose": "Deterministic synthetic Memorix subjects for docs, screenshots, and tutorials.",
+      "files": ["files/README.md"],
+      "entities": [
+        "employee-e1",
+        "contractor-c1",
+        "work-item-w1",
+        "procedure-p1",
+        "analysis-a1",
+        "decision-d1"
+      ],
+      "expectedRelationships": [
+        "employee-e1 reports-to unresolved-manager",
+        "work-item-w1 assigned-to employee-e1"
+      ],
+      "sensitivity": "public",
+      "origin": "synthetic",
+      "seedInstructions": "Load the synthetic fixture pack into a local Memorix workspace reserved for docs.",
+      "resetInstructions": "Re-seed the fixture pack; do not use production data."
+    }
+  ]
+}

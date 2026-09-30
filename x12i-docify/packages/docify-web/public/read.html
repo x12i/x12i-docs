@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/extras.css">
+<link rel="stylesheet" href="/assets/book.css">
+<style>
+ .reader-page { display: flex; flex-direction: column; min-height: 100vh; }
+ .reader-layout { display: grid; grid-template-columns: minmax(220px, 280px) minmax(0, 1fr); gap: 0; flex: 1; }
+ @media (max-width: 860px) {
+ .reader-layout { grid-template-columns: 1fr; }
+ .reader-sidebar { position: fixed; inset: 0 auto 0 0; width: min(86vw, 320px); z-index: 40; transform: translateX(-105%); transition: transform .2s ease; background: var(--surface, #fff); box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+ .reader-sidebar.open { transform: translateX(0); }
+ }
+ .reader-article { max-width: 46rem; margin: 0 auto; padding: 1.25rem 1.5rem 3rem; }
+ .reader-article :target { scroll-margin-top: 5rem; }
+ .skip-link { position: absolute; left: -999px; top: 0; background: #000; color: #fff; padding: .5rem 1rem; z-index: 100; }
+ .skip-link:focus { left: .5rem; top: .5rem; }
+ .reader-context { font-size: .9rem; color: var(--muted, #555); margin: 0 0 1rem; }
+ .reader-nav-chapters { list-style: none; padding: 0; margin: 0; }
+ .reader-nav-chapters a { display: flex; gap: .5rem; padding: .35rem .25rem; text-decoration: none; color: inherit; border-radius: 4px; }
+ .reader-nav-chapters a:hover, .reader-nav-chapters a[aria-current="true"] { background: rgba(15,98,254,.08); }
+ .reader-nav-chapters .num { font-variant-numeric: tabular-nums; opacity: .55; min-width: 1.6rem; }
+ .prev-next { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,.1); }
+</style>
+</head>
+<body class="reader-page">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div id="topbar-slot"></div>
+<button type="button" class="sidebar-toggle" id="toggle" aria-controls="sidebar" aria-expanded="false">Chapters</button>
+<div class="reader-layout">
+ <aside class="reader-sidebar" id="sidebar" aria-label="Chapter navigation"></aside>
+ <main id="main-content">
+ <div class="reader-topline" id="topline"></div>
+ <article class="reader-article" id="article" tabindex="-1">
+ <p>Loading…</p>
+ </article>
+ <nav class="prev-next reader-article" id="prevnext" aria-label="Adjacent chapters"></nav>
+ </main>
+</div>
+<script src="/app.js"></script>
+<script>
+ const bookId = qs("book");
+ const role = qs("role") || "developers";
+ let chapters = [];
+
+ document.getElementById("toggle").onclick = () => {
+ const side = document.getElementById("sidebar");
+ const open = side.classList.toggle("open");
+ document.getElementById("toggle").setAttribute("aria-expanded", String(open));
+ };
+
+ function slugify(s) {
+ return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+ }
+
+ function markdownLite(md) {
+ // Minimal, safe-ish rendering for chapter bodies already authored as docs Markdown.
+ let html = escapeHtml(md);
+ html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
+ html = html.replace(/^## (.+)$/gm, "<h2 id=\"$1\">$1</h2>");
+ html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
+ html = html.replace(/```([\s\S]*?)```/g, (m, code) => "<pre><code>" + code.trim() + "</code></pre>");
+ html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
+ html = html.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+ html = html.replace(/^\- (.+)$/gm, "<li>$1</li>");
+ html = html.replace(/(<li>.*<\/li>\n?)+/g, (m) => "<ul>" + m + "</ul>");
+ html = html.replace(/^(?!<[hul]|<pre|<li)(.+)$/gm, (line) => {
+ if (!line.trim()) return "";
+ if (line.startsWith("<")) return line;
+ return "<p>" + line + "</p>";
+ });
+ // Fix h2 ids to slug form
+ html = html.replace(/<h2 id="([^"]+)">/g, (_, t) => '<h2 id="' + slugify(t) + '">');
+ return html;
+ }
+
+ function setActive(slug) {
+ document.querySelectorAll(".reader-nav-chapters a").forEach((a) => {
+ a.setAttribute("aria-current", a.getAttribute("data-slug") === slug ? "true" : "false");
+ });
+ }
+
+ function showChapter(slug) {
+ const idx = chapters.findIndex((c) => c.slug === slug);
+ const ch = chapters[idx] || chapters[0];
+ if (!ch) return;
+ const article = document.getElementById("article");
+ article.innerHTML =
+ '<p class="reader-context">Audience: <strong>' + escapeHtml(role) +
+ "</strong> · Chapter " + (idx + 1) + " of " + chapters.length + "</p>" +
+ "<h1>" + escapeHtml(ch.title) + "</h1>" +
+ markdownLite(ch.body || "");
+ history.replaceState(null, "", "#" + ch.slug);
+ setActive(ch.slug);
+ const prev = chapters[idx - 1];
+ const next = chapters[idx + 1];
+ document.getElementById("prevnext").innerHTML =
+ (prev
+ ? '<a href="#' + prev.slug + '" data-nav-slug="' + prev.slug + '">← ' + escapeHtml(prev.title) + "</a>"
+ : "<span></span>") +
+ (next
+ ? '<a href="#' + next.slug + '" data-nav-slug="' + next.slug + '">' + escapeHtml(next.title) + " →</a>"
+ : "<span></span>");
+ document.querySelectorAll("[data-nav-slug]").forEach((a) => {
+ a.addEventListener("click", (e) => {
+ e.preventDefault();
+ showChapter(a.getAttribute("data-nav-slug"));
+ article.focus();
+ });
+ });
+ const el = document.getElementById(ch.slug);
+ if (el) el.scrollIntoView({ block: "start" });
+ else window.scrollTo(0, 0);
+ }
+
+ function splitChapters(md) {
+ const lines = md.replace(/\r\n/g, "\n").split("\n");
+ const out = [];
+ let current = null;
+ for (const line of lines) {
+ const m = /^##\s+(.+?)\s*$/.exec(line);
+ if (m) {
+ if (current) out.push(current);
+ current = { title: m[1], slug: slugify(m[1]), body: "" };
+ continue;
+ }
+ if (current) current.body += line + "\n";
+ }
+ if (current) out.push(current);
+ return out;
+ }
+
+ Promise.all([loadCatalog(), loadSite(), loadJson("/agent-manifest.json")]).then(async ([catalog, site, manifest]) => {
+ const book = catalog.books.find((b) => b.id === bookId);
+ if (!book) {
+ document.getElementById("article").innerHTML = "<p>Book not found.</p>";
+ return;
+ }
+ if (site.accent) document.body.style.setProperty("--accent", site.accent);
+ if (site.accentAlt) document.body.style.setProperty("--accent-alt", site.accentAlt);
+ document.title = book.title + " · " + site.brand;
+ document.getElementById("topbar-slot").innerHTML = renderTopbar(site.brand, site.brandAccent, { role });
+ bindNavToggle();
+
+ const mBook = manifest.books.find((b) => b.id === bookId);
+ const mdPath = mBook?.md?.[role];
+ const pdf = mBook?.pdf?.[role];
+ const chPath = mBook?.chapters?.[role];
+
+ document.getElementById("topline").innerHTML = `
+ <nav class="reader-topline" aria-label="Breadcrumb" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;padding:.75rem 1rem;border-bottom:1px solid rgba(0,0,0,.08)">
+ <a href="/books/${encodeURIComponent(bookId)}">Book</a> /
+ <a href="/catalog?role=${encodeURIComponent(role)}">Catalog</a> /
+ <strong>${escapeHtml(book.title)}</strong>
+ <span>(${escapeHtml(role)})</span>
+ <span class="dl-row" style="margin-left:auto;display:flex;gap:.5rem">
+ ${mdPath ? `<a class="btn btn-secondary btn-sm" href="${downloadHref(mdPath)}" download>Download MD</a>` : ""}
+ ${pdf ? `<a class="btn btn-secondary btn-sm" href="${downloadHref(pdf)}" download>Download PDF</a>` : ""}
+ </span>
+ </nav>`;
+
+ const md = mdPath ? await fetch(downloadHref(mdPath)).then((r) => r.text()) : "";
+ chapters = splitChapters(md);
+ if (chPath) {
+ try {
+ const idx = await loadJson("/" + chPath.replace(/^\//, ""));
+ if (Array.isArray(idx) && idx.length && chapters.length === 0) {
+ chapters = idx.map((c) => ({ ...c, body: "" }));
+ }
+ } catch (_) {}
+ }
+
+ const items = chapters
+ .map(
+ (c, i) =>
+ `<li><a href="#${escapeHtml(c.slug)}" data-slug="${escapeHtml(c.slug)}"><span class="num">${String(i + 1).padStart(2, "0")}</span>${escapeHtml(c.title)}</a></li>`,
+ )
+ .join("");
+ document.getElementById("sidebar").innerHTML = `
+ <div class="side-block" style="padding:1rem">
+ <div class="side-title">${escapeHtml(book.title)}</div>
+ <div class="side-sub">${escapeHtml(book.kicker)}</div>
+ <ol class="reader-nav-chapters">${items}</ol>
+ </div>`;
+ document.querySelectorAll(".reader-nav-chapters a").forEach((a) => {
+ a.addEventListener("click", (e) => {
+ e.preventDefault();
+ showChapter(a.getAttribute("data-slug"));
+ document.getElementById("sidebar").classList.remove("open");
+ document.getElementById("toggle").setAttribute("aria-expanded", "false");
+ });
+ });
+
+ const start = location.hash.replace(/^#/, "") || chapters[0]?.slug;
+ showChapter(start);
+ window.addEventListener("hashchange", () => {
+ showChapter(location.hash.replace(/^#/, "") || chapters[0]?.slug);
+ });
+ });
+</script>
+</body>
+</html>

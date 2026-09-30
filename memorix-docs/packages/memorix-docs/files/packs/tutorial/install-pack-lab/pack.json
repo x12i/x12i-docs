@@ -1,0 +1,13 @@
+{
+  "id": "tutorial/install-pack-lab",
+  "type": "tutorial",
+  "title": "Validate and explicitly install a metadata pack",
+  "summary": "Practice validation versus confirmation.",
+  "markdownPath": "tutorials/install-pack-lab.md",
+  "files": [
+    "tutorials/install-pack-lab.md"
+  ],
+  "related": [
+    "explicit-metadata-installation"
+  ]
+}

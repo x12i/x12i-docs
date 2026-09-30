@@ -1,0 +1,13 @@
+{
+  "id": "tutorial/add-aps-simulation-to-service",
+  "type": "tutorial",
+  "title": "Add APS simulation to a service or connector",
+  "summary": "Declare capabilities.simulation, ship pack.simulation.json assets, and wire Studio simulation mode — always via @x12i/api-simulator, never a private mock server.",
+  "markdownPath": "tutorials/add-aps-simulation-to-service.md",
+  "files": [
+    "tutorials/add-aps-simulation-to-service.md"
+  ],
+  "related": [
+    "sources-and-memory"
+  ]
+}

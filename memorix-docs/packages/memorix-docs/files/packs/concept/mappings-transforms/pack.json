@@ -1,0 +1,13 @@
+{
+  "id": "concept/mappings-transforms",
+  "type": "concept",
+  "title": "Mappings and transforms",
+  "summary": "Mappings describe how source shapes become Memory content.",
+  "markdownPath": "concepts/mappings-transforms.md",
+  "files": [
+    "concepts/mappings-transforms.md"
+  ],
+  "related": [
+    "raw-records"
+  ]
+}

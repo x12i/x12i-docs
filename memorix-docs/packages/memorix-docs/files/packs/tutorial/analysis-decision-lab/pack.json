@@ -1,0 +1,14 @@
+{
+  "id": "tutorial/analysis-decision-lab",
+  "type": "tutorial",
+  "title": "Move from records to analysis and a decision",
+  "summary": "Create analysis then a distinct decision on sample evidence.",
+  "markdownPath": "tutorials/analysis-decision-lab.md",
+  "files": [
+    "tutorials/analysis-decision-lab.md"
+  ],
+  "related": [
+    "analysis-objects",
+    "decisions-content"
+  ]
+}

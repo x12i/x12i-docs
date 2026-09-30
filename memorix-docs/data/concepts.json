@@ -1,0 +1,593 @@
+{
+  "concepts": [
+    {
+      "id": "org-agent-scope",
+      "title": "Organization and agent scope",
+      "summary": "Scope selects which organization and agent context reads and writes apply to.",
+      "problem": "Acting without explicit scope can touch the wrong workspace.",
+      "why": "Memorix isolates tenants and agent inheritance behind deliberate scope selection.",
+      "mentalModel": "Scope is a workspace lock, not decoration.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "related": [
+        "agents-inheritance",
+        "effective-metadata"
+      ],
+      "next": [
+        "agents-inheritance"
+      ],
+      "tags": [
+        "scope"
+      ],
+      "guideIds": [
+        "apply-scope"
+      ],
+      "exampleIds": [
+        "org-agent-scope-selection"
+      ],
+      "howItWorks": "Scope is a workspace lock, not decoration."
+    },
+    {
+      "id": "agents-inheritance",
+      "title": "Agents and inheritance",
+      "summary": "Child agents inherit definitions; Studio shows the effective result.",
+      "problem": "Reading only local files hides parent contributions and conflicts.",
+      "why": "Inheritance keeps shared definitions DRY while allowing replacement and additive behavior.",
+      "mentalModel": "Oldest-parent-first resolution into an effective model.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "prerequisites": [
+        "org-agent-scope"
+      ],
+      "related": [
+        "effective-metadata"
+      ],
+      "next": [
+        "effective-metadata"
+      ],
+      "tags": [
+        "agents"
+      ],
+      "guideIds": [
+        "inspect-agent-inheritance"
+      ],
+      "exampleIds": [
+        "agent-inheritance-chain"
+      ],
+      "howItWorks": "Oldest-parent-first resolution into an effective model."
+    },
+    {
+      "id": "sources-and-memory",
+      "title": "Sources and Memory",
+      "summary": "Sources feed Memory; Memory holds durable product records.",
+      "problem": "Without a clear boundary, pipelines and storage blur.",
+      "why": "Separating ingest from durable memory keeps provenance and retries understandable.",
+      "mentalModel": "Source → validated content → Memory record.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "related": [
+        "raw-records"
+      ],
+      "tags": [
+        "memory"
+      ],
+      "guideIds": [
+        "trace-source-to-memory"
+      ],
+      "exampleIds": [
+        "source-to-memory-flow"
+      ],
+      "howItWorks": "Source → validated content → Memory record."
+    },
+    {
+      "id": "object-content-category",
+      "title": "Object type, content type, and data category",
+      "summary": "Identity, payload shape, and category are separate axes.",
+      "problem": "Collapsing them forces brittle one-size schemas.",
+      "why": "Memorix needs the same subject to carry multiple content shapes over time.",
+      "mentalModel": "Object identity × content type × category.",
+      "audiences": [
+        "developers"
+      ],
+      "related": [
+        "raw-records",
+        "composition"
+      ],
+      "tags": [
+        "model"
+      ],
+      "guideIds": [
+        "choose-object-content-category"
+      ],
+      "exampleIds": [
+        "object-content-category-axes"
+      ],
+      "howItWorks": "Object identity × content type × category."
+    },
+    {
+      "id": "explicit-metadata-installation",
+      "title": "Explicit metadata validation and installation",
+      "summary": "Validation does not install; installation requires confirmation.",
+      "problem": "Auto-applying packs or proposals would silently change runtime behavior.",
+      "why": "Reviewable, deterministic, reversible configuration changes.",
+      "mentalModel": "Treat metadata packs like deployments.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "related": [
+        "intelligence-proposals",
+        "effective-metadata",
+        "pack-versioning"
+      ],
+      "next": [
+        "pack-versioning"
+      ],
+      "invariants": [
+        "Intelligence proposals never auto-install"
+      ],
+      "tags": [
+        "metadata"
+      ],
+      "guideIds": [
+        "validate-install-pack",
+        "save-pack-version",
+        "stage-proposal",
+        "review-intelligence-proposal",
+        "restore-pack-version",
+        "publish-pack-release"
+      ],
+      "exampleIds": [
+        "metadata-pack-install"
+      ],
+      "howItWorks": "Treat metadata packs like deployments."
+    },
+    {
+      "id": "pack-versioning",
+      "title": "Pack versioning (save version ≠ install)",
+      "summary": "Magit-backed org pack snapshots and install lineage — not subject-data revisions.",
+      "problem": "Without pack history, builders cannot tell what was saved before an install or which commit went live.",
+      "why": "Auditable pack snapshots stay separate from making metadata live; checksum integrity and Magit commit lineage stay distinct.",
+      "mentalModel": "Save or stage a version (not live). Install / restore / publish make a version live. Multi-agent release sets apply atomically or roll back. Checksum ≠ Magit commit. Default-on with durable Mongo; METADATA_MAGIT=0 disables.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "prerequisites": [
+        "explicit-metadata-installation"
+      ],
+      "related": [
+        "explicit-metadata-installation",
+        "effective-metadata",
+        "record-revisions",
+        "intelligence-proposals"
+      ],
+      "invariants": [
+        "Save version and stage proposal do not change effective metadata",
+        "Magit stays server-side in memorix-service only",
+        "Pack versions are never for subject data / Memory / pipeline runs",
+        "Multi-agent publish restores prior packs on failure"
+      ],
+      "tags": [
+        "metadata",
+        "versions"
+      ],
+      "guideIds": [
+        "validate-install-pack",
+        "save-pack-version",
+        "stage-proposal",
+        "compare-pack-versions",
+        "restore-pack-version",
+        "publish-pack-release"
+      ],
+      "exampleIds": [
+        "pack-version-save-not-install"
+      ],
+      "howItWorks": "Save or stage → Magit commit only. Install / restore / publish → live + lineage. Multi-agent sets share magitRelease and roll back on failure."
+    },
+    {
+      "id": "effective-metadata",
+      "title": "Effective metadata",
+      "summary": "The resolved definitions after inheritance and installation.",
+      "problem": "Authors confuse source files with what the runtime actually uses.",
+      "why": "Readers and writers must see the effective model before mutating data.",
+      "mentalModel": "Installed + inherited → effective.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "prerequisites": [
+        "explicit-metadata-installation",
+        "agents-inheritance"
+      ],
+      "related": [
+        "org-agent-scope",
+        "pack-versioning"
+      ],
+      "tags": [
+        "metadata"
+      ],
+      "guideIds": [
+        "inspect-effective-metadata",
+        "inspect-agent-inheritance"
+      ],
+      "exampleIds": [
+        "agent-inheritance-chain",
+        "effective-metadata-view"
+      ],
+      "howItWorks": "Installed + inherited → effective."
+    },
+    {
+      "id": "abstracts-bindings",
+      "title": "Abstracts and bindings",
+      "summary": "An abstract is a virtual union projected through bindings — not stored rows.",
+      "problem": "Callers otherwise duplicate union queries across concrete types.",
+      "why": "Abstracts give stable read models without denormalizing storage.",
+      "mentalModel": "Bindings map concrete members into an abstract projection.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "related": [
+        "people-union"
+      ],
+      "next": [
+        "people-union"
+      ],
+      "tags": [
+        "abstracts"
+      ],
+      "guideIds": [
+        "bind-abstract-view"
+      ],
+      "exampleIds": [
+        "abstract-binding-config"
+      ],
+      "howItWorks": "Bindings map concrete members into an abstract projection."
+    },
+    {
+      "id": "people-union",
+      "title": "People union",
+      "summary": "People combines employees and contractors through explicit bindings.",
+      "problem": "UIs need one people list without merging tables by hand.",
+      "why": "Abstract projection preserves concrete types while enabling combined reads.",
+      "mentalModel": "employees ∪ contractors → People.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "prerequisites": [
+        "abstracts-bindings"
+      ],
+      "related": [
+        "composition"
+      ],
+      "tags": [
+        "abstracts"
+      ],
+      "guideIds": [
+        "choose-access-method",
+        "query-people-abstract",
+        "bind-abstract-view"
+      ],
+      "exampleIds": [
+        "people-abstract-query"
+      ],
+      "howItWorks": "employees ∪ contractors → People."
+    },
+    {
+      "id": "mappings-transforms",
+      "title": "Mappings and transforms",
+      "summary": "Mappings describe how source shapes become Memory content.",
+      "problem": "Ad-hoc transforms hide field provenance.",
+      "why": "Explicit mappings make validation and recovery possible.",
+      "mentalModel": "Declared mapping, not implicit guesswork.",
+      "audiences": [
+        "developers"
+      ],
+      "related": [
+        "raw-records"
+      ],
+      "tags": [
+        "mapping"
+      ],
+      "guideIds": [
+        "apply-mapping-transform"
+      ],
+      "exampleIds": [
+        "mapping-transform-sample"
+      ],
+      "howItWorks": "Declared mapping, not implicit guesswork."
+    },
+    {
+      "id": "raw-records",
+      "title": "Raw records",
+      "summary": "Raw retains the original payload beside envelope metadata.",
+      "problem": "Losing raw makes audits and remapping impossible.",
+      "why": "Memorix keeps evidence of what arrived.",
+      "mentalModel": "Envelope + raw body; choose views deliberately.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "related": [
+        "composition",
+        "object-content-category"
+      ],
+      "tags": [
+        "records"
+      ],
+      "guideIds": [
+        "choose-access-method",
+        "trace-source-to-memory",
+        "choose-object-content-category",
+        "apply-mapping-transform"
+      ],
+      "exampleIds": [
+        "memorix-record-envelope",
+        "raw-vs-composed"
+      ],
+      "howItWorks": "Envelope + raw body; choose views deliberately."
+    },
+    {
+      "id": "composition",
+      "title": "Same-subject composition",
+      "summary": "Multiple content instances can belong to one subject when composition is explicit.",
+      "problem": "Callers otherwise assume one row per subject.",
+      "why": "Subjects accumulate history and alternate content types.",
+      "mentalModel": "Subject → composed bag of content instances.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "prerequisites": [
+        "raw-records"
+      ],
+      "related": [
+        "people-union"
+      ],
+      "tags": [
+        "composition"
+      ],
+      "guideIds": [
+        "choose-access-method",
+        "compose-subject-ui"
+      ],
+      "exampleIds": [
+        "raw-vs-composed"
+      ],
+      "howItWorks": "Subject → composed bag of content instances."
+    },
+    {
+      "id": "relationship-definitions",
+      "title": "Relationship definitions",
+      "summary": "A relationship definition is metadata describing allowed links — not a stored edge on a record.",
+      "problem": "Confusing definitions with instances breaks traversal expectations.",
+      "why": "Definitions make forward/inverse traversal predictable.",
+      "mentalModel": "Definition first; references second.",
+      "audiences": [
+        "developers"
+      ],
+      "related": [
+        "relationship-references",
+        "traversal"
+      ],
+      "tags": [
+        "relationships"
+      ],
+      "guideIds": [
+        "define-traverse-relationship",
+        "inspect-relationship-reference"
+      ],
+      "exampleIds": [
+        "relationship-def-and-ref"
+      ],
+      "howItWorks": "Definition first; references second."
+    },
+    {
+      "id": "relationship-references",
+      "title": "Stored relationship references",
+      "summary": "Records store relationship references that point at targets under a definition.",
+      "problem": "Without stored refs, graphs cannot be rebuilt or verified.",
+      "why": "References are the durable facts; definitions are the schema.",
+      "mentalModel": "Record holds refs typed by definition id.",
+      "audiences": [
+        "developers"
+      ],
+      "prerequisites": [
+        "relationship-definitions"
+      ],
+      "related": [
+        "resolved-unresolved"
+      ],
+      "tags": [
+        "relationships"
+      ],
+      "guideIds": [
+        "inspect-relationship-reference"
+      ],
+      "exampleIds": [
+        "relationship-def-and-ref"
+      ],
+      "howItWorks": "Record holds refs typed by definition id."
+    },
+    {
+      "id": "traversal",
+      "title": "Forward and inverse traversal",
+      "summary": "Traversal follows definitions forward or inverse, optionally expanding targets.",
+      "problem": "Callers guess direction and miss inverse edges.",
+      "why": "Explicit direction matches authored relationship semantics.",
+      "mentalModel": "Pick definition → direction → expand or not.",
+      "audiences": [
+        "developers"
+      ],
+      "prerequisites": [
+        "relationship-references"
+      ],
+      "related": [
+        "resolved-unresolved"
+      ],
+      "tags": [
+        "relationships"
+      ],
+      "guideIds": [
+        "define-traverse-relationship"
+      ],
+      "exampleIds": [
+        "traversal-resolved-unresolved"
+      ],
+      "howItWorks": "Pick definition → direction → expand or not."
+    },
+    {
+      "id": "resolved-unresolved",
+      "title": "Resolved and unresolved relationships",
+      "summary": "Unresolved targets are retained and shown — not silently dropped.",
+      "problem": "Hiding unresolved links loses operational truth.",
+      "why": "Operators need to repair, wait, or escalate deliberately.",
+      "mentalModel": "Absence of a target is a first-class state.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "prerequisites": [
+        "traversal"
+      ],
+      "related": [
+        "relationship-references"
+      ],
+      "tags": [
+        "relationships"
+      ],
+      "guideIds": [
+        "diagnose-unresolved"
+      ],
+      "exampleIds": [
+        "traversal-resolved-unresolved"
+      ],
+      "howItWorks": "Absence of a target is a first-class state."
+    },
+    {
+      "id": "record-revisions",
+      "title": "Record revisions and stale-write conflicts",
+      "summary": "Writes carry an expected revision; stale writers cannot overwrite newer data.",
+      "problem": "Lost updates when concurrent writers race.",
+      "why": "Revision preconditions preserve newer data and force explicit recovery.",
+      "mentalModel": "Load → mutate → write with expected revision → reload on conflict. Not the same as Magit pack versions.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "related": [
+        "raw-records",
+        "pack-versioning"
+      ],
+      "tags": [
+        "concurrency"
+      ],
+      "guideIds": [
+        "first-revision-safe-write",
+        "reload-retry-conflict"
+      ],
+      "exampleIds": [
+        "memorix-record-envelope",
+        "revision-safe-write",
+        "revision-conflict-response"
+      ],
+      "howItWorks": "Load → mutate → write with expected revision → reload on conflict. Not the same as Magit pack versions."
+    },
+    {
+      "id": "analysis-objects",
+      "title": "Analysis objects",
+      "summary": "Analysis captures evaluated evidence distinct from operational decisions.",
+      "problem": "Mixing analysis with decisions hides how conclusions formed.",
+      "why": "Separating analysis keeps auditability and replay.",
+      "mentalModel": "Evidence → analysis → (later) decision.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "related": [
+        "decisions-content",
+        "intelligence-proposals"
+      ],
+      "tags": [
+        "analysis"
+      ],
+      "guideIds": [
+        "evidence-to-decision"
+      ],
+      "exampleIds": [
+        "analysis-decision-records"
+      ],
+      "howItWorks": "Evidence → analysis → (later) decision."
+    },
+    {
+      "id": "decisions-content",
+      "title": "Decisions",
+      "summary": "Decisions record chosen actions distinct from analysis content.",
+      "problem": "If decisions are only implied in chats, systems cannot act reliably.",
+      "why": "Durable decisions drive workflows and audits.",
+      "mentalModel": "Analysis informs; decision commits.",
+      "audiences": [
+        "developers",
+        "builders"
+      ],
+      "prerequisites": [
+        "analysis-objects"
+      ],
+      "related": [
+        "intelligence-proposals"
+      ],
+      "tags": [
+        "decisions"
+      ],
+      "guideIds": [
+        "evidence-to-decision"
+      ],
+      "exampleIds": [
+        "analysis-decision-records"
+      ],
+      "howItWorks": "Analysis informs; decision commits."
+    },
+    {
+      "id": "intelligence-proposals",
+      "title": "Intelligence proposals",
+      "summary": "Intelligence may propose metadata or actions but never auto-installs them.",
+      "problem": "Silent installation would violate reviewability.",
+      "why": "Humans remain the confirmation boundary for runtime-changing packs.",
+      "mentalModel": "Propose → stage version (optional) → review → explicit install or reject.",
+      "audiences": [
+        "builders",
+        "developers"
+      ],
+      "prerequisites": [
+        "explicit-metadata-installation"
+      ],
+      "invariants": [
+        "Proposals never auto-install",
+        "Stage saves a version only — not live"
+      ],
+      "related": [
+        "explicit-metadata-installation",
+        "pack-versioning"
+      ],
+      "tags": [
+        "intelligence"
+      ],
+      "guideIds": [
+        "review-intelligence-proposal",
+        "stage-proposal"
+      ],
+      "exampleIds": [
+        "intelligence-proposal-review"
+      ],
+      "howItWorks": "Propose → stage version (optional) → review → explicit install or reject."
+    }
+  ]
+}

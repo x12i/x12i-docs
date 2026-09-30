@@ -1,0 +1,40 @@
+{
+  "roles": [
+    {
+      "id": "developers",
+      "label": "Developers",
+      "tagline": "Embed Magit in a service",
+      "description": "Engineers wrapping @x12i/magit behind a product HTTP façade (as Memorix Service does)."
+    },
+    {
+      "id": "builders",
+      "label": "Builders",
+      "tagline": "Operate the catalog safely",
+      "description": "Platform operators provisioning typed stores, minting tokens, and promoting channels without exposing selectors to UIs."
+    }
+  ],
+  "families": [
+    {
+      "id": "magit-sdk",
+      "name": "Magit SDK",
+      "tagline": "Typed package catalog for platforms",
+      "description": "How Memorix embeds Magit as a server-only packaging SDK — publish once, install many, channels and release sets.",
+      "color": "#0d9488"
+    }
+  ],
+  "books": [
+    {
+      "id": "01-embed-as-sdk",
+      "familyId": "magit-sdk",
+      "audiences": ["developers", "builders"],
+      "status": "available",
+      "kicker": "MAGIT · SDK",
+      "title": "Embed Magit as an SDK",
+      "subtitle": "Memorix reference integration",
+      "blurb": "Why Memorix chose Magit, MagitPackService Mode A/B, channels and release sets, and hard rules so Studio never sees tokens or store selectors.",
+      "tags": ["magit", "sdk", "catalog", "memorix", "channels"],
+      "color": "#0d9488",
+      "dir": "01-embed-as-sdk"
+    }
+  ]
+}
