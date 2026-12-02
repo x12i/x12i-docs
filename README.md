@@ -28,6 +28,12 @@ Public usage samples live under the [`x12i-sdk`](https://github.com/x12i-sdk) or
 | [`@x12i/api-hub-text`](./packages/api-hub-text/) | Extract identifiers or terms from approved text |
 | [`@x12i/api-hub-upstream`](./packages/api-hub-upstream/) | Check whether a proxy capability is enabled |
 | [`@x12i/api-live-view`](./packages/api-live-view/) | Verify @x12i/api-live-view using the public usage sample |
+| [`@x12i/audit-client`](./packages/audit-client/) | Construct a typed audit read client |
+| [`@x12i/audit-contracts`](./packages/audit-contracts/) | Parse a safe audit fact draft |
+| [`@x12i/audit-mongo`](./packages/audit-mongo/) | Confirm the Mongo audit ledger factory export |
+| [`@x12i/audit-producer`](./packages/audit-producer/) | Register a producer manifest and build a commit intent |
+| [`@x12i/audit-service`](./packages/audit-service/) | Ingest a fact into an in-memory audit ledger |
+| [`@x12i/audit-testing`](./packages/audit-testing/) | Build an in-memory audit fixture |
 | [`@x12i/backups-agent`](./packages/backups-agent/) | Verify @x12i/backups-agent using the public usage sample |
 | [`@x12i/backups-client`](./packages/backups-client/) | Verify @x12i/backups-client using the public usage sample |
 | [`@x12i/backups-costs`](./packages/backups-costs/) | Verify @x12i/backups-costs using the public usage sample |
@@ -59,6 +65,7 @@ Public usage samples live under the [`x12i-sdk`](https://github.com/x12i-sdk) or
 | [`@x12i/docify-theme`](./packages/docify-theme/) | Verify @x12i/docify-theme using the public usage sample |
 | [`@x12i/docify-web`](./packages/docify-web/) | Verify @x12i/docify-web using the public usage sample |
 | [`@x12i/doctor-x`](./packages/doctor-x/) | Verify @x12i/doctor-x using the public usage sample |
+| [`@x12i/email-service`](./packages/email-service/) | Connect a mailbox helper without production credentials |
 | [`@x12i/hook-extract`](./packages/hook-extract/) | Verify @x12i/hook-extract using the public usage sample |
 | [`@x12i/hybrid-database`](./packages/hybrid-database/) | Verify @x12i/hybrid-database using the public usage sample |
 | [`@x12i/hybrid-docstore`](./packages/hybrid-docstore/) | Verify @x12i/hybrid-docstore using the public usage sample |
@@ -116,8 +123,13 @@ Public usage samples live under the [`x12i-sdk`](https://github.com/x12i-sdk) or
 | [`@x12i/record-viewer`](./packages/record-viewer/) | Verify @x12i/record-viewer using the public usage sample |
 | [`@x12i/sdk`](./packages/sdk/) | Find a package and build a Made Easy guide |
 | [`@x12i/sdk-service`](./packages/sdk-service/) | Read the public x12i package catalog |
+| [`@x12i/signer`](./packages/signer/) | Hash a packet and verify an evidence chain |
+| [`@x12i/signer-pdf`](./packages/signer-pdf/) | Stamp and inspect a local PDF signature appearance |
 | [`@x12i/ssh`](./packages/ssh/) | Verify @x12i/ssh using the public usage sample |
 | [`@x12i/step-execution`](./packages/step-execution/) | Verify @x12i/step-execution using the public usage sample |
+| [`@x12i/streamix-core`](./packages/streamix-core/) | Classify activity direction for a scope |
+| [`@x12i/streamix-services`](./packages/streamix-services/) | Load Streamix project config and demo seed helpers |
+| [`@x12i/streamixview`](./packages/streamixview/) | Render a synthetic activity list without a service connection |
 | [`@x12i/ui-toolkit`](./packages/ui-toolkit/) | Verify @x12i/ui-toolkit using the public usage sample |
 | [`@x12i/xml-api-helper`](./packages/xml-api-helper/) | Verify @x12i/xml-api-helper using the public usage sample |
 | [`@x12i/xtivix`](./packages/xtivix/) | Verify @x12i/xtivix using the public usage sample |

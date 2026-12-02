@@ -1,0 +1,16 @@
+title Connect a mailbox helper without production credentials
+subtitle Who does what, in the lane of whoever does it.
+dir right
+
+group lane-developer Developer - human
+group lane-assistant AI agent - AI agent
+
+s-1 1. Run the package quickstart (box) in lane-assistant ~ AI agent. Import providerPresets from @x12i/email-service/mailbox and list the supported provider keys without opening a live mailbox. Effect: Writes local files.
+touch-1-1 Approved fixture or disposable working dire… (cylinder) ~ Touched by step 1.
+s-2 2. Review the recorded result (rounded) in lane-developer ~ Developer (human).
+
+s-1 -> s-2 hands to Developer
+s-1 --> touch-1-1
+
+step 1. Run the package quickstart: Import providerPresets from ＠x12i/email-service/mailbox and list the supported provider keys without opening a live mai… | s-1 touch-1-1
+step 2. Review the recorded result: Developer does this step. | s-2

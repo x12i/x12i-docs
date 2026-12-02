@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "job": "Classify activity direction for a scope",
+  "decision": {
+    "question": "Does the observed result meet the check for this integration?",
+    "owner": "developer"
+  },
+  "parties": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "kind": "human"
+    },
+    {
+      "id": "assistant",
+      "name": "AI agent",
+      "kind": "agent"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "package",
+      "label": "Package and approved fixture",
+      "suppliedBy": "developer",
+      "example": "@x12i/streamix-core"
+    }
+  ],
+  "stages": [
+    {
+      "id": "check",
+      "label": "Run the package quickstart",
+      "party": "assistant",
+      "description": "Import directionOf and databaseName from @x12i/streamix-core. Compute direction for a synthetic activity and a database name for an org scope.",
+      "effect": "local-write",
+      "touches": [
+        "Approved fixture or disposable working directory"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Review the recorded result",
+      "party": "developer",
+      "reason": "Decides whether the example meets the needs of the intended integration."
+    }
+  ],
+  "authority": {
+    "reads": [
+      "Package exports, published quickstart and approved fixture"
+    ],
+    "changes": [
+      "Files in the disposable working directory used for this check"
+    ],
+    "mustNot": [
+      "Use production credentials, change production systems, or send private inputs to a provider"
+    ],
+    "ifUnlisted": "If direction is null, confirm the activity includes actor.id and the personal scope includes senderId.",
+    "ifUnlistedAsk": "developer"
+  },
+  "checks": [
+    {
+      "id": "quickstart-result",
+      "stage": "check",
+      "observable": "Command output or fixture result",
+      "passCondition": "directionOf returns outgoing when the actor matches the personal sender. databaseName includes the org id.",
+      "evidenceSource": "Capture output with secrets removed.",
+      "establishedBy": "artifact"
+    }
+  ],
+  "stop": {
+    "who": "developer",
+    "how": "Stop the local command and keep the diagnostic output."
+  }
+}
