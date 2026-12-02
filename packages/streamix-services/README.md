@@ -9,12 +9,13 @@ Install with `npm install @x12i/streamix-services`.
 ```js
 import { demoActivities, StreamixService } from '@x12i/streamix-services';
 
-console.log(Array.isArray(demoActivities), typeof StreamixService);
+const demo = demoActivities('activity', 'user_1');
+console.log(Array.isArray(demo.activities), typeof StreamixService);
 ```
 
-Import demoActivities and StreamixService from @x12i/streamix-services without connecting to MongoDB.
+Import demoActivities and StreamixService from @x12i/streamix-services. Call demoActivities for the activity preset without connecting to MongoDB.
 
-demoActivities is an array and StreamixService is a constructor or class function.
+demoActivities returns an object with a non-empty activities array and StreamixService is a constructor or class function.
 
 ## Recovery
 

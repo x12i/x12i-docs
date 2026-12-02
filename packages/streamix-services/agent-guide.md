@@ -8,7 +8,7 @@ You are an AI agent. This guide is everything you are given. You do not need any
 
 ## What you do
 
-1. **Run the package quickstart.** Import demoActivities and StreamixService from @x12i/streamix-services without connecting to MongoDB. _Writes local files._ You touch: Approved fixture or disposable working directory.
+1. **Run the package quickstart.** Import demoActivities and StreamixService from @x12i/streamix-services. Call demoActivities for the activity preset without connecting to MongoDB. _Writes local files._ You touch: Approved fixture or disposable working directory.
 
 ## What you may read
 
@@ -34,6 +34,6 @@ Developer can stop you at any time: Stop the local command and keep the diagnost
 
 ## What you hand back
 
-Report every check below exactly once, with `pass`, `fail`, `missing` or `contradictory`, what you observed and the evidence a person can open. If a check cannot be established, say `missing`: never guess. Say what you did, what you decided, what you assumed and where you deviated. Your return must say it worked from revision `sha256:1a1c5049076097014649de28328718fc49078becde3babe76dde03c311cb5ebf`.
+Report every check below exactly once, with `pass`, `fail`, `missing` or `contradictory`, what you observed and the evidence a person can open. If a check cannot be established, say `missing`: never guess. Say what you did, what you decided, what you assumed and where you deviated. Your return must say it worked from revision `sha256:3b5b529ba6ba7994c32f7041cdc1b46c8cfcb7dfc719a46c851da79d21a4144a`.
 
-- **quickstart-result** — passes when demoActivities is an array and StreamixService is a constructor or class function. Evidence: Capture output with secrets removed.. Cite the artifact.
+- **quickstart-result** — passes when demoActivities returns an object with a non-empty activities array and StreamixService is a constructor or class function. Evidence: Capture output with secrets removed.. Cite the artifact.

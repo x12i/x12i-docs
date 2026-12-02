@@ -4,7 +4,7 @@
 
 ## The journey
 
-1. AI agent (AI agent): Run the package quickstart — Import demoActivities and StreamixService from @x12i/streamix-services without connecting to MongoDB. Writes local files. It touches: Approved fixture or disposable working directory. Then it passes to Developer.
+1. AI agent (AI agent): Run the package quickstart — Import demoActivities and StreamixService from @x12i/streamix-services. Call demoActivities for the activity preset without connecting to MongoDB. Writes local files. It touches: Approved fixture or disposable working directory. Then it passes to Developer.
 2. Developer (human): Review the recorded result.
 
 ## Your moments
@@ -37,4 +37,4 @@ _Nothing._
 
 | Check | Passes when | Established by | What you can check yourself |
 | --- | --- | --- | --- |
-| quickstart-result | demoActivities is an array and StreamixService is a constructor or class function. | You can open the artifact | — |
+| quickstart-result | demoActivities returns an object with a non-empty activities array and StreamixService is a constructor or class function. | You can open the artifact | — |

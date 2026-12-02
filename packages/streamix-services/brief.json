@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "revision": "sha256:1a1c5049076097014649de28328718fc49078becde3babe76dde03c311cb5ebf",
+  "revision": "sha256:3b5b529ba6ba7994c32f7041cdc1b46c8cfcb7dfc719a46c851da79d21a4144a",
   "job": "Load Streamix project config and demo seed helpers",
   "decision": {
     "question": "Does the observed result meet the check for this integration?",
@@ -31,7 +31,7 @@
       "id": "check",
       "label": "Run the package quickstart",
       "party": "assistant",
-      "description": "Import demoActivities and StreamixService from @x12i/streamix-services without connecting to MongoDB.",
+      "description": "Import demoActivities and StreamixService from @x12i/streamix-services. Call demoActivities for the activity preset without connecting to MongoDB.",
       "effect": "local-write",
       "touches": [
         "Approved fixture or disposable working directory"
@@ -62,7 +62,7 @@
       "id": "quickstart-result",
       "stage": "check",
       "observable": "Command output or fixture result",
-      "passCondition": "demoActivities is an array and StreamixService is a constructor or class function.",
+      "passCondition": "demoActivities returns an object with a non-empty activities array and StreamixService is a constructor or class function.",
       "evidenceSource": "Capture output with secrets removed.",
       "establishedBy": "artifact"
     }

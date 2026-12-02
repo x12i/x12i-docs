@@ -30,7 +30,7 @@
       "id": "check",
       "label": "Run the package quickstart",
       "party": "assistant",
-      "description": "Import demoActivities and StreamixService from @x12i/streamix-services without connecting to MongoDB.",
+      "description": "Import demoActivities and StreamixService from @x12i/streamix-services. Call demoActivities for the activity preset without connecting to MongoDB.",
       "effect": "local-write",
       "touches": [
         "Approved fixture or disposable working directory"
@@ -61,7 +61,7 @@
       "id": "quickstart-result",
       "stage": "check",
       "observable": "Command output or fixture result",
-      "passCondition": "demoActivities is an array and StreamixService is a constructor or class function.",
+      "passCondition": "demoActivities returns an object with a non-empty activities array and StreamixService is a constructor or class function.",
       "evidenceSource": "Capture output with secrets removed.",
       "establishedBy": "artifact"
     }
