@@ -1,0 +1,16 @@
+title Check the REST gateway and discover available operations
+subtitle Who does what, in the lane of whoever does it.
+dir right
+
+group lane-developer Developer - human
+group lane-assistant AI agent - AI agent
+
+s-1 1. Run the package quickstart (box) in lane-assistant ~ AI agent. Request GET /healthz followed by GET /openapi.json on the configured gateway. Choose a listed operation and test it with a harmless fixture. Effect: Writes local files.
+touch-1-1 Approved fixture or disposable working dire… (cylinder) ~ Touched by step 1.
+s-2 2. Review the recorded result (rounded) in lane-developer ~ Developer (human).
+
+s-1 -> s-2 hands to Developer
+s-1 --> touch-1-1
+
+step 1. Run the package quickstart: Request GET /healthz followed by GET /openapi.json on the configured gateway. Choose a listed operation and test it wit… | s-1 touch-1-1
+step 2. Review the recorded result: Developer does this step. | s-2

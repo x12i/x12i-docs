@@ -1,0 +1,142 @@
+# What a harness can hold of what the brief promises. Compile it:  made-easy compile guides/made-easy --phase runtime --out <project>
+# A rule narrows what the AI agent can do in a harness that applies it; command patterns match prefixes, so none of them seals.
+# Anything no rule covers (for example "never describe a draft build as a release") stays stated to the AI agent and is listed as such.
+schemaVersion: "1.0"
+rules:
+  # ---- setup ----
+  - id: setup-read-registry
+    phase: setup
+    effect: allow
+    tool: WebFetch
+    pattern: "domain:registry.npmjs.org"
+    covers: { section: reads, entry: 0 }
+  - id: setup-npm-view
+    phase: setup
+    effect: allow
+    tool: Bash
+    pattern: "npm view *"
+    covers: { section: reads, entry: 0 }
+  - id: setup-write-workdir
+    phase: setup
+    effect: allow
+    tool: Write
+    pattern: "./.made-easy-work/**"
+    covers: { section: changes, entry: 0 }
+    note: The temporary directory is a work directory the harness is started in; it is removed afterwards.
+  - id: setup-edit-workdir
+    phase: setup
+    effect: allow
+    tool: Edit
+    pattern: "./.made-easy-work/**"
+    covers: { section: changes, entry: 0 }
+  - id: setup-no-global-copy
+    phase: setup
+    effect: deny
+    tool: Bash
+    pattern: "npm install -g *"
+    covers: { section: mustNot, entry: 0 }
+    note: A global copy can answer in place of the approved release. This narrows; it cannot tell the approved version from another one in a plain "npm install".
+  - id: setup-no-latest
+    phase: setup
+    effect: deny
+    tool: Bash
+    pattern: "npm install *@latest*"
+    covers: { section: mustNot, entry: 0 }
+  - id: setup-keep-expected-output
+    phase: setup
+    effect: deny
+    tool: Edit
+    pattern: "./**/fixtures/**"
+    covers: { section: mustNot, entry: 1 }
+  - id: setup-keep-brief
+    phase: setup
+    effect: deny
+    tool: Edit
+    pattern: "./brief.yaml"
+    covers: { section: mustNot, entry: 2 }
+  - id: setup-keep-enforce
+    phase: setup
+    effect: deny
+    tool: Edit
+    pattern: "./enforce.yaml"
+    covers: { section: mustNot, entry: 2 }
+  # ---- runtime ----
+  - id: runtime-read-registry
+    phase: runtime
+    effect: allow
+    tool: WebFetch
+    pattern: "domain:registry.npmjs.org"
+    covers: { section: reads, entry: 0 }
+  - id: runtime-read-bundle
+    phase: runtime
+    effect: allow
+    tool: Read
+    pattern: "./**"
+    covers: { section: reads, entry: 0 }
+  - id: runtime-write-output
+    phase: runtime
+    effect: allow
+    tool: Write
+    pattern: "./out/**"
+    covers: { section: changes, entry: 0 }
+  - id: runtime-edit-output
+    phase: runtime
+    effect: allow
+    tool: Edit
+    pattern: "./out/**"
+    covers: { section: changes, entry: 0 }
+  - id: runtime-keep-guide-yaml
+    phase: runtime
+    effect: deny
+    tool: Edit
+    pattern: "./*.yaml"
+    covers: { section: mustNot, entry: 0 }
+  - id: runtime-keep-human-books
+    phase: runtime
+    effect: deny
+    tool: Edit
+    pattern: "./builder/**"
+    covers: { section: mustNot, entry: 0 }
+  - id: runtime-keep-user-book
+    phase: runtime
+    effect: deny
+    tool: Edit
+    pattern: "./user/**"
+    covers: { section: mustNot, entry: 0 }
+  - id: runtime-keep-agent-books
+    phase: runtime
+    effect: deny
+    tool: Edit
+    pattern: "./runtime/**"
+    covers: { section: mustNot, entry: 0 }
+  - id: runtime-keep-setup-book
+    phase: runtime
+    effect: deny
+    tool: Edit
+    pattern: "./setup/**"
+    covers: { section: mustNot, entry: 0 }
+  - id: runtime-no-global-copy
+    phase: runtime
+    effect: deny
+    tool: Bash
+    pattern: "npm install -g *"
+    covers: { section: mustNot, entry: 1 }
+  - id: runtime-no-npx
+    phase: runtime
+    effect: deny
+    tool: Bash
+    pattern: "npx *"
+    covers: { section: mustNot, entry: 1 }
+    note: npx can fetch a copy other than the approved one.
+  - id: runtime-no-recursive-delete
+    phase: runtime
+    effect: deny
+    tool: Bash
+    pattern: "rm -rf *"
+    covers: { section: mustNot, entry: 3 }
+  - id: runtime-no-overwrite
+    phase: runtime
+    effect: deny
+    tool: Bash
+    pattern: "* --overwrite*"
+    covers: { section: mustNot, entry: 3 }

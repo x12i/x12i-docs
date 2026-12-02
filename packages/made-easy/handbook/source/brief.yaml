@@ -1,0 +1,179 @@
+schemaVersion: "1.0"
+parties:
+  - id: dependency-owner
+    name: Dependency Owner
+    kind: human
+    role: builder
+    responsibility: Sets the process up. Confirms which Made Easy release and registry integrity are approved, decides what the AI agents may do and accepts what will run.
+  - id: documentation-owner
+    name: Documentation Owner
+    kind: human
+    role: user
+    responsibility: Reads the outcome of each release build, judges whether the guide says the right thing and decides what to do with it. Nobody asks them to do anything while a build runs.
+  - id: setup-agent
+    name: Setup AI agent
+    kind: agent
+    phases: [ setup ]
+    responsibility: Proves the build with one dry run on the exact approved release. Never accepts anything and never changes what the runtime AI agent may do.
+  - id: runtime-agent
+    name: Runtime AI agent
+    kind: agent
+    phases: [ runtime ]
+    responsibility: Installs the approved release into a clean directory, validates and builds the guides in release mode, and reports the manifest facts and every diagnostic. Never edits the guide and never decides whether it is published.
+phases:
+  setup:
+    outcome: A release build that has run once on the exact approved Made Easy release, ready to be handed over.
+    inputs:
+      - id: version
+        label: Approved Made Easy version
+        placeholder: <exact version>
+        example: 0.2.0
+        required: true
+        suppliedBy: dependency-owner
+      - id: integrity
+        label: Approved integrity
+        placeholder: <sha512-... integrity>
+        example: "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA=="
+        required: true
+        suppliedBy: dependency-owner
+    authority:
+      reads:
+        - The dependency approval record and the public npm registry.
+      changes:
+        - A temporary directory that is removed afterwards. Never a guide.
+      decides:
+        - Where the temporary directory is created, as long as it is empty and has no global or hoisted copy of the package.
+        - How to word the outcome and the gaps, within what the evidence shows.
+      mustNot:
+        - Install any release other than the approved one, or accept an integrity that differs from the approved one.
+        - Edit the example's expected output to match what was printed.
+        - Change what the runtime AI agent may do.
+      ifUnlisted: Stop and ask the Dependency Owner before doing anything this brief does not list.
+      ifUnlistedAsk: dependency-owner
+    limits:
+      - Use an empty directory; no global or hoisted copy of the package.
+      - Install scripts stay disabled and the registry is https://registry.npmjs.org/.
+    pauseRules:
+      - id: stop-on-wrong-copy
+        stage: dry-run
+        trigger: The installed Made Easy version or integrity differs from the approved pin.
+        owner: dependency-owner
+        ask: Is the installed version the one that was approved, or has the approval record changed?
+        ifNoAnswer: Keep waiting and report the outcome as not proven. Do not report the build ready.
+        mayContinue: Running the scaffold check, so what it prints can be reported as unproven.
+        resumeWhen: The exact pin is installed into an empty directory.
+    humanStop:
+      how: The Dependency Owner tells the Setup AI agent to stop in the same conversation, or cancels the run in the tool that started it.
+      agentOnStop: Stop at the next safe point, delete the temporary directory and report which step was reached.
+      owner: dependency-owner
+    acceptanceChecks:
+      - check-ready
+    reportBack:
+      - id: outcome
+        label: Outcome
+        description: Ready, or the reason the build is not proven, with the evidence for the acceptance check.
+      - id: installed
+        label: Installed copy
+        description: The installed version and integrity read back from the lockfile.
+      - id: gaps
+        label: Gaps
+        description: Anything that could not be established, stated as a gap rather than guessed.
+    agentGuide:
+      entries:
+        - id: scope
+          digest: sha256:7cff9adeb34f4ec799b15a9d44a7b62ffd890f1ab904a75e1469a451c22bff7b
+        - id: interface
+          digest: sha256:95c5db1ad6d46d02e28dd5df9c916b03e757125280cfd9599903ff61b5c5c975
+        - id: example
+          digest: sha256:990aee4da12f537325bfe19592e58d7fc7c7a492fc00da579e8d9ebada0b49c6
+        - id: recovery
+          digest: sha256:e63aa6c9647aec21ea7dc2d727c68bdaef18fcf54120e9baf790bd11ca302ee8
+  runtime:
+    outcome: A release-mode build of the guides by the approved Made Easy release, with the manifest facts and every diagnostic reported, or a stated reason it is not proven.
+    inputs:
+      - id: bundle
+        label: Guide bundle
+        placeholder: <path to the guide folder>
+        example: ./my-guide
+        required: true
+        suppliedBy: documentation-owner
+      - id: version
+        label: Approved Made Easy version
+        placeholder: <exact version>
+        example: 0.2.0
+        required: true
+        suppliedBy: dependency-owner
+      - id: integrity
+        label: Approved integrity
+        placeholder: <sha512-... integrity>
+        example: "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA=="
+        required: true
+        suppliedBy: dependency-owner
+    authority:
+      reads:
+        - The guide bundle and the public npm registry.
+      changes:
+        - A temporary directory and a new output directory. Never the guide source.
+      decides:
+        - Where the temporary and output directories are created, as long as the output directory is new and empty.
+        - How to word the report and the gaps, within what the manifest and the diagnostics show.
+      mustNot:
+        - Edit the guide to make a diagnostic disappear.
+        - Build a release with any copy of Made Easy other than the approved one.
+        - Describe a draft build as a release.
+        - Overwrite or delete an output directory that already exists.
+      ifUnlisted: Stop and tell the Dependency Owner before doing anything this brief does not list.
+      ifUnlistedAsk: dependency-owner
+    limits:
+      - Build into a new, empty output directory; never overwrite a previous release.
+      - Use release mode and a public audience for the final build.
+    pauseRules:
+      - id: stop-on-wrong-copy
+        stage: install
+        trigger: The installed Made Easy version or integrity differs from the approved pin.
+        owner: dependency-owner
+        ask: Is the installed version the one that was approved, or has the approval record changed?
+        ifNoAnswer: Keep waiting and report the outcome as not proven. Do not build a release.
+        mayContinue: Validating the bundle, so its diagnostics can be reported as unproven.
+        resumeWhen: The exact pin is installed into an empty directory.
+    humanStop:
+      how: The Dependency Owner cancels the run in the tool that started it.
+      agentOnStop: Stop at the next safe point, delete the temporary directory and report which stage was reached.
+      owner: dependency-owner
+    acceptanceChecks:
+      - check-pin
+      - check-release-build
+    reportBack:
+      - id: manifest
+        label: Manifest facts
+        description: The mode, visibility and completeness from manifest.json.
+      - id: diagnostics
+        label: Diagnostics
+        description: Every error and warning with its file and line, exactly as reported.
+      - id: installed
+        label: Installed copy
+        description: The installed version and integrity read back from the lockfile.
+      - id: gaps
+        label: Gaps
+        description: Anything that could not be established, stated as a gap rather than guessed.
+    agentGuide:
+      entries:
+        - id: scope
+          digest: sha256:7cff9adeb34f4ec799b15a9d44a7b62ffd890f1ab904a75e1469a451c22bff7b
+        - id: interface
+          digest: sha256:8df958d70c697d22aa06eeeb89c717356cbc2cf122f90aea298721de481fe213
+        - id: example
+          digest: sha256:67e8bbece1612da28ea84499801f58f92d184b5a2095a9fbb5c09e9cfe5b4b0a
+        - id: recovery
+          digest: sha256:945d138d69e1be1e28675b1d40df629c22162d10d061dc3c6de1db0559fa809a
+goLive:
+  owner: dependency-owner
+  onCall: dependency-owner
+  trigger: A change to a guide's source files in its repository.
+  resultsAt: The checks of the change, as a comment titled "Made Easy release build" that holds the report.
+  provenBy:
+    - check-ready
+  accepted:
+    by: dependency-owner
+    at: 2026-11-08T09:00:00.000Z
+    digest: sha256:cd0e54ec789abe7add91294fa07d0d4caae295438305115d3817ec3334d070c9

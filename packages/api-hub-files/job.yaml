@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "job": "Decode an input and choose its storage lifetime",
+  "decision": {
+    "question": "Does the observed result meet the check for this integration?",
+    "owner": "developer"
+  },
+  "parties": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "kind": "human"
+    },
+    {
+      "id": "assistant",
+      "name": "AI agent",
+      "kind": "agent"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "package",
+      "label": "Package and approved fixture",
+      "suppliedBy": "developer",
+      "example": "@x12i/api-hub-files"
+    }
+  ],
+  "stages": [
+    {
+      "id": "check",
+      "label": "Run the package quickstart",
+      "party": "assistant",
+      "description": "Pass the Base64 string aGk= to decodeBase64 and decode the returned bytes as UTF-8.",
+      "effect": "local-write",
+      "touches": [
+        "Approved fixture or disposable working directory"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Review the recorded result",
+      "party": "developer",
+      "reason": "Decides whether the example meets the needs of the intended integration."
+    }
+  ],
+  "authority": {
+    "reads": [
+      "Package exports, published quickstart and approved fixture"
+    ],
+    "changes": [
+      "Files in the disposable working directory used for this check"
+    ],
+    "mustNot": [
+      "Use production credentials, change production systems, or send private inputs to a provider"
+    ],
+    "ifUnlisted": "Confirm the declared encoding and size. Configure durable storage when objects must survive a process restart.",
+    "ifUnlistedAsk": "developer"
+  },
+  "checks": [
+    {
+      "id": "quickstart-result",
+      "stage": "check",
+      "observable": "Command output or fixture result",
+      "passCondition": "The decoded content is hi. A fixture that exceeds the byte limit is rejected.",
+      "evidenceSource": "Capture output with secrets removed.",
+      "establishedBy": "artifact"
+    }
+  ],
+  "stop": {
+    "who": "developer",
+    "how": "Stop the local command and keep the diagnostic output."
+  }
+}

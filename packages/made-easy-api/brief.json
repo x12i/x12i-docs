@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "1.0",
+  "revision": "sha256:20fc123c3e81eca3805916c705f1b0115f423d6d7464dbdf43e949bb0ed6c3d6",
+  "job": "Expose the Made Easy service over HTTP",
+  "decision": {
+    "question": "Does the observed result meet the check for this integration?",
+    "owner": "developer"
+  },
+  "parties": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "kind": "human"
+    },
+    {
+      "id": "assistant",
+      "name": "AI agent",
+      "kind": "agent"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "package",
+      "label": "Package and approved fixture",
+      "suppliedBy": "developer",
+      "example": "@x12i/made-easy-api"
+    }
+  ],
+  "stages": [
+    {
+      "id": "check",
+      "label": "Run the package quickstart",
+      "party": "assistant",
+      "description": "Start the documented local fixture with a scoped test token and fetch its OpenAPI document. Follow the spec for one read request.",
+      "effect": "local-write",
+      "touches": [
+        "Approved fixture or disposable working directory"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Review the recorded result",
+      "party": "developer",
+      "reason": "Decides whether the example meets the needs of the intended integration."
+    }
+  ],
+  "authority": {
+    "reads": [
+      "Package exports, published quickstart and approved fixture"
+    ],
+    "changes": [
+      "Files in the disposable working directory used for this check"
+    ],
+    "mustNot": [
+      "Use production credentials, change production systems, or send private inputs to a provider"
+    ],
+    "ifUnlisted": "Check the service initialization, HTTP status and authorization scope and record the structured error.",
+    "ifUnlistedAsk": "developer"
+  },
+  "checks": [
+    {
+      "id": "quickstart-result",
+      "stage": "check",
+      "observable": "Command output or fixture result",
+      "passCondition": "The OpenAPI document loads and the configured token can carry out its approved read.",
+      "evidenceSource": "Capture output with secrets removed.",
+      "establishedBy": "artifact"
+    }
+  ],
+  "stop": {
+    "who": "developer",
+    "how": "Stop the local command and keep the diagnostic output."
+  },
+  "returnSchema": {
+    "title": "Expose the Made Easy service over HTTP — return",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "briefRevision": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "usable",
+          "partial",
+          "invalid"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "check": {
+              "type": "string",
+              "enum": [
+                "quickstart-result"
+              ]
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "missing",
+                "contradictory"
+              ]
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "check",
+            "outcome",
+            "observation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "completedActions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "selfReported": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "decisionsTaken": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "assumptions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "deviations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "what": {
+              "type": "string",
+              "minLength": 1
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "what"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "gaps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "nextSteps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "recovery": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "briefRevision",
+      "verdict",
+      "summary",
+      "checks",
+      "completedActions",
+      "decisionsTaken",
+      "assumptions",
+      "deviations"
+    ],
+    "additionalProperties": false
+  }
+}

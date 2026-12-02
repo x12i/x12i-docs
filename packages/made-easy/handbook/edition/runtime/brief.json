@@ -1,0 +1,427 @@
+{
+  "schemaVersion": "1.0",
+  "guideId": "made-easy",
+  "jobId": "made-easy-publish-guide",
+  "title": "Made Easy",
+  "revision": "sha256:a8559ee58ab4c48b61b9a6ac49248b21a284b91dc8ac0baf1a38cce7035c7a74",
+  "referenceRevision": "sha256:3a82bc6828f279aad29a3a02ba8717abc1820dc657b4e3f8342f5bee63af0353",
+  "outcome": "A release-mode build of the guides by the approved Made Easy release, with the manifest facts and every diagnostic reported, or a stated reason it is not proven.",
+  "parties": [
+    {
+      "id": "dependency-owner",
+      "name": "Dependency Owner",
+      "kind": "human",
+      "responsibility": "Sets the process up. Confirms which Made Easy release and registry integrity are approved, decides what the AI agents may do and accepts what will run."
+    },
+    {
+      "id": "documentation-owner",
+      "name": "Documentation Owner",
+      "kind": "human",
+      "responsibility": "Reads the outcome of each release build, judges whether the guide says the right thing and decides what to do with it. Nobody asks them to do anything while a build runs."
+    },
+    {
+      "id": "runtime-agent",
+      "name": "Runtime AI agent",
+      "kind": "agent",
+      "responsibility": "Installs the approved release into a clean directory, validates and builds the guides in release mode, and reports the manifest facts and every diagnostic. Never edits the guide and never decides whether it is published."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "bundle",
+      "label": "Guide bundle",
+      "required": true,
+      "placeholder": "<path to the guide folder>",
+      "example": "./my-guide",
+      "suppliedBy": "Documentation Owner"
+    },
+    {
+      "id": "version",
+      "label": "Approved Made Easy version",
+      "required": true,
+      "placeholder": "<exact version>",
+      "example": "0.2.0",
+      "suppliedBy": "Dependency Owner"
+    },
+    {
+      "id": "integrity",
+      "label": "Approved integrity",
+      "required": true,
+      "placeholder": "<sha512-... integrity>",
+      "example": "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA==",
+      "suppliedBy": "Dependency Owner"
+    }
+  ],
+  "authority": {
+    "reads": [
+      "The guide bundle and the public npm registry."
+    ],
+    "changes": [
+      "A temporary directory and a new output directory. Never the guide source."
+    ],
+    "decides": [
+      "Where the temporary and output directories are created, as long as the output directory is new and empty.",
+      "How to word the report and the gaps, within what the manifest and the diagnostics show."
+    ],
+    "mustAsk": [],
+    "mustNot": [
+      "Edit the guide to make a diagnostic disappear.",
+      "Build a release with any copy of Made Easy other than the approved one.",
+      "Describe a draft build as a release.",
+      "Overwrite or delete an output directory that already exists."
+    ],
+    "ifUnlisted": "Stop and tell the Dependency Owner before doing anything this brief does not list."
+  },
+  "limits": [
+    "Build into a new, empty output directory; never overwrite a previous release.",
+    "Use release mode and a public audience for the final build."
+  ],
+  "pauseRules": [
+    {
+      "id": "stop-on-wrong-copy",
+      "trigger": "The installed Made Easy version or integrity differs from the approved pin.",
+      "owner": "Dependency Owner",
+      "mayContinue": "Validating the bundle, so its diagnostics can be reported as unproven.",
+      "resumeWhen": "The exact pin is installed into an empty directory.",
+      "stage": "install",
+      "ask": "Is the installed version the one that was approved, or has the approval record changed?",
+      "ifNoAnswer": "Keep waiting and report the outcome as not proven. Do not build a release."
+    }
+  ],
+  "humanStop": {
+    "how": "The Dependency Owner cancels the run in the tool that started it.",
+    "agentOnStop": "Stop at the next safe point, delete the temporary directory and report which stage was reached.",
+    "owner": "Dependency Owner"
+  },
+  "acceptanceChecks": [
+    {
+      "id": "check-pin",
+      "observable": "The installed @x12i/made-easy version and registry integrity read back from the lockfile.",
+      "evidenceSource": "package-lock.json in the clean directory the build ran in.",
+      "passCondition": "Both the version and the integrity equal the approved pin.",
+      "onMissing": "Report the installed copy as unknown and stop under stop-on-wrong-copy.",
+      "onContradictory": "Report both values and stop under stop-on-wrong-copy.",
+      "establishedBy": "artifact"
+    },
+    {
+      "id": "check-release-build",
+      "observable": "The mode, visibility and complete fields in manifest.json of the build output.",
+      "evidenceSource": "manifest.json in the output directory of the build.",
+      "passCondition": "The mode is release, the visibility is public and complete is true.",
+      "onMissing": "Report that no manifest was produced and treat the build as failed.",
+      "onContradictory": "Report the manifest values and stop; do not infer a release from the file list.",
+      "establishedBy": "agent"
+    }
+  ],
+  "reportBack": [
+    {
+      "id": "manifest",
+      "label": "Manifest facts",
+      "description": "The mode, visibility and completeness from manifest.json."
+    },
+    {
+      "id": "diagnostics",
+      "label": "Diagnostics",
+      "description": "Every error and warning with its file and line, exactly as reported."
+    },
+    {
+      "id": "installed",
+      "label": "Installed copy",
+      "description": "The installed version and integrity read back from the lockfile."
+    },
+    {
+      "id": "gaps",
+      "label": "Gaps",
+      "description": "Anything that could not be established, stated as a gap rather than guessed."
+    }
+  ],
+  "accountable": true,
+  "returnSchema": {
+    "title": "made-easy-publish-guide return",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "briefRevision": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "usable",
+          "partial",
+          "invalid"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "check": {
+              "type": "string",
+              "enum": [
+                "check-pin",
+                "check-release-build"
+              ]
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "missing",
+                "contradictory"
+              ]
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "check",
+            "outcome",
+            "observation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "completedActions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "selfReported": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "decisionsTaken": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "assumptions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "deviations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "what": {
+              "type": "string",
+              "minLength": 1
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "what"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "gaps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "nextSteps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "recovery": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reportBack": {
+        "type": "object",
+        "properties": {
+          "manifest": {
+            "type": "string",
+            "minLength": 1
+          },
+          "diagnostics": {
+            "type": "string",
+            "minLength": 1
+          },
+          "installed": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gaps": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "manifest",
+          "diagnostics",
+          "installed",
+          "gaps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "briefRevision",
+      "verdict",
+      "summary",
+      "checks",
+      "completedActions",
+      "decisionsTaken",
+      "assumptions",
+      "deviations",
+      "reportBack"
+    ],
+    "additionalProperties": false
+  },
+  "agentGuide": {
+    "revision": "sha256:3a82bc6828f279aad29a3a02ba8717abc1820dc657b4e3f8342f5bee63af0353",
+    "entries": [
+      {
+        "id": "scope",
+        "title": "Scope and profile",
+        "path": "runtime/01-scope.md",
+        "digest": "sha256:7cff9adeb34f4ec799b15a9d44a7b62ffd890f1ab904a75e1469a451c22bff7b"
+      },
+      {
+        "id": "interface",
+        "title": "Interface",
+        "path": "runtime/03-interface.md",
+        "digest": "sha256:8df958d70c697d22aa06eeeb89c717356cbc2cf122f90aea298721de481fe213"
+      },
+      {
+        "id": "example",
+        "title": "Runnable example",
+        "path": "runtime/04-example.md",
+        "digest": "sha256:67e8bbece1612da28ea84499801f58f92d184b5a2095a9fbb5c09e9cfe5b4b0a"
+      },
+      {
+        "id": "recovery",
+        "title": "Recovery",
+        "path": "runtime/05-recovery.md",
+        "digest": "sha256:945d138d69e1be1e28675b1d40df629c22162d10d061dc3c6de1db0559fa809a"
+      }
+    ]
+  },
+  "template": {
+    "inputs": [
+      {
+        "id": "bundle",
+        "label": "Guide bundle",
+        "value": "<path to the guide folder>"
+      },
+      {
+        "id": "version",
+        "label": "Approved Made Easy version",
+        "value": "<exact version>"
+      },
+      {
+        "id": "integrity",
+        "label": "Approved integrity",
+        "value": "<sha512-... integrity>"
+      }
+    ]
+  },
+  "worked": {
+    "inputs": [
+      {
+        "id": "bundle",
+        "label": "Guide bundle",
+        "value": "./my-guide"
+      },
+      {
+        "id": "version",
+        "label": "Approved Made Easy version",
+        "value": "0.2.0"
+      },
+      {
+        "id": "integrity",
+        "label": "Approved integrity",
+        "value": "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA=="
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "check-pin",
+      "text": "The installed @x12i/made-easy version and registry integrity read back from the lockfile.",
+      "passCondition": "Both the version and the integrity equal the approved pin."
+    },
+    {
+      "id": "check-release-build",
+      "text": "The mode, visibility and complete fields in manifest.json of the build output.",
+      "passCondition": "The mode is release, the visibility is public and complete is true."
+    }
+  ],
+  "goLive": {
+    "digest": "sha256:cd0e54ec789abe7add91294fa07d0d4caae295438305115d3817ec3334d070c9",
+    "state": "accepted",
+    "trigger": "A change to a guide's source files in its repository.",
+    "resultsAt": "The checks of the change, as a comment titled \"Made Easy release build\" that holds the report.",
+    "onCall": "Dependency Owner"
+  }
+}

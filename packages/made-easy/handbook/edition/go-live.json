@@ -1,0 +1,22 @@
+{
+  "accepted": {
+    "at": "2026-11-08T09:00:00.000Z",
+    "by": "dependency-owner",
+    "digest": "sha256:cd0e54ec789abe7add91294fa07d0d4caae295438305115d3817ec3334d070c9"
+  },
+  "digest": "sha256:cd0e54ec789abe7add91294fa07d0d4caae295438305115d3817ec3334d070c9",
+  "guideId": "made-easy",
+  "humans": {
+    "runtime": "none",
+    "setup": "steps"
+  },
+  "jobId": "made-easy-publish-guide",
+  "onCall": "Dependency Owner",
+  "owner": "Dependency Owner",
+  "provenBy": [
+    "check-ready"
+  ],
+  "resultsAt": "The checks of the change, as a comment titled \"Made Easy release build\" that holds the report.",
+  "state": "accepted",
+  "trigger": "A change to a guide's source files in its repository."
+}

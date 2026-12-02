@@ -1,0 +1,96 @@
+schemaVersion: "1.0"
+guideId: made-easy
+jobId: made-easy-publish-guide
+locale: en
+subject:
+  type: sdk
+  name: Made Easy
+  scope: >-
+    Using the @x12i/made-easy SDK and CLI to turn one job into two guides from one source (a human guide
+    for the people who decide and act, and an AI agent guide for the agent that does the work), prove they
+    are ready, and publish them as web pages, PDFs or pure Markdown. It does not cover writing the guide's
+    subject matter or hosting the Studio and API.
+recipe:
+  id: sdk.handbook
+  version: 1.3.0
+theme:
+  id: book
+  version: 1.3.0
+agentRecipe:
+  id: agent.sdk
+  version: 1.0.0
+phases:
+  setup:
+    humans: steps
+    human:
+      - id: decision
+        role: decision
+        path: builder/01-decision.md
+      - id: working-model
+        role: working-model
+        path: builder/02-working-model.md
+      - id: ownership
+        role: ownership
+        path: builder/03-ownership.md
+      - id: agent-role
+        role: agent-role
+        path: builder/04-agent-role.md
+      - id: evidence-review
+        role: evidence-review
+        path: builder/05-evidence-review.md
+      - id: next-decision
+        role: next-decision
+        path: builder/06-next-decision.md
+      - id: stories
+        role: story
+        path: builder/07-stories.md
+    agent:
+      - id: scope
+        role: scope
+        path: setup/01-scope.md
+      - id: interface
+        role: interface
+        path: setup/03-interface.md
+      - id: example
+        role: example
+        path: setup/04-example.md
+      - id: recovery
+        role: recovery
+        path: setup/05-recovery.md
+  runtime:
+    humans: none
+    human:
+      - id: decision
+        role: decision
+        path: user/01-decision.md
+      - id: working-model
+        role: working-model
+        path: user/02-working-model.md
+      - id: ownership
+        role: ownership
+        path: user/03-ownership.md
+      - id: agent-role
+        role: agent-role
+        path: user/04-agent-role.md
+      - id: evidence-review
+        role: evidence-review
+        path: user/05-evidence-review.md
+      - id: next-decision
+        role: next-decision
+        path: user/06-next-decision.md
+      - id: stories
+        role: story
+        path: user/07-stories.md
+    agent:
+      - id: scope
+        role: scope
+        path: runtime/01-scope.md
+      - id: interface
+        role: interface
+        path: runtime/03-interface.md
+      - id: example
+        role: example
+        path: runtime/04-example.md
+      - id: recovery
+        role: recovery
+        path: runtime/05-recovery.md

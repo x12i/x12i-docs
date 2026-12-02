@@ -1,0 +1,493 @@
+{
+  "schemaVersion": "1.0",
+  "guideId": "made-easy",
+  "jobId": "made-easy-publish-guide",
+  "places": [
+    "start",
+    "map",
+    "legend",
+    "stories"
+  ],
+  "nodes": [
+    {
+      "address": "stage:confirm",
+      "kind": "stage",
+      "id": "confirm",
+      "title": "Confirm the approved release",
+      "heading": "Step 1: Confirm the approved release",
+      "gist": "State the exact approved Made Easy version and registry integrity from the approval record.",
+      "story": true,
+      "authored": false,
+      "step": 1
+    },
+    {
+      "address": "stage:dry-run",
+      "kind": "stage",
+      "id": "dry-run",
+      "title": "Dry run the build",
+      "heading": "Step 2: Dry run the build",
+      "gist": "Install the exact pinned release into an empty directory, run the scaffold check once and read the version and integrity back from the lockfile.",
+      "story": true,
+      "authored": false,
+      "step": 2
+    },
+    {
+      "address": "stage:accept",
+      "kind": "stage",
+      "id": "accept",
+      "title": "Accept what will run",
+      "heading": "Step 3: Accept what will run",
+      "gist": "Read the go-live, the runtime brief and the Runtime AI agent's guide, and accept them, or send them back.",
+      "story": true,
+      "authored": false,
+      "step": 3
+    },
+    {
+      "address": "party:dependency-owner",
+      "kind": "party",
+      "id": "dependency-owner",
+      "title": "Dependency Owner",
+      "heading": "Person: Dependency Owner",
+      "gist": "Sets the process up. Confirms which Made Easy release and registry integrity are approved, decides what the AI agents may do and accepts what will run.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "party:setup-agent",
+      "kind": "party",
+      "id": "setup-agent",
+      "title": "Setup AI agent",
+      "heading": "AI agent: Setup AI agent",
+      "gist": "Proves the build with one dry run on the exact approved release. Never accepts anything and never changes what the runtime AI agent may do.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "input:version",
+      "kind": "input",
+      "id": "version",
+      "title": "Approved Made Easy version",
+      "heading": "Input: Approved Made Easy version",
+      "gist": "Approved Made Easy version.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "input:integrity",
+      "kind": "input",
+      "id": "integrity",
+      "title": "Approved integrity",
+      "heading": "Input: Approved integrity",
+      "gist": "Approved integrity.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "output:ready",
+      "kind": "output",
+      "id": "ready",
+      "title": "A release build that has run once on the exact pin, and the builder's acceptance",
+      "heading": "Output: A release build that has run once on the exact pin, and the builder's acceptance",
+      "gist": "A release build that has run once on the exact pin, and the builder's acceptance.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "pause:stop-on-wrong-copy",
+      "kind": "pause",
+      "id": "stop-on-wrong-copy",
+      "title": "Stop on wrong copy",
+      "heading": "Pause: Stop on wrong copy",
+      "gist": "The installed Made Easy version or integrity differs from the approved pin.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "failure:pin-not-ready",
+      "kind": "failure",
+      "id": "pin-not-ready",
+      "title": "Pin not ready",
+      "heading": "Failure: Pin not ready",
+      "gist": "The pinned release does not install, or a different copy answers in its place.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "failure:wrong-output",
+      "kind": "failure",
+      "id": "wrong-output",
+      "title": "Wrong output",
+      "heading": "Failure: Wrong output",
+      "gist": "The scaffold check prints something other than its five expected lines.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "failure:stale-acceptance",
+      "kind": "failure",
+      "id": "stale-acceptance",
+      "title": "Stale acceptance",
+      "heading": "Failure: Stale acceptance",
+      "gist": "Something the acceptance covers changed after you gave it.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "risk:vacuous-ready",
+      "kind": "risk",
+      "id": "vacuous-ready",
+      "title": "Vacuous ready",
+      "heading": "Risk: Vacuous ready",
+      "gist": "The Setup AI agent reports the build ready after a run that never saw the pinned copy.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "mechanism:pin-and-integrity",
+      "kind": "mechanism",
+      "id": "pin-and-integrity",
+      "title": "A pinned release with its integrity",
+      "heading": "Mechanism: A pinned release with its integrity",
+      "gist": "The approved release is named by its exact version and its registry integrity, never by a range, and the AI agent reads both back from the lockfile of a clean directory.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "mechanism:go-live-acceptance",
+      "kind": "mechanism",
+      "id": "go-live-acceptance",
+      "title": "Acceptance of the go-live",
+      "heading": "Mechanism: Acceptance of the go-live",
+      "gist": "Your acceptance is recorded with a digest of what will run, which is the go-live, the runtime brief, the Runtime AI agent's guide and its abilities.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "mechanism:setup-and-runtime-apart",
+      "kind": "mechanism",
+      "id": "setup-and-runtime-apart",
+      "title": "Setup and runtime apart",
+      "heading": "Mechanism: Setup and runtime apart",
+      "gist": "Setup and runtime are written, checked and built as separate books.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "check:check-ready",
+      "kind": "check",
+      "id": "check-ready",
+      "title": "Ready",
+      "heading": "Check: Ready",
+      "gist": "The installed @x12i/made-easy version and registry integrity read back from the lockfile of the dry run, and what the scaffold check printed.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "option:handover",
+      "kind": "option",
+      "id": "handover",
+      "title": "Hand over to run",
+      "heading": "Option: Hand over to run",
+      "gist": "The go-live is accepted and every change to a guide gets a release build on its own, so a mistake now reaches every guide.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "option:hold",
+      "kind": "option",
+      "id": "hold",
+      "title": "Hold and fix the dry run",
+      "heading": "Option: Hold and fix the dry run",
+      "gist": "Nothing runs on its own until the dry run passes again, which costs time but nothing else.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "option:accept",
+      "kind": "option",
+      "id": "accept",
+      "title": "Hand over to run",
+      "heading": "Option: Hand over to run",
+      "gist": "The go-live is accepted and the release build starts running for every change, so any remaining mistake reaches every guide.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "option:rerun",
+      "kind": "option",
+      "id": "rerun",
+      "title": "Rerun the dry run on a clean install",
+      "heading": "Option: Rerun the dry run on a clean install",
+      "gist": "Costs one more dry run; nothing is handed over until it passes.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "option:authorize",
+      "kind": "option",
+      "id": "authorize",
+      "title": "Authorize a newer Made Easy release",
+      "heading": "Option: Authorize a newer Made Easy release",
+      "gist": "Starts a new approval, and the AI agent guides are pinned and verified again for that release before the go-live is accepted again.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "result:result-ready",
+      "kind": "result",
+      "id": "result-ready",
+      "title": "The dry run proved the build",
+      "heading": "Result: The dry run proved the build",
+      "gist": "The exact pinned release was installed into an empty directory and the scaffold check printed the expected lines. The build is ready to be handed over.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "result:result-not-ready",
+      "kind": "result",
+      "id": "result-not-ready",
+      "title": "A dry run that only looked ready",
+      "heading": "Result: A dry run that only looked ready",
+      "gist": "The scaffold check printed its expected lines, so the dry run looks like a pass. A globally installed older Made Easy answered in place of the pin, so the approved release never ran.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "claim:claim-release-gate",
+      "kind": "claim",
+      "id": "claim-release-gate",
+      "title": "Release gate",
+      "heading": "Claim: Release gate",
+      "gist": "Release mode turns placeholders, stale pins, unverified examples and missing fields into blocking errors, and a draft build is private and incomplete.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "claim:claim-published-pin",
+      "kind": "claim",
+      "id": "claim-published-pin",
+      "title": "Published pin",
+      "heading": "Claim: Published pin",
+      "gist": "The pinned release is published on npm with the integrity recorded in the AI agent guide.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "source:npm-registry",
+      "kind": "source",
+      "id": "npm-registry",
+      "title": "npm registry metadata for @x12i/made-easy",
+      "heading": "Source: npm registry metadata for @x12i/made-easy",
+      "gist": "npm registry metadata for @x12i/made-easy, version @x12i/made-easy@0.2.0.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "source:repository",
+      "kind": "source",
+      "id": "repository",
+      "title": "Made Easy source repository and requirements",
+      "heading": "Source: Made Easy source repository and requirements",
+      "gist": "Made Easy source repository and requirements, version main.",
+      "story": false,
+      "authored": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "stage:confirm",
+      "to": "stage:dry-run",
+      "rel": "next"
+    },
+    {
+      "from": "stage:dry-run",
+      "to": "stage:accept",
+      "rel": "next"
+    },
+    {
+      "from": "stage:confirm",
+      "to": "party:dependency-owner",
+      "rel": "by"
+    },
+    {
+      "from": "stage:dry-run",
+      "to": "party:setup-agent",
+      "rel": "by"
+    },
+    {
+      "from": "stage:accept",
+      "to": "party:dependency-owner",
+      "rel": "by"
+    },
+    {
+      "from": "stage:accept",
+      "to": "output:ready",
+      "rel": "produces"
+    },
+    {
+      "from": "stage:dry-run",
+      "to": "failure:pin-not-ready",
+      "rel": "fails"
+    },
+    {
+      "from": "failure:pin-not-ready",
+      "to": "party:dependency-owner",
+      "rel": "recoverer"
+    },
+    {
+      "from": "stage:dry-run",
+      "to": "failure:wrong-output",
+      "rel": "fails"
+    },
+    {
+      "from": "failure:wrong-output",
+      "to": "party:dependency-owner",
+      "rel": "recoverer"
+    },
+    {
+      "from": "stage:accept",
+      "to": "failure:stale-acceptance",
+      "rel": "fails"
+    },
+    {
+      "from": "failure:stale-acceptance",
+      "to": "party:dependency-owner",
+      "rel": "recoverer"
+    },
+    {
+      "from": "risk:vacuous-ready",
+      "to": "check:check-ready",
+      "rel": "exposes"
+    },
+    {
+      "from": "stage:confirm",
+      "to": "input:version",
+      "rel": "needs"
+    },
+    {
+      "from": "stage:confirm",
+      "to": "input:integrity",
+      "rel": "needs"
+    },
+    {
+      "from": "stage:dry-run",
+      "to": "pause:stop-on-wrong-copy",
+      "rel": "pauses"
+    },
+    {
+      "from": "pause:stop-on-wrong-copy",
+      "to": "party:dependency-owner",
+      "rel": "owner"
+    },
+    {
+      "from": "input:version",
+      "to": "party:dependency-owner",
+      "rel": "supplier"
+    },
+    {
+      "from": "input:integrity",
+      "to": "party:dependency-owner",
+      "rel": "supplier"
+    },
+    {
+      "from": "stage:dry-run",
+      "to": "check:check-ready",
+      "rel": "checks"
+    },
+    {
+      "from": "check:check-ready",
+      "to": "source:npm-registry",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:handover",
+      "to": "party:dependency-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:hold",
+      "to": "party:dependency-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:accept",
+      "to": "party:dependency-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:accept",
+      "to": "check:check-ready",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:accept",
+      "to": "result:result-ready",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:rerun",
+      "to": "party:dependency-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:rerun",
+      "to": "check:check-ready",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:rerun",
+      "to": "result:result-not-ready",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:authorize",
+      "to": "party:dependency-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:authorize",
+      "to": "check:check-ready",
+      "rel": "evidence"
+    },
+    {
+      "from": "result:result-ready",
+      "to": "check:check-ready",
+      "rel": "recorded"
+    },
+    {
+      "from": "result:result-not-ready",
+      "to": "check:check-ready",
+      "rel": "recorded"
+    },
+    {
+      "from": "claim:claim-release-gate",
+      "to": "source:repository",
+      "rel": "cites"
+    },
+    {
+      "from": "claim:claim-published-pin",
+      "to": "source:npm-registry",
+      "rel": "cites"
+    },
+    {
+      "from": "output:ready",
+      "to": "party:dependency-owner",
+      "rel": "reviewer"
+    },
+    {
+      "from": "mechanism:pin-and-integrity",
+      "to": "party:dependency-owner",
+      "rel": "matters"
+    },
+    {
+      "from": "mechanism:go-live-acceptance",
+      "to": "party:dependency-owner",
+      "rel": "matters"
+    },
+    {
+      "from": "mechanism:setup-and-runtime-apart",
+      "to": "party:dependency-owner",
+      "rel": "matters"
+    }
+  ]
+}

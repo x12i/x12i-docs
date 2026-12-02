@@ -1,0 +1,40 @@
+schemaVersion: "1.0"
+sources:
+  - id: npm-registry
+    title: npm registry metadata for @x12i/made-easy
+    kind: registry
+    version: "@x12i/made-easy@0.2.0"
+    locator: https://registry.npmjs.org/@x12i%2fmade-easy/0.2.0
+    visibility: public
+  - id: repository
+    title: Made Easy source repository and requirements
+    kind: repository
+    version: main
+    locator: https://github.com/x12i/made-easy
+    visibility: public
+claims:
+  - id: claim-release-gate
+    text: Release mode turns placeholders, stale pins, unverified examples and missing fields into blocking errors, and a draft build is private and incomplete.
+    status: supported
+    evidence:
+      - source: repository
+        locator: docs/made-easy-requirements.md
+  - id: claim-published-pin
+    text: The pinned release is published on npm with the integrity recorded in the AI agent guide.
+    status: supported
+    evidence:
+      - source: npm-registry
+        locator: dist.integrity
+checkEvidence:
+  - check: check-ready
+    evidence:
+      - source: npm-registry
+        locator: dist.integrity
+  - check: check-pin
+    evidence:
+      - source: npm-registry
+        locator: dist.integrity
+  - check: check-release-build
+    evidence:
+      - source: repository
+        locator: packages/core/src/build.ts

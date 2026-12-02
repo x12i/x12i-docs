@@ -1,0 +1,46 @@
+schemaVersion: "1.0"
+abilities:
+  - id: dry-run-release-build
+    path: setup/abilities/dry-run-release-build.md
+    visibility: public
+    version: 1.0.0
+    digest: sha256:2394742b4162c7ac0b1f887a2605637f473fb5889dc057944b5d0ef801a5439e
+    implements:
+      - dry-run
+  - id: install-pinned-npm-release
+    path: runtime/abilities/install-pinned-npm-release.md
+    visibility: public
+    version: 1.0.0
+    digest: sha256:187f5922779473fe616c736f348bb3c796973818c53a126a24cabc859dd28fc4
+    implements:
+      - install
+    source:
+      kind: shared
+      library: "@x12i/made-easy"
+      version: 1.0.0
+      digest: sha256:187f5922779473fe616c736f348bb3c796973818c53a126a24cabc859dd28fc4
+    approval:
+      by: dependency-owner
+      at: 2026-11-07T09:00:00Z
+      contract: sha256:7aeeed2046c190d7a8b5f10c74be4a50325b048ebe0081bb8875681c2bb8daea
+  - id: validate-guide-bundle
+    path: runtime/abilities/validate-guide-bundle.md
+    visibility: public
+    version: 1.0.0
+    digest: sha256:95d503dc4730ec79fc579c43729739a4d9c4ff1ba28c657b5302195e9f34a8dd
+    implements:
+      - validate
+  - id: build-release-guides
+    path: runtime/abilities/build-release-guides.md
+    visibility: public
+    version: 1.0.0
+    digest: sha256:6b10bca6835ef7fc8d90a738a6f8d3262c1ae4fb19f35ac3edc1e794ad0082c5
+    implements:
+      - build
+  - id: report-release-build
+    path: runtime/abilities/report-release-build.md
+    visibility: public
+    version: 1.0.0
+    digest: sha256:8565d1fe5e689b2d3ed1958d64e0b7dec52be2becab8b43d1fbf29ffb124148c
+    implements:
+      - report

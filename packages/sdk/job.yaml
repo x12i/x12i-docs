@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0",
+  "job": "Find a package and build a Made Easy guide",
+  "decision": {
+    "question": "Does the observed result meet the check for this integration?",
+    "owner": "developer"
+  },
+  "parties": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "kind": "human"
+    },
+    {
+      "id": "assistant",
+      "name": "AI agent",
+      "kind": "agent"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "package",
+      "label": "Package and approved fixture",
+      "suppliedBy": "developer",
+      "example": "@x12i/sdk"
+    }
+  ],
+  "stages": [
+    {
+      "id": "check",
+      "label": "Run the package quickstart",
+      "party": "assistant",
+      "description": "Run x12i-sdk package @x12i/made-easy to inspect its catalog entry. Call validateGuide on a local bundle and build it with formats set to md.",
+      "effect": "local-write",
+      "touches": [
+        "Approved fixture or disposable working directory"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Review the recorded result",
+      "party": "developer",
+      "reason": "Decides whether the example meets the needs of the intended integration."
+    }
+  ],
+  "authority": {
+    "reads": [
+      "Package exports, published quickstart and approved fixture"
+    ],
+    "changes": [
+      "Files in the disposable working directory used for this check"
+    ],
+    "mustNot": [
+      "Use production credentials, change production systems, or send private inputs to a provider"
+    ],
+    "ifUnlisted": "Read the source field on catalog results when the service is unavailable. Fix the earliest error in the guide diagnostic list before rebuilding.",
+    "ifUnlistedAsk": "developer"
+  },
+  "checks": [
+    {
+      "id": "quickstart-result",
+      "stage": "check",
+      "observable": "Command output or fixture result",
+      "passCondition": "The package lookup names the requested package. The guide validation succeeds and the build emits Markdown for the human and the AI agent.",
+      "evidenceSource": "Capture output with secrets removed.",
+      "establishedBy": "artifact"
+    }
+  ],
+  "stop": {
+    "who": "developer",
+    "how": "Stop the local command and keep the diagnostic output."
+  }
+}

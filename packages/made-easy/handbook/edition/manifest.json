@@ -1,0 +1,320 @@
+{
+  "abilities": [
+    {
+      "digest": "sha256:97b3e3b09b8f971f126f437c833b8c9abdb8e97c324e27f4df2da6d224496b13",
+      "effect": "local-write",
+      "id": "dry-run-release-build",
+      "phase": "setup",
+      "skill": "setup/abilities/dry-run-release-build/SKILL.md",
+      "source": "local",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "sha256:187f5922779473fe616c736f348bb3c796973818c53a126a24cabc859dd28fc4",
+      "effect": "local-write",
+      "id": "install-pinned-npm-release",
+      "phase": "runtime",
+      "skill": "runtime/abilities/install-pinned-npm-release/SKILL.md",
+      "source": "@x12i/made-easy@1.0.0",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "sha256:95d503dc4730ec79fc579c43729739a4d9c4ff1ba28c657b5302195e9f34a8dd",
+      "effect": "read",
+      "id": "validate-guide-bundle",
+      "phase": "runtime",
+      "skill": "runtime/abilities/validate-guide-bundle/SKILL.md",
+      "source": "local",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "sha256:6b10bca6835ef7fc8d90a738a6f8d3262c1ae4fb19f35ac3edc1e794ad0082c5",
+      "effect": "local-write",
+      "id": "build-release-guides",
+      "phase": "runtime",
+      "skill": "runtime/abilities/build-release-guides/SKILL.md",
+      "source": "local",
+      "version": "1.0.0"
+    },
+    {
+      "digest": "sha256:8565d1fe5e689b2d3ed1958d64e0b7dec52be2becab8b43d1fbf29ffb124148c",
+      "effect": "read",
+      "id": "report-release-build",
+      "phase": "runtime",
+      "skill": "runtime/abilities/report-release-build/SKILL.md",
+      "source": "local",
+      "version": "1.0.0"
+    }
+  ],
+  "agentRecipe": {
+    "id": "agent.sdk",
+    "version": "1.0.0"
+  },
+  "artifacts": [
+    {
+      "id": "builder-graph-json",
+      "mediaType": "application/json",
+      "path": "builder/graph.json",
+      "sha256": "96a09eacf4fa179fdc856f7950d9362db5bec32e1f3ed2be9f950279372a4fa8",
+      "size": 14627
+    },
+    {
+      "id": "builder-guide-md",
+      "mediaType": "text/markdown",
+      "path": "builder/guide.md",
+      "sha256": "5b55b669edeeea0c22142ccc8ad81984c71b42b80dc172b274c5a38c9ca9d510",
+      "size": 53738
+    },
+    {
+      "id": "go-live-json",
+      "mediaType": "application/json",
+      "path": "go-live.json",
+      "sha256": "b2e58711fa5dc63e6e75932c624b46a7382be1ed4a16e6f68ddef9ae2ede729a",
+      "size": 704
+    },
+    {
+      "id": "overview-md",
+      "mediaType": "text/markdown",
+      "path": "overview.md",
+      "sha256": "9258772c22241f07d0fb225ca66e9543efb33acb8870e59cd21ba22b1cc4e68f",
+      "size": 10701
+    },
+    {
+      "id": "runtime-abilities-build-release-guides-skill-md",
+      "mediaType": "text/markdown",
+      "path": "runtime/abilities/build-release-guides/SKILL.md",
+      "sha256": "6b10bca6835ef7fc8d90a738a6f8d3262c1ae4fb19f35ac3edc1e794ad0082c5",
+      "size": 2080
+    },
+    {
+      "id": "runtime-abilities-install-pinned-npm-release-skill-md",
+      "mediaType": "text/markdown",
+      "path": "runtime/abilities/install-pinned-npm-release/SKILL.md",
+      "sha256": "187f5922779473fe616c736f348bb3c796973818c53a126a24cabc859dd28fc4",
+      "size": 2382
+    },
+    {
+      "id": "runtime-abilities-report-release-build-skill-md",
+      "mediaType": "text/markdown",
+      "path": "runtime/abilities/report-release-build/SKILL.md",
+      "sha256": "8565d1fe5e689b2d3ed1958d64e0b7dec52be2becab8b43d1fbf29ffb124148c",
+      "size": 2012
+    },
+    {
+      "id": "runtime-abilities-validate-guide-bundle-skill-md",
+      "mediaType": "text/markdown",
+      "path": "runtime/abilities/validate-guide-bundle/SKILL.md",
+      "sha256": "95d503dc4730ec79fc579c43729739a4d9c4ff1ba28c657b5302195e9f34a8dd",
+      "size": 1720
+    },
+    {
+      "id": "runtime-agent-guide-md",
+      "mediaType": "text/markdown",
+      "path": "runtime/agent-guide.md",
+      "sha256": "097c2a4c3215b06473a6a12f948dcb4bd0c15e5f0ccaaffbe059271bc0ff04c1",
+      "size": 27554
+    },
+    {
+      "id": "runtime-brief-json",
+      "mediaType": "application/json",
+      "path": "runtime/brief.json",
+      "sha256": "74de8eb4e9c7fb77920fc64144445a2252197a39655b814886b51c46348128e9",
+      "size": 12995
+    },
+    {
+      "id": "runtime-fixtures-scaffold-check-example-mjs",
+      "mediaType": "text/javascript",
+      "path": "runtime/fixtures/scaffold-check/example.mjs",
+      "sha256": "580f9bd816c9e654263a994ee71f8c96e6c8e38c47469173b6f7cade600c818c",
+      "size": 923
+    },
+    {
+      "id": "runtime-fixtures-verification-yaml",
+      "mediaType": "application/yaml",
+      "path": "runtime/fixtures/verification.yaml",
+      "sha256": "477f1388eecb44bbdf18bff8b5f7cb43101a70d7a5f12835e756d8406f66c83b",
+      "size": 302
+    },
+    {
+      "id": "setup-abilities-dry-run-release-build-skill-md",
+      "mediaType": "text/markdown",
+      "path": "setup/abilities/dry-run-release-build/SKILL.md",
+      "sha256": "97b3e3b09b8f971f126f437c833b8c9abdb8e97c324e27f4df2da6d224496b13",
+      "size": 2294
+    },
+    {
+      "id": "setup-abilities-dry-run-release-build-fixtures-scaffold-check-example-mjs",
+      "mediaType": "text/javascript",
+      "path": "setup/abilities/dry-run-release-build/fixtures/scaffold-check/example.mjs",
+      "sha256": "580f9bd816c9e654263a994ee71f8c96e6c8e38c47469173b6f7cade600c818c",
+      "size": 923
+    },
+    {
+      "id": "setup-agent-guide-md",
+      "mediaType": "text/markdown",
+      "path": "setup/agent-guide.md",
+      "sha256": "a6dc8562104bbe88d91597404c120febed4e4303c0e44a594897862f6b4ade84",
+      "size": 15939
+    },
+    {
+      "id": "setup-brief-json",
+      "mediaType": "application/json",
+      "path": "setup/brief.json",
+      "sha256": "4b59139ad7c299656c1830bd3e0d242e89433b17598a223e796990ea087b0a5a",
+      "size": 10965
+    },
+    {
+      "id": "setup-fixtures-scaffold-check-example-mjs",
+      "mediaType": "text/javascript",
+      "path": "setup/fixtures/scaffold-check/example.mjs",
+      "sha256": "580f9bd816c9e654263a994ee71f8c96e6c8e38c47469173b6f7cade600c818c",
+      "size": 923
+    },
+    {
+      "id": "setup-fixtures-verification-yaml",
+      "mediaType": "application/yaml",
+      "path": "setup/fixtures/verification.yaml",
+      "sha256": "e69e632e445463b27ceb3bf532fe14cd27a1ad810fe694f0d8102a0f5cf5a880",
+      "size": 302
+    },
+    {
+      "id": "user-graph-json",
+      "mediaType": "application/json",
+      "path": "user/graph.json",
+      "sha256": "9f218534743d8757a0eef63668fe7b6094794c6470675df03e0eadb7d5a8293d",
+      "size": 18205
+    },
+    {
+      "id": "user-guide-md",
+      "mediaType": "text/markdown",
+      "path": "user/guide.md",
+      "sha256": "398003fb41ef24d5a765a4f06072582386a819357f61e18f1b265849d045a559",
+      "size": 63027
+    }
+  ],
+  "audience": "public",
+  "books": [
+    {
+      "dir": "builder",
+      "entry": "builder/guide.md",
+      "files": [
+        "builder/graph.json",
+        "builder/guide.md"
+      ],
+      "id": "builder",
+      "kind": "human",
+      "phase": "setup",
+      "reader": "the builder",
+      "referenceRevision": "sha256:810db3beb6098d3d9304b8d92ea99e624611010575a279f3e38f7b1e0712a9e7",
+      "revision": "sha256:b0e79bbf271227a35b8d7aab033e67a905d2eb7be67e7380efdcc2e3ba031f1c",
+      "title": "Builder guide"
+    },
+    {
+      "dir": "user",
+      "entry": "user/guide.md",
+      "files": [
+        "user/graph.json",
+        "user/guide.md"
+      ],
+      "id": "user",
+      "kind": "human",
+      "phase": "runtime",
+      "reader": "the user",
+      "referenceRevision": "sha256:3a82bc6828f279aad29a3a02ba8717abc1820dc657b4e3f8342f5bee63af0353",
+      "revision": "sha256:a8559ee58ab4c48b61b9a6ac49248b21a284b91dc8ac0baf1a38cce7035c7a74",
+      "title": "User guide"
+    },
+    {
+      "dir": "setup",
+      "entry": "setup/agent-guide.md",
+      "files": [
+        "setup/abilities/dry-run-release-build/SKILL.md",
+        "setup/abilities/dry-run-release-build/fixtures/scaffold-check/example.mjs",
+        "setup/agent-guide.md",
+        "setup/brief.json",
+        "setup/fixtures/scaffold-check/example.mjs",
+        "setup/fixtures/verification.yaml"
+      ],
+      "id": "setup",
+      "kind": "agent",
+      "phase": "setup",
+      "reader": "the setup AI agent",
+      "referenceRevision": "sha256:810db3beb6098d3d9304b8d92ea99e624611010575a279f3e38f7b1e0712a9e7",
+      "revision": "sha256:b0e79bbf271227a35b8d7aab033e67a905d2eb7be67e7380efdcc2e3ba031f1c",
+      "title": "Setup AI agent guide"
+    },
+    {
+      "dir": "runtime",
+      "entry": "runtime/agent-guide.md",
+      "files": [
+        "runtime/abilities/build-release-guides/SKILL.md",
+        "runtime/abilities/install-pinned-npm-release/SKILL.md",
+        "runtime/abilities/report-release-build/SKILL.md",
+        "runtime/abilities/validate-guide-bundle/SKILL.md",
+        "runtime/agent-guide.md",
+        "runtime/brief.json",
+        "runtime/fixtures/scaffold-check/example.mjs",
+        "runtime/fixtures/verification.yaml"
+      ],
+      "id": "runtime",
+      "kind": "agent",
+      "phase": "runtime",
+      "reader": "the runtime AI agent",
+      "referenceRevision": "sha256:3a82bc6828f279aad29a3a02ba8717abc1820dc657b4e3f8342f5bee63af0353",
+      "revision": "sha256:a8559ee58ab4c48b61b9a6ac49248b21a284b91dc8ac0baf1a38cce7035c7a74",
+      "title": "Runtime AI agent guide"
+    }
+  ],
+  "complete": true,
+  "diagnostics": {
+    "errors": 0,
+    "infos": 1,
+    "warnings": 0
+  },
+  "draft": false,
+  "edition": "markdown",
+  "formats": [
+    "md"
+  ],
+  "goLive": {
+    "digest": "sha256:cd0e54ec789abe7add91294fa07d0d4caae295438305115d3817ec3334d070c9",
+    "file": "go-live.json",
+    "state": "accepted"
+  },
+  "guideId": "made-easy",
+  "jobId": "made-easy-publish-guide",
+  "locale": "en",
+  "mode": "release",
+  "paper": [],
+  "phases": {
+    "runtime": {
+      "humans": "none",
+      "referenceRevision": "sha256:3a82bc6828f279aad29a3a02ba8717abc1820dc657b4e3f8342f5bee63af0353",
+      "revision": "sha256:a8559ee58ab4c48b61b9a6ac49248b21a284b91dc8ac0baf1a38cce7035c7a74"
+    },
+    "setup": {
+      "humans": "steps",
+      "referenceRevision": "sha256:810db3beb6098d3d9304b8d92ea99e624611010575a279f3e38f7b1e0712a9e7",
+      "revision": "sha256:b0e79bbf271227a35b8d7aab033e67a905d2eb7be67e7380efdcc2e3ba031f1c"
+    }
+  },
+  "recipe": {
+    "id": "sdk.handbook",
+    "version": "1.3.0"
+  },
+  "referenceRevision": "sha256:dd77bea5806825f921dd3dbc5778a90fed2e76dda8bbc727aa64f64137ea38b9",
+  "renderers": {
+    "html": null,
+    "made-easy": "0.3.0",
+    "markdown": "made-easy-markdown/0.3.0",
+    "pdf": null
+  },
+  "revision": "sha256:f81f4b42b59332416dadca166bc99e6e0deff8889111e9dbb26b99e1585e63b3",
+  "schemaVersion": "1.0",
+  "theme": {
+    "id": "book",
+    "version": "1.3.0"
+  },
+  "title": "Made Easy",
+  "visibility": "public"
+}

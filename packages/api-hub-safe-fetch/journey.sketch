@@ -1,0 +1,16 @@
+title Fetch a public resource through the bounded HTTP client
+subtitle Who does what, in the lane of whoever does it.
+dir right
+
+group lane-developer Developer - human
+group lane-assistant AI agent - AI agent
+
+s-1 1. Run the package quickstart (box) in lane-assistant ~ AI agent. Use a controlled response fixture, set a small body limit and verify the client returns the approved content. Effect: Writes local files.
+touch-1-1 Approved fixture or disposable working dire… (cylinder) ~ Touched by step 1.
+s-2 2. Review the recorded result (rounded) in lane-developer ~ Developer (human).
+
+s-1 -> s-2 hands to Developer
+s-1 --> touch-1-1
+
+step 1. Run the package quickstart: Use a controlled response fixture, set a small body limit and verify the client returns the approved content. | s-1 touch-1-1
+step 2. Review the recorded result: Developer does this step. | s-2

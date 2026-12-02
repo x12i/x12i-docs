@@ -1,0 +1,10 @@
+schemaVersion: "1.0"
+records:
+  - example: example-main
+    digest: sha256:fc8b482b9dce5b57014e3a3297f8f194c3cd93a374971dbbe32882b6e0c6e5f0
+    result: pass
+    runtime: node v24.19.0 on win32
+    verifier:
+      kind: sandbox
+      ref: made-easy verify 0.2.0
+    recordedAt: 2026-11-08T09:34:27.998Z

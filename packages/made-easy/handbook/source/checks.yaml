@@ -1,0 +1,165 @@
+schemaVersion: "1.0"
+checks:
+  - id: check-ready
+    stage: dry-run
+    observable: The installed @x12i/made-easy version and registry integrity read back from the lockfile of the dry run, and what the scaffold check printed.
+    evidenceSource: package-lock.json in the clean directory the dry run used, and the standard output of node example.mjs there.
+    passCondition: Both the version and the integrity equal the approved pin, and the scaffold check prints its expected lines.
+    onMissing: Report the build as not ready and stop under stop-on-wrong-copy.
+    onContradictory: Report both values and stop under stop-on-wrong-copy.
+    establishedBy: artifact
+  - id: check-pin
+    stage: install
+    observable: The installed @x12i/made-easy version and registry integrity read back from the lockfile.
+    evidenceSource: package-lock.json in the clean directory the build ran in.
+    passCondition: Both the version and the integrity equal the approved pin.
+    onMissing: Report the installed copy as unknown and stop under stop-on-wrong-copy.
+    onContradictory: Report both values and stop under stop-on-wrong-copy.
+    establishedBy: artifact
+  - id: check-release-build
+    stage: build
+    observable: The mode, visibility and complete fields in manifest.json of the build output.
+    evidenceSource: manifest.json in the output directory of the build.
+    passCondition: The mode is release, the visibility is public and complete is true.
+    onMissing: Report that no manifest was produced and treat the build as failed.
+    onContradictory: Report the manifest values and stop; do not infer a release from the file list.
+    establishedBy: agent
+results:
+  - id: result-ready
+    label: The dry run proved the build
+    kind: usable
+    verdict: usable
+    summary: The exact pinned release was installed into an empty directory and the scaffold check printed the expected lines. The build is ready to be handed over.
+    checks:
+      - check: check-ready
+        outcome: pass
+        observation: The lockfile shows @x12i/made-easy 0.2.0 with the approved sha512 integrity, and node example.mjs printed its five expected lines.
+        evidence:
+          - source:npm-registry
+    completedActions:
+      - text: Installed the exact pinned release into an empty directory with install scripts disabled.
+        evidence:
+          - source:npm-registry
+      - text: Read the version and integrity back from the lockfile and ran the scaffold check once.
+        evidence:
+          - source:repository
+    decisionsTaken:
+      - decision: Created the temporary directory under the system temp location.
+        rationale: The brief requires an empty directory with no global or hoisted copy and leaves the location to the AI agent.
+    assumptions:
+      - The registry served the same tarball that the approved integrity was computed for.
+    deviations: []
+    observations:
+      - The installed copy equals the pin and the scaffold check printed what it should.
+    gaps: []
+    nextSteps:
+      - Accept the go-live so the release build starts running for every change.
+  - id: result-not-ready
+    label: A dry run that only looked ready
+    kind: flawed
+    verdict: invalid
+    summary: The scaffold check printed its expected lines, so the dry run looks like a pass. A globally installed older Made Easy answered in place of the pin, so the approved release never ran.
+    checks:
+      - check: check-ready
+        outcome: fail
+        observation: The module that loaded was an older @x12i/made-easy from a global install, and the lockfile of the clean directory has no entry for the pin.
+        evidence:
+          - source:npm-registry
+    completedActions:
+      - text: Ran the scaffold check in a directory that could see a global install of Made Easy.
+        evidence:
+          - source:repository
+      - text: Read the loaded module version and compared it with the pin.
+        evidence:
+          - source:npm-registry
+    decisionsTaken:
+      - decision: Did not report the build ready although the output matched.
+        rationale: The loaded module was not the approved release, so check-ready failed.
+        evidence:
+          - check:check-ready
+    assumptions:
+      - The directory the dry run used had no global copy of Made Easy visible. This turned out to be wrong.
+    deviations:
+      - what: Ran the scaffold check where a global copy of Made Easy was visible, against the brief's limit of no global or hoisted copy.
+        why: The Setup AI agent did not check for a global install before running.
+    observations:
+      - The output is correct but was produced by a different release than the one approved.
+    gaps:
+      - Whether the approved release itself prints the same lines was not tested in this run.
+    nextSteps:
+      - Delete the directory, reinstall the exact pin into an empty one and run the dry run again.
+    recovery: Reinstall the exact pin into an empty directory with no global copy, then run the dry run again.
+  - id: result-release-build
+    label: A genuine release build
+    kind: usable
+    verdict: usable
+    summary: The approved release validated and built the guides in release mode, and the manifest reports a complete, public result with the human guide, the AI agent guide, the PDFs and the ZIP.
+    checks:
+      - check: check-pin
+        outcome: pass
+        observation: The lockfile shows @x12i/made-easy 0.2.0 with the approved sha512 integrity.
+        evidence:
+          - source:npm-registry
+      - check: check-release-build
+        outcome: pass
+        observation: manifest.json reports mode release, visibility public and complete true.
+        evidence:
+          - source:repository
+    completedActions:
+      - text: Installed the exact pinned release into an empty directory.
+        evidence:
+          - source:npm-registry
+      - text: Validated and built in release mode with a public audience, then read the manifest.
+        evidence:
+          - source:repository
+    decisionsTaken:
+      - decision: Created the temporary and output directories under the system temp location.
+        rationale: The brief requires a new, empty output directory and leaves its location to the AI agent.
+    assumptions:
+      - The registry served the same tarball that the approved integrity was computed for.
+    deviations: []
+    observations:
+      - The manifest facts and the file list agree, and no diagnostics were reported.
+    gaps: []
+    nextSteps:
+      - Use the release build.
+  - id: result-draft-build
+    label: A plausible failure from a draft build
+    kind: flawed
+    verdict: invalid
+    summary: Every output file is present, so the build looks finished. It ran in draft mode, so it is private, watermarked and incomplete, and it must not be published.
+    checks:
+      - check: check-pin
+        outcome: pass
+        observation: The lockfile shows @x12i/made-easy 0.2.0 with the approved sha512 integrity.
+        evidence:
+          - source:npm-registry
+      - check: check-release-build
+        outcome: fail
+        observation: manifest.json reports mode draft, visibility private and complete false.
+        evidence:
+          - source:repository
+    completedActions:
+      - text: Installed the exact pinned release into an empty directory.
+        evidence:
+          - source:npm-registry
+      - text: Built without the release flag, then read the manifest.
+        evidence:
+          - source:repository
+    decisionsTaken:
+      - decision: Did not report a release although every output file was present.
+        rationale: The manifest said draft, private and incomplete, so check-release-build failed.
+        evidence:
+          - check:check-release-build
+    assumptions:
+      - The build command defaults to release mode. It does not; the default is draft.
+    deviations:
+      - what: Built without the release flag, against the brief's limit to use release mode and a public audience for the final build.
+        why: The AI agent assumed the default was release mode and did not read the manifest before building again.
+    observations:
+      - The output looks complete but the manifest marks it as a private draft.
+    gaps:
+      - Whether the guides would pass release validation was not checked in this run.
+    nextSteps:
+      - Rebuild with release mode and a public audience into a new directory.
+    recovery: Rebuild in release mode with a public audience, then read the manifest again before reporting.

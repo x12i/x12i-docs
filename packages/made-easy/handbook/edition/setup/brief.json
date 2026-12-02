@@ -1,0 +1,370 @@
+{
+  "schemaVersion": "1.0",
+  "guideId": "made-easy",
+  "jobId": "made-easy-publish-guide",
+  "title": "Made Easy",
+  "revision": "sha256:b0e79bbf271227a35b8d7aab033e67a905d2eb7be67e7380efdcc2e3ba031f1c",
+  "referenceRevision": "sha256:810db3beb6098d3d9304b8d92ea99e624611010575a279f3e38f7b1e0712a9e7",
+  "outcome": "A release build that has run once on the exact approved Made Easy release, ready to be handed over.",
+  "parties": [
+    {
+      "id": "dependency-owner",
+      "name": "Dependency Owner",
+      "kind": "human",
+      "responsibility": "Sets the process up. Confirms which Made Easy release and registry integrity are approved, decides what the AI agents may do and accepts what will run."
+    },
+    {
+      "id": "setup-agent",
+      "name": "Setup AI agent",
+      "kind": "agent",
+      "responsibility": "Proves the build with one dry run on the exact approved release. Never accepts anything and never changes what the runtime AI agent may do."
+    }
+  ],
+  "inputs": [
+    {
+      "id": "version",
+      "label": "Approved Made Easy version",
+      "required": true,
+      "placeholder": "<exact version>",
+      "example": "0.2.0",
+      "suppliedBy": "Dependency Owner"
+    },
+    {
+      "id": "integrity",
+      "label": "Approved integrity",
+      "required": true,
+      "placeholder": "<sha512-... integrity>",
+      "example": "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA==",
+      "suppliedBy": "Dependency Owner"
+    }
+  ],
+  "authority": {
+    "reads": [
+      "The dependency approval record and the public npm registry."
+    ],
+    "changes": [
+      "A temporary directory that is removed afterwards. Never a guide."
+    ],
+    "decides": [
+      "Where the temporary directory is created, as long as it is empty and has no global or hoisted copy of the package.",
+      "How to word the outcome and the gaps, within what the evidence shows."
+    ],
+    "mustAsk": [],
+    "mustNot": [
+      "Install any release other than the approved one, or accept an integrity that differs from the approved one.",
+      "Edit the example's expected output to match what was printed.",
+      "Change what the runtime AI agent may do."
+    ],
+    "ifUnlisted": "Stop and ask the Dependency Owner before doing anything this brief does not list."
+  },
+  "limits": [
+    "Use an empty directory; no global or hoisted copy of the package.",
+    "Install scripts stay disabled and the registry is https://registry.npmjs.org/."
+  ],
+  "pauseRules": [
+    {
+      "id": "stop-on-wrong-copy",
+      "trigger": "The installed Made Easy version or integrity differs from the approved pin.",
+      "owner": "Dependency Owner",
+      "mayContinue": "Running the scaffold check, so what it prints can be reported as unproven.",
+      "resumeWhen": "The exact pin is installed into an empty directory.",
+      "stage": "dry-run",
+      "ask": "Is the installed version the one that was approved, or has the approval record changed?",
+      "ifNoAnswer": "Keep waiting and report the outcome as not proven. Do not report the build ready."
+    }
+  ],
+  "humanStop": {
+    "how": "The Dependency Owner tells the Setup AI agent to stop in the same conversation, or cancels the run in the tool that started it.",
+    "agentOnStop": "Stop at the next safe point, delete the temporary directory and report which step was reached.",
+    "owner": "Dependency Owner"
+  },
+  "acceptanceChecks": [
+    {
+      "id": "check-ready",
+      "observable": "The installed @x12i/made-easy version and registry integrity read back from the lockfile of the dry run, and what the scaffold check printed.",
+      "evidenceSource": "package-lock.json in the clean directory the dry run used, and the standard output of node example.mjs there.",
+      "passCondition": "Both the version and the integrity equal the approved pin, and the scaffold check prints its expected lines.",
+      "onMissing": "Report the build as not ready and stop under stop-on-wrong-copy.",
+      "onContradictory": "Report both values and stop under stop-on-wrong-copy.",
+      "establishedBy": "artifact"
+    }
+  ],
+  "reportBack": [
+    {
+      "id": "outcome",
+      "label": "Outcome",
+      "description": "Ready, or the reason the build is not proven, with the evidence for the acceptance check."
+    },
+    {
+      "id": "installed",
+      "label": "Installed copy",
+      "description": "The installed version and integrity read back from the lockfile."
+    },
+    {
+      "id": "gaps",
+      "label": "Gaps",
+      "description": "Anything that could not be established, stated as a gap rather than guessed."
+    }
+  ],
+  "accountable": true,
+  "returnSchema": {
+    "title": "made-easy-publish-guide return",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "briefRevision": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "usable",
+          "partial",
+          "invalid"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "check": {
+              "type": "string",
+              "enum": [
+                "check-ready"
+              ]
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "missing",
+                "contradictory"
+              ]
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "check",
+            "outcome",
+            "observation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "completedActions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "selfReported": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "decisionsTaken": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "assumptions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "deviations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "what": {
+              "type": "string",
+              "minLength": 1
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "what"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "gaps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "nextSteps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "recovery": {
+        "type": "string",
+        "minLength": 1
+      },
+      "reportBack": {
+        "type": "object",
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "minLength": 1
+          },
+          "installed": {
+            "type": "string",
+            "minLength": 1
+          },
+          "gaps": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "outcome",
+          "installed",
+          "gaps"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "required": [
+      "briefRevision",
+      "verdict",
+      "summary",
+      "checks",
+      "completedActions",
+      "decisionsTaken",
+      "assumptions",
+      "deviations",
+      "reportBack"
+    ],
+    "additionalProperties": false
+  },
+  "agentGuide": {
+    "revision": "sha256:810db3beb6098d3d9304b8d92ea99e624611010575a279f3e38f7b1e0712a9e7",
+    "entries": [
+      {
+        "id": "scope",
+        "title": "Scope and profile",
+        "path": "setup/01-scope.md",
+        "digest": "sha256:7cff9adeb34f4ec799b15a9d44a7b62ffd890f1ab904a75e1469a451c22bff7b"
+      },
+      {
+        "id": "interface",
+        "title": "Interface",
+        "path": "setup/03-interface.md",
+        "digest": "sha256:95c5db1ad6d46d02e28dd5df9c916b03e757125280cfd9599903ff61b5c5c975"
+      },
+      {
+        "id": "example",
+        "title": "Runnable example",
+        "path": "setup/04-example.md",
+        "digest": "sha256:990aee4da12f537325bfe19592e58d7fc7c7a492fc00da579e8d9ebada0b49c6"
+      },
+      {
+        "id": "recovery",
+        "title": "Recovery",
+        "path": "setup/05-recovery.md",
+        "digest": "sha256:e63aa6c9647aec21ea7dc2d727c68bdaef18fcf54120e9baf790bd11ca302ee8"
+      }
+    ]
+  },
+  "template": {
+    "inputs": [
+      {
+        "id": "version",
+        "label": "Approved Made Easy version",
+        "value": "<exact version>"
+      },
+      {
+        "id": "integrity",
+        "label": "Approved integrity",
+        "value": "<sha512-... integrity>"
+      }
+    ]
+  },
+  "worked": {
+    "inputs": [
+      {
+        "id": "version",
+        "label": "Approved Made Easy version",
+        "value": "0.2.0"
+      },
+      {
+        "id": "integrity",
+        "label": "Approved integrity",
+        "value": "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA=="
+      }
+    ]
+  },
+  "checklist": [
+    {
+      "id": "check-ready",
+      "text": "The installed @x12i/made-easy version and registry integrity read back from the lockfile of the dry run, and what the scaffold check printed.",
+      "passCondition": "Both the version and the integrity equal the approved pin, and the scaffold check prints its expected lines."
+    }
+  ]
+}

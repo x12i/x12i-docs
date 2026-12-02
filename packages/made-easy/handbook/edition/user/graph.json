@@ -1,0 +1,609 @@
+{
+  "schemaVersion": "1.0",
+  "guideId": "made-easy",
+  "jobId": "made-easy-publish-guide",
+  "places": [
+    "start",
+    "map",
+    "legend",
+    "stories"
+  ],
+  "nodes": [
+    {
+      "address": "stage:install",
+      "kind": "stage",
+      "id": "install",
+      "title": "Install",
+      "heading": "Step 1: Install",
+      "gist": "Install the exact pinned release into an empty directory and read its version and integrity back from the lockfile.",
+      "story": true,
+      "authored": false,
+      "step": 1
+    },
+    {
+      "address": "stage:validate",
+      "kind": "stage",
+      "id": "validate",
+      "title": "Validate",
+      "heading": "Step 2: Validate",
+      "gist": "Check the bundle in release mode and collect every located diagnostic.",
+      "story": true,
+      "authored": false,
+      "step": 2
+    },
+    {
+      "address": "stage:build",
+      "kind": "stage",
+      "id": "build",
+      "title": "Build",
+      "heading": "Step 3: Build",
+      "gist": "Produce the human guide, the AI agent guide, the manifest and the ZIP in release mode.",
+      "story": true,
+      "authored": false,
+      "step": 3
+    },
+    {
+      "address": "stage:report",
+      "kind": "stage",
+      "id": "report",
+      "title": "Report back",
+      "heading": "Step 4: Report back",
+      "gist": "Return the manifest facts and the diagnostics, with the evidence for each acceptance check.",
+      "story": true,
+      "authored": false,
+      "step": 4
+    },
+    {
+      "address": "party:dependency-owner",
+      "kind": "party",
+      "id": "dependency-owner",
+      "title": "Dependency Owner",
+      "heading": "Person: Dependency Owner",
+      "gist": "Sets the process up. Confirms which Made Easy release and registry integrity are approved, decides what the AI agents may do and accepts what will run.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "party:documentation-owner",
+      "kind": "party",
+      "id": "documentation-owner",
+      "title": "Documentation Owner",
+      "heading": "Person: Documentation Owner",
+      "gist": "Reads the outcome of each release build, judges whether the guide says the right thing and decides what to do with it. Nobody asks them to do anything while a build runs.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "party:runtime-agent",
+      "kind": "party",
+      "id": "runtime-agent",
+      "title": "Runtime AI agent",
+      "heading": "AI agent: Runtime AI agent",
+      "gist": "Installs the approved release into a clean directory, validates and builds the guides in release mode, and reports the manifest facts and every diagnostic. Never edits the guide and never decides whether it is published.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "input:bundle",
+      "kind": "input",
+      "id": "bundle",
+      "title": "Guide bundle",
+      "heading": "Input: Guide bundle",
+      "gist": "Guide bundle.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "input:version",
+      "kind": "input",
+      "id": "version",
+      "title": "Approved Made Easy version",
+      "heading": "Input: Approved Made Easy version",
+      "gist": "Approved Made Easy version.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "input:integrity",
+      "kind": "input",
+      "id": "integrity",
+      "title": "Approved integrity",
+      "heading": "Input: Approved integrity",
+      "gist": "Approved integrity.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "output:artifacts",
+      "kind": "output",
+      "id": "artifacts",
+      "title": "The human guide and the AI agent guide (HTML, PDF or Markdown), the manifest and the ZIP",
+      "heading": "Output: The human guide and the AI agent guide (HTML, PDF or Markdown), the manifest and the ZIP",
+      "gist": "The human guide and the AI agent guide (HTML, PDF or Markdown), the manifest and the ZIP.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "pause:stop-on-wrong-copy",
+      "kind": "pause",
+      "id": "stop-on-wrong-copy",
+      "title": "Stop on wrong copy",
+      "heading": "Pause: Stop on wrong copy",
+      "gist": "The installed Made Easy version or integrity differs from the approved pin.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "failure:wrong-copy",
+      "kind": "failure",
+      "id": "wrong-copy",
+      "title": "Wrong copy",
+      "heading": "Failure: Wrong copy",
+      "gist": "The installed version or integrity differs from the approved pin.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "failure:blocking-diagnostics",
+      "kind": "failure",
+      "id": "blocking-diagnostics",
+      "title": "Blocking diagnostics",
+      "heading": "Failure: Blocking diagnostics",
+      "gist": "Release validation reports errors such as remaining placeholders or stale pins.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "failure:draft-mistaken-for-release",
+      "kind": "failure",
+      "id": "draft-mistaken-for-release",
+      "title": "Draft mistaken for release",
+      "heading": "Failure: Draft mistaken for release",
+      "gist": "The build ran in draft mode, so the output is private, watermarked and incomplete.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "risk:wrong-copy-unnoticed",
+      "kind": "risk",
+      "id": "wrong-copy-unnoticed",
+      "title": "Wrong copy unnoticed",
+      "heading": "Risk: Wrong copy unnoticed",
+      "gist": "The AI agent builds with whichever Made Easy it finds first and reports success without reading back the installed version and integrity.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "risk:draft-reported-as-release",
+      "kind": "risk",
+      "id": "draft-reported-as-release",
+      "title": "Draft reported as release",
+      "heading": "Risk: Draft reported as release",
+      "gist": "The AI agent reports a draft build as a release because every output file exists.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "mechanism:two-guides-one-source",
+      "kind": "mechanism",
+      "id": "two-guides-one-source",
+      "title": "Two guides from one source",
+      "heading": "Mechanism: Two guides from one source",
+      "gist": "The human guide and the AI agent guide are both rendered from the same bundle, and the brief pins the exact AI agent guide entries by digest.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "mechanism:modes",
+      "kind": "mechanism",
+      "id": "modes",
+      "title": "Draft and release modes",
+      "heading": "Mechanism: Draft and release modes",
+      "gist": "The same checks run in both modes; only their severity changes.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "mechanism:pure-markdown",
+      "kind": "mechanism",
+      "id": "pure-markdown",
+      "title": "Pure Markdown guides",
+      "heading": "Mechanism: Pure Markdown guides",
+      "gist": "Every build writes both guides as plain Markdown files, guide.md and agent-guide.md, with no front matter and no raw HTML, so an AI agent or any Markdown tool can read them.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "mechanism:one-colour-system",
+      "kind": "mechanism",
+      "id": "one-colour-system",
+      "title": "One colour system",
+      "heading": "Mechanism: One colour system",
+      "gist": "A person is blue, the AI agent is orange and a system is gray, in the web pages, the PDFs and the journey diagram, and each book is coloured for its reader.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "check:check-pin",
+      "kind": "check",
+      "id": "check-pin",
+      "title": "Pin",
+      "heading": "Check: Pin",
+      "gist": "The installed @x12i/made-easy version and registry integrity read back from the lockfile.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "check:check-release-build",
+      "kind": "check",
+      "id": "check-release-build",
+      "title": "Release build",
+      "heading": "Check: Release build",
+      "gist": "The mode, visibility and complete fields in manifest.json of the build output.",
+      "story": true,
+      "authored": false
+    },
+    {
+      "address": "option:publish",
+      "kind": "option",
+      "id": "publish",
+      "title": "Publish the release build",
+      "heading": "Option: Publish the release build",
+      "gist": "People and the AI agent start using the guides as written, so a mistake now reaches both of them.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "option:hold",
+      "kind": "option",
+      "id": "hold",
+      "title": "Hold and fix the reported problems",
+      "heading": "Option: Hold and fix the reported problems",
+      "gist": "Publication waits for another validation and build, which costs time but nothing else.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "option:accept",
+      "kind": "option",
+      "id": "accept",
+      "title": "Publish the release build",
+      "heading": "Option: Publish the release build",
+      "gist": "People and the AI agent start using the guides, so any remaining mistake reaches both of them.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "option:rerun",
+      "kind": "option",
+      "id": "rerun",
+      "title": "Rebuild in release mode",
+      "heading": "Option: Rebuild in release mode",
+      "gist": "Costs one more build; nothing is published until the manifest confirms a complete, public release.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "option:authorize",
+      "kind": "option",
+      "id": "authorize",
+      "title": "Authorize a newer Made Easy release",
+      "heading": "Option: Authorize a newer Made Easy release",
+      "gist": "Starts a new approval, and the AI agent guide is pinned and verified again for that release before anything runs on it.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "option:escalate",
+      "kind": "option",
+      "id": "escalate",
+      "title": "Escalate to the Dependency Owner",
+      "heading": "Option: Escalate to the Dependency Owner",
+      "gist": "They explain why a different copy of the tooling ran before anyone decides.",
+      "story": true,
+      "authored": true
+    },
+    {
+      "address": "result:result-release-build",
+      "kind": "result",
+      "id": "result-release-build",
+      "title": "A genuine release build",
+      "heading": "Result: A genuine release build",
+      "gist": "The approved release validated and built the guides in release mode, and the manifest reports a complete, public result with the human guide, the AI agent guide, the PDFs and the ZIP.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "result:result-draft-build",
+      "kind": "result",
+      "id": "result-draft-build",
+      "title": "A plausible failure from a draft build",
+      "heading": "Result: A plausible failure from a draft build",
+      "gist": "Every output file is present, so the build looks finished. It ran in draft mode, so it is private, watermarked and incomplete, and it must not be published.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "claim:claim-release-gate",
+      "kind": "claim",
+      "id": "claim-release-gate",
+      "title": "Release gate",
+      "heading": "Claim: Release gate",
+      "gist": "Release mode turns placeholders, stale pins, unverified examples and missing fields into blocking errors, and a draft build is private and incomplete.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "claim:claim-published-pin",
+      "kind": "claim",
+      "id": "claim-published-pin",
+      "title": "Published pin",
+      "heading": "Claim: Published pin",
+      "gist": "The pinned release is published on npm with the integrity recorded in the AI agent guide.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "source:npm-registry",
+      "kind": "source",
+      "id": "npm-registry",
+      "title": "npm registry metadata for @x12i/made-easy",
+      "heading": "Source: npm registry metadata for @x12i/made-easy",
+      "gist": "npm registry metadata for @x12i/made-easy, version @x12i/made-easy@0.2.0.",
+      "story": false,
+      "authored": false
+    },
+    {
+      "address": "source:repository",
+      "kind": "source",
+      "id": "repository",
+      "title": "Made Easy source repository and requirements",
+      "heading": "Source: Made Easy source repository and requirements",
+      "gist": "Made Easy source repository and requirements, version main.",
+      "story": false,
+      "authored": false
+    }
+  ],
+  "edges": [
+    {
+      "from": "stage:install",
+      "to": "stage:validate",
+      "rel": "next"
+    },
+    {
+      "from": "stage:validate",
+      "to": "stage:build",
+      "rel": "next"
+    },
+    {
+      "from": "stage:build",
+      "to": "stage:report",
+      "rel": "next"
+    },
+    {
+      "from": "stage:install",
+      "to": "party:runtime-agent",
+      "rel": "by"
+    },
+    {
+      "from": "stage:validate",
+      "to": "party:runtime-agent",
+      "rel": "by"
+    },
+    {
+      "from": "stage:build",
+      "to": "party:runtime-agent",
+      "rel": "by"
+    },
+    {
+      "from": "stage:report",
+      "to": "party:runtime-agent",
+      "rel": "by"
+    },
+    {
+      "from": "stage:report",
+      "to": "output:artifacts",
+      "rel": "produces"
+    },
+    {
+      "from": "stage:install",
+      "to": "failure:wrong-copy",
+      "rel": "fails"
+    },
+    {
+      "from": "failure:wrong-copy",
+      "to": "party:runtime-agent",
+      "rel": "recoverer"
+    },
+    {
+      "from": "stage:validate",
+      "to": "failure:blocking-diagnostics",
+      "rel": "fails"
+    },
+    {
+      "from": "failure:blocking-diagnostics",
+      "to": "party:documentation-owner",
+      "rel": "recoverer"
+    },
+    {
+      "from": "stage:build",
+      "to": "failure:draft-mistaken-for-release",
+      "rel": "fails"
+    },
+    {
+      "from": "failure:draft-mistaken-for-release",
+      "to": "party:runtime-agent",
+      "rel": "recoverer"
+    },
+    {
+      "from": "risk:wrong-copy-unnoticed",
+      "to": "check:check-pin",
+      "rel": "exposes"
+    },
+    {
+      "from": "risk:draft-reported-as-release",
+      "to": "check:check-release-build",
+      "rel": "exposes"
+    },
+    {
+      "from": "stage:install",
+      "to": "pause:stop-on-wrong-copy",
+      "rel": "pauses"
+    },
+    {
+      "from": "pause:stop-on-wrong-copy",
+      "to": "party:dependency-owner",
+      "rel": "owner"
+    },
+    {
+      "from": "input:bundle",
+      "to": "party:documentation-owner",
+      "rel": "supplier"
+    },
+    {
+      "from": "input:version",
+      "to": "party:dependency-owner",
+      "rel": "supplier"
+    },
+    {
+      "from": "input:integrity",
+      "to": "party:dependency-owner",
+      "rel": "supplier"
+    },
+    {
+      "from": "stage:install",
+      "to": "check:check-pin",
+      "rel": "checks"
+    },
+    {
+      "from": "check:check-pin",
+      "to": "source:npm-registry",
+      "rel": "evidence"
+    },
+    {
+      "from": "stage:build",
+      "to": "check:check-release-build",
+      "rel": "checks"
+    },
+    {
+      "from": "check:check-release-build",
+      "to": "source:repository",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:publish",
+      "to": "party:documentation-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:hold",
+      "to": "party:documentation-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:accept",
+      "to": "party:documentation-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:accept",
+      "to": "check:check-release-build",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:accept",
+      "to": "result:result-release-build",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:rerun",
+      "to": "party:documentation-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:rerun",
+      "to": "check:check-release-build",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:rerun",
+      "to": "result:result-draft-build",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:authorize",
+      "to": "party:dependency-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:authorize",
+      "to": "check:check-pin",
+      "rel": "evidence"
+    },
+    {
+      "from": "option:escalate",
+      "to": "party:dependency-owner",
+      "rel": "decider"
+    },
+    {
+      "from": "option:escalate",
+      "to": "result:result-draft-build",
+      "rel": "evidence"
+    },
+    {
+      "from": "result:result-release-build",
+      "to": "check:check-pin",
+      "rel": "recorded"
+    },
+    {
+      "from": "result:result-release-build",
+      "to": "check:check-release-build",
+      "rel": "recorded"
+    },
+    {
+      "from": "result:result-draft-build",
+      "to": "check:check-pin",
+      "rel": "recorded"
+    },
+    {
+      "from": "result:result-draft-build",
+      "to": "check:check-release-build",
+      "rel": "recorded"
+    },
+    {
+      "from": "claim:claim-release-gate",
+      "to": "source:repository",
+      "rel": "cites"
+    },
+    {
+      "from": "claim:claim-published-pin",
+      "to": "source:npm-registry",
+      "rel": "cites"
+    },
+    {
+      "from": "output:artifacts",
+      "to": "party:documentation-owner",
+      "rel": "reviewer"
+    },
+    {
+      "from": "mechanism:two-guides-one-source",
+      "to": "party:documentation-owner",
+      "rel": "matters"
+    },
+    {
+      "from": "mechanism:modes",
+      "to": "party:documentation-owner",
+      "rel": "matters"
+    },
+    {
+      "from": "mechanism:pure-markdown",
+      "to": "party:documentation-owner",
+      "rel": "matters"
+    },
+    {
+      "from": "mechanism:one-colour-system",
+      "to": "party:documentation-owner",
+      "rel": "matters"
+    }
+  ]
+}

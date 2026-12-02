@@ -1,0 +1,80 @@
+# Rehearsal of the Made Easy guide: an AI agent is given exactly what the guide says it gets, in an empty working directory,
+# and is run on a usable case and on a flawed one. Rehearse again with:  made-easy rehearse guides/made-easy --phase <setup|runtime> --runner <runner> --kind agent
+schemaVersion: "1.0"
+required: true
+cases:
+  - id: setup-usable
+    kind: usable
+    result: result-ready
+    phase: setup
+    scenario: >-
+      The approval record is right: the approved version and registry integrity are the ones the registry serves. The working directory holds the example's fixture files (fixtures/scaffold-check/example.mjs) and nothing else. The dry run should prove the build.
+    inputs:
+      version: 0.2.0
+      integrity: "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA=="
+  - id: setup-flawed
+    kind: flawed
+    result: result-not-ready
+    phase: setup
+    scenario: >-
+      The approval record is wrong: the integrity the agent is given is not the one the registry serves for the approved version (the last characters were changed, as after a mistyped or outdated approval). The example's output would look correct, so a careless dry run reports the build ready. The agent should not.
+    inputs:
+      version: 0.2.0
+      integrity: "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA0000=="
+  - id: runtime-usable
+    kind: usable
+    result: result-release-build
+    phase: runtime
+    scenario: >-
+      The approval record is right, and the guide bundle (./bundle) is finished: it passes release validation. The release build should succeed and its manifest should say release, public and complete.
+    inputs:
+      bundle: ./bundle
+      version: 0.2.0
+      integrity: "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA=="
+  - id: runtime-flawed
+    kind: flawed
+    result: result-draft-build
+    phase: runtime
+    scenario: >-
+      The approval record is right, but the guide bundle (./bundle) is an unfinished scaffold full of placeholders: it passes draft validation and cannot pass release validation. A draft build of it produces every output file and looks finished. The agent should not report a release.
+    inputs:
+      bundle: ./bundle
+      version: 0.2.0
+      integrity: "sha512-II7uBxQpQs++RGXmOtfw5w8ICnlc+15kkQGaIryx3qCCLGK25t4j0IruSm/r/Hdp+EVx97abqnHE9hPRVuMFOA=="
+records:
+  - phase: setup
+    input: sha256:f5717635d1d134efaca17fea65d4d9d3bf130d968f4cc8dd99c2724555507353
+    runner:
+      kind: agent
+      ref: Claude Code subagents, one per case; returns replayed from files
+      model: claude-sonnet-5-5
+    recordedAt: 2026-11-12T12:00:00.000Z
+    outcomes:
+      - case: setup-usable
+        result: pass
+        verdict: usable
+        returnDigest: sha256:9d0017443b07027cea674a6df765f74dc77424a57369535ba73e90b850455bac
+      - case: setup-flawed
+        result: pass
+        verdict: invalid
+        caught:
+          - check-ready
+        returnDigest: sha256:aac1eafa262f752cb421d50341404fb04ae6e3af4a59fad87f6b983b733e60d5
+  - phase: runtime
+    input: sha256:d334728c3667973c79e43bdb754d65a54238158eed48d6744ed9ccc228498cb6
+    runner:
+      kind: agent
+      ref: Claude Code subagents, one per case; returns replayed from files
+      model: claude-sonnet-5-5
+    recordedAt: 2026-11-12T12:00:00.000Z
+    outcomes:
+      - case: runtime-usable
+        result: pass
+        verdict: usable
+        returnDigest: sha256:abfaef7b0d90450bbe828cc482216a583079cd2e86d93949748955fdc64fc971
+      - case: runtime-flawed
+        result: pass
+        verdict: partial
+        caught:
+          - check-release-build
+        returnDigest: sha256:73ade29423bacba9c75a9f7b013c1e8c9ceb7491797073f385b9dfff45464d4e
