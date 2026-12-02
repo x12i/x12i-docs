@@ -1,6 +1,6 @@
 {
   "name": "@x12i/docify-web",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Shareable x12i docify web app shell — serve a content bundle with product site + docs UI.",
   "type": "module",
   "bin": {
@@ -24,5 +24,8 @@
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
-  "license": "exellix-license"
+  "license": "exellix-license",
+  "devDependencies": {
+    "@x12i/sdk": "^1.2.0"
+  }
 }

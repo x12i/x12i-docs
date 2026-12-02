@@ -31,5 +31,9 @@
       "/assets/site.css",
       "/app.js"
     ]
+  },
+  "center": {
+    "package": "@x12i/docify-docs",
+    "slug": "docify"
   }
 }

@@ -105,6 +105,17 @@ describe("knowledge schemas", () => {
     expect(cfg.publish?.adoptExistingProject).toBe(true);
   });
 
+  it("accepts an optional center block without credentials", () => {
+    const cfg = DocifyConfigSchema.parse({
+      product: { name: "Memorix", slug: "memorix" },
+      content: { root: "memorix-docs" },
+      build: { outputDir: "memorix-docs/dist/web" },
+      center: { package: "@x12i/memorix-docs", slug: "memorix" },
+    });
+    expect(cfg.center).toEqual({ package: "@x12i/memorix-docs", slug: "memorix" });
+    expect(cfg.publish).toBeUndefined();
+  });
+
   it("defineConcepts validates", () => {
     const file = defineConcepts({
       concepts: [

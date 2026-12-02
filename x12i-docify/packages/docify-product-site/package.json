@@ -1,6 +1,6 @@
 {
   "name": "@x12i/docify-product-site",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Template SDK: render Docify product mini-sites (business-value surface) from Markdown models.",
   "type": "module",
   "main": "./dist/index.js",
@@ -36,7 +36,8 @@
   "devDependencies": {
     "@types/node": "^20.14.0",
     "typescript": "^5.6.0",
-    "vitest": "^2.1.0"
+    "vitest": "^2.1.0",
+    "@x12i/sdk": "^1.2.0"
   },
   "publishConfig": {
     "access": "public",

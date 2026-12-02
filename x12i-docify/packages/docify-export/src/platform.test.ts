@@ -86,6 +86,11 @@ describe("DOCIFY_PUBLISH_ORDER", () => {
     expect(idx("docify-export")).toBeLessThan(
       DOCIFY_PUBLISH_ORDER.findIndex((p) => p.endsWith("/docify")),
     );
+    const end = (suffix: string) =>
+      DOCIFY_PUBLISH_ORDER.findIndex((p) => p.endsWith(suffix));
+    expect(end("/docify-sdk")).toBeLessThan(end("/docifier-reader"));
+    expect(end("/docifier-reader")).toBeLessThan(end("/docifier"));
+    expect(end("/docifier")).toBeLessThan(end("/docify"));
     expect(
       DOCIFY_PUBLISH_ORDER.findIndex((p) => p.endsWith("/docify")),
     ).toBeLessThan(idx("memorix-docs"));

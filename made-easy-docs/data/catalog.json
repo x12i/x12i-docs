@@ -1,0 +1,34 @@
+{
+  "roles": [
+    {
+      "id": "developers",
+      "label": "Developers",
+      "tagline": "Build dual guides",
+      "description": "Engineers scaffolding, validating and building human + AI agent guides with @x12i/made-easy."
+    }
+  ],
+  "families": [
+    {
+      "id": "made-easy",
+      "name": "Made Easy",
+      "tagline": "Two guides from one bundle",
+      "description": "Human guide and AI agent guide from one source, with journey diagrams and release validation.",
+      "color": "#2563eb"
+    }
+  ],
+  "books": [
+    {
+      "id": "00-overview",
+      "familyId": "made-easy",
+      "audiences": ["developers"],
+      "status": "available",
+      "kicker": "MADE EASY",
+      "title": "Made Easy overview",
+      "subtitle": "Human + AI agent guides",
+      "blurb": "What Made Easy produces, how to init/validate/build, and where public samples live under x12i-sdk.",
+      "tags": ["made-easy", "guides", "agents"],
+      "color": "#2563eb",
+      "dir": "00-overview"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Shared x12i docify platform packages (core, theme, render, export, sdk, web) + dogfood docs library and @x12i/docify knowledge SDK.",
   "scripts": {
-    "build": "npm run build --prefix packages/docify-core && npm run build --prefix packages/docify-render && npm run build --prefix packages/docify-screenshots && npm run build --prefix packages/docify-product-site && npm run build --prefix packages/docify-export && npm run build --prefix packages/docify-sdk",
+    "build": "npm run build --prefix packages/docify-core && npm run build --prefix packages/docify-render && npm run build --prefix packages/docify-screenshots && npm run build --prefix packages/docify-product-site && npm run build --prefix packages/docify-export && npm run build --prefix packages/docify-sdk && npm run build --prefix packages/docifier-reader && npm run build --prefix packages/docifier",
     "build:product-site": "DOCIFY_PLANTUML_STUB=1 node scripts/build-product-site.mjs",
     "product-site": "DOCIFY_PLANTUML_STUB=1 node scripts/serve-product-site.mjs",
     "product-site:publish": "node scripts/publish-product-site.mjs",
@@ -24,6 +24,6 @@
     "docs:check:assets": "node packages/docify/dist/cli.js verify assets dist/web",
     "docs:tutorials": "node scripts/build-tutorials.mjs",
     "docs:tutorials:verify": "node scripts/verify-tutorials.mjs",
-    "test": "npm test --prefix packages/docify-core && npm test --prefix packages/docify-render && npm test --prefix packages/docify-screenshots && npm test --prefix packages/docify-product-site && npm test --prefix packages/docify-export && npm test --prefix packages/docify"
+    "test": "npm test --prefix packages/docify-core && npm test --prefix packages/docify-render && npm test --prefix packages/docify-screenshots && npm test --prefix packages/docify-product-site && npm test --prefix packages/docify-export && npm test --prefix packages/docify && npm test --prefix packages/docifier-reader && npm test --prefix packages/docifier"
   }
 }

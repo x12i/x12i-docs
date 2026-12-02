@@ -1,6 +1,6 @@
 {
   "name": "@x12i/magit-sdk-usecase-docs",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Magit SDK use-case knowledge pack — Memorix as the reference Magit embedder. Install as a devDependency only.",
   "type": "module",
   "main": "./dist/index.js",
@@ -36,7 +36,8 @@
   "devDependencies": {
     "@types/node": "^20.19.43",
     "typescript": "^5.9.3",
-    "vitest": "^2.1.9"
+    "vitest": "^2.1.9",
+    "@x12i/sdk": "^1.2.0"
   },
   "publishConfig": {
     "access": "public",

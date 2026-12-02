@@ -1,6 +1,6 @@
 {
   "name": "@x12i/docify-docs",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "description": "Docify platform dogfood knowledge package — open Markdown, indexes, and SDK. Install as a devDependency only.",
   "type": "module",
   "main": "./dist/index.js",
@@ -29,7 +29,8 @@
     "@x12i/docify-sdk": "^1.6.0"
   },
   "devDependencies": {
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "@x12i/sdk": "^1.2.0"
   },
   "publishConfig": {
     "access": "public",

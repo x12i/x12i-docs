@@ -1,0 +1,22 @@
+{
+  "product": "made-easy",
+  "brand": "made easy",
+  "brandAccent": "guides",
+  "siteUrl": "https://docs.made-easy.x12i.com",
+  "knowledgePackage": "@x12i/made-easy-docs",
+  "footer": "docs.made-easy.x12i.com",
+  "accent": "oklch(55% 0.12 250)",
+  "accentAlt": "oklch(58% 0.14 45)",
+  "productUrl": "https://github.com/x12i-sdk/made-easy",
+  "nav": [
+    { "label": "Getting started", "href": "/getting-started" },
+    { "label": "Use cases", "href": "/use-cases" },
+    { "label": "Catalog", "href": "/catalog" },
+    { "label": "Agents/SDK", "href": "/agents" }
+  ],
+  "footerLinks": [
+    { "label": "Public docs", "href": "https://github.com/x12i/x12i-docs/tree/main/packages/made-easy" },
+    { "label": "Usage sample", "href": "https://github.com/x12i-sdk/made-easy" },
+    { "label": "npm", "href": "https://www.npmjs.com/package/@x12i/made-easy" }
+  ]
+}

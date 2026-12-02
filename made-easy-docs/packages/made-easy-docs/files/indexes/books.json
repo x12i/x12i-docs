@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "01-embed-as-sdk",
+      "title": "Embed Magit as an SDK",
+      "summary": "Why Memorix chose Magit, MagitPackService Mode A/B, channels and release sets, and hard rules so Studio never sees tokens or store selectors.",
+      "path": "books/01-embed-as-sdk/"
+    }
+  ]
+}

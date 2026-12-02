@@ -18,7 +18,8 @@
     "docs": [
       "@x12i/memorix-docs",
       "@x12i/opx-docs",
-      "@x12i/magit-sdk-usecase-docs"
+      "@x12i/magit-sdk-usecase-docs",
+      "@x12i/made-easy-docs"
     ]
   },
   "packages": {
@@ -36,6 +37,12 @@
     },
     "@x12i/magit-sdk-usecase-docs": {
       "path": "magit-sdk-usecase/packages/magit-sdk-usecase-docs",
+      "publish": true,
+      "sequence": "docs",
+      "dependsOn": []
+    },
+    "@x12i/made-easy-docs": {
+      "path": "made-easy-docs/packages/made-easy-docs",
       "publish": true,
       "sequence": "docs",
       "dependsOn": []

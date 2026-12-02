@@ -15,6 +15,8 @@ export const DOCIFY_PUBLISH_ORDER = [
   "x12i-docify/packages/docify-product-site",
   "x12i-docify/packages/docify-export",
   "x12i-docify/packages/docify-sdk",
+  "x12i-docify/packages/docifier-reader",
+  "x12i-docify/packages/docifier",
   "x12i-docify/packages/docify",
   "x12i-docify/packages/docify-docs",
   "memorix-docs/packages/memorix-docs",

@@ -1,6 +1,6 @@
 {
   "name": "@x12i/docify-core",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Schemas and helpers for x12i docify libraries (catalog, use-cases, site pages, manifests).",
   "type": "module",
   "main": "./dist/index.js",
@@ -31,7 +31,8 @@
   "devDependencies": {
     "@types/node": "^20.14.0",
     "typescript": "^5.6.0",
-    "vitest": "^2.1.0"
+    "vitest": "^2.1.0",
+    "@x12i/sdk": "^1.2.0"
   },
   "publishConfig": {
     "access": "public",

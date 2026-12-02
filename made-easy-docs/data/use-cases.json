@@ -1,0 +1,19 @@
+{
+  "useCases": [
+    {
+      "id": "build-sdk-quickstart-guide",
+      "title": "Build an SDK quickstart guide",
+      "goal": "Scaffold a Made Easy bundle with sdk.quickstart, validate in release mode, and build Markdown editions.",
+      "audiences": ["developers"],
+      "tags": ["made-easy", "sdk", "quickstart"],
+      "path": [
+        {
+          "bookId": "00-overview",
+          "audience": "developers",
+          "chapters": ["what-it-is", "install-and-init", "validate-and-build", "public-samples"]
+        }
+      ],
+      "alsoSee": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "name": "@x12i/docify-theme",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "description": "Shared design-system CSS for x12i docify product sites and docs readers.",
   "type": "module",
   "exports": {
@@ -25,5 +25,8 @@
     "url": "git+ssh://git@github.com/x12i/x12i-docs.git",
     "directory": "x12i-docify/packages/docify-theme"
   },
-  "license": "exellix-license"
+  "license": "exellix-license",
+  "devDependencies": {
+    "@x12i/sdk": "^1.2.0"
+  }
 }

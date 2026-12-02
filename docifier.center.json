@@ -1,0 +1,15 @@
+{
+  "provider": "hybrid-db",
+  "catalog": {
+    "engine": "nexum",
+    "version": "2.0.1",
+    "graphId": "docify"
+  },
+  "packages": [
+    "docify.config.json",
+    "x12i-docify/docify.config.json",
+    "opx-docs/docify.config.json",
+    "magit-sdk-usecase/docify.config.json",
+    "made-easy-docs/docify.config.json"
+  ]
+}

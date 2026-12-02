@@ -568,6 +568,18 @@ export const DocifyConfigSchema = z.object({
       commitArtifact: z.boolean().default(false),
     })
     .optional(),
+  /**
+   * Optional hybrid-db center. Absence keeps the embedded SDK and Pages publish.
+   * Connection secrets stay in the environment, never in this file.
+   */
+  center: z
+    .object({
+      /** npm knowledge package name, for example `@x12i/memorix-docs`. */
+      package: z.string().min(1),
+      /** Stable catalog slug. Matches `product.slug` for libraries in this repo. */
+      slug: z.string().regex(/^[a-z0-9-]+$/),
+    })
+    .optional(),
 });
 export type DocifyConfig = z.infer<typeof DocifyConfigSchema>;
 

@@ -1,6 +1,6 @@
 {
   "name": "@x12i/docify-export",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Build content bundles, open Markdown/indexes/packs, and Cloudflare Pages publishing for x12i docify.",
   "type": "module",
   "main": "./dist/index.js",
@@ -40,7 +40,8 @@
   "devDependencies": {
     "@types/node": "^20.14.0",
     "typescript": "^5.6.0",
-    "vitest": "^2.1.0"
+    "vitest": "^2.1.0",
+    "@x12i/sdk": "^1.2.0"
   },
   "publishConfig": {
     "access": "public",

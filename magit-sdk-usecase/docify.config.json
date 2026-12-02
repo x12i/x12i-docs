@@ -27,5 +27,9 @@
       "/INDEX.md",
       "/SEARCH.json"
     ]
+  },
+  "center": {
+    "package": "@x12i/magit-sdk-usecase-docs",
+    "slug": "magit-sdk-usecase"
   }
 }

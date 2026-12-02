@@ -1,0 +1,60 @@
+{
+  "name": "@x12i/made-easy-docs",
+  "version": "0.1.0",
+  "description": "Made Easy docs knowledge SDK for x12i-docify — install as a devDependency only.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "made-easy-docs": "bin/made-easy-docs.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "files",
+    "README.md"
+  ],
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsc -p tsconfig.build.json && node -e \"import('node:fs').then(fs=>fs.chmodSync('dist/cli.js',0o755))\"",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@x12i/docify-core": "^1.1.0",
+    "@x12i/docify-sdk": "^1.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "typescript": "^5.9.3",
+    "vitest": "^2.1.9",
+    "@x12i/sdk": "^1.3.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/x12i/x12i-docs.git",
+    "directory": "made-easy-docs/packages/made-easy-docs"
+  },
+  "keywords": [
+    "x12i",
+    "made-easy",
+    "docs",
+    "knowledge",
+    "devDependency",
+    "docify"
+  ],
+  "license": "exellix-license"
+}

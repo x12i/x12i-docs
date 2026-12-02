@@ -1,0 +1,50 @@
+{
+  "name": "@x12i/docifier-reader",
+  "version": "1.0.1",
+  "description": "Read Docify knowledge packages from the hybrid-db center. Multi-package SDK over createDocifySdk.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prebuild": "rm -rf dist",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@x12i/docify-sdk": "file:../docify-sdk",
+    "@x12i/hybrid-docstore": "^0.2.0",
+    "@x12i/hybrid-graph": "^0.2.0"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^12.11.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@x12i/sdk": "^1.2.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@github.com/x12i/x12i-docs.git",
+    "directory": "x12i-docify/packages/docifier-reader"
+  },
+  "license": "exellix-license"
+}
