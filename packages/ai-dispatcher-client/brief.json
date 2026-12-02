@@ -1,0 +1,256 @@
+{
+  "schemaVersion": "1.0",
+  "revision": "sha256:45102910bb5a5db970fabe70460fe262c53e397c4730a66fb7ec42ab1ba204c2",
+  "job": "Verify @x12i/ai-dispatcher-client using the public usage sample",
+  "decision": {
+    "question": "Does the observed result meet the check for this integration?",
+    "owner": "developer"
+  },
+  "parties": [
+    {
+      "id": "developer",
+      "name": "Developer",
+      "kind": "human"
+    },
+    {
+      "id": "assistant",
+      "name": "AI agent",
+      "kind": "agent"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "package",
+      "label": "Package and approved fixture",
+      "suppliedBy": "developer",
+      "example": "@x12i/ai-dispatcher-client"
+    },
+    {
+      "id": "usage-repo",
+      "label": "Public usage repository",
+      "suppliedBy": "developer",
+      "example": "https://github.com/x12i-sdk/ai-dispatcher-client"
+    }
+  ],
+  "stages": [
+    {
+      "id": "check",
+      "label": "Run the package quickstart",
+      "party": "assistant",
+      "description": "Install @x12i/ai-dispatcher-client, run its documented quickstart from the public usage repository, and capture the result without production credentials. Clone or open https://github.com/x12i-sdk/ai-dispatcher-client. Follow README Run steps with npm install --ignore-scripts and npm start (or the documented example script).",
+      "effect": "local-write",
+      "touches": [
+        "Approved fixture or disposable working directory",
+        "https://github.com/x12i-sdk/ai-dispatcher-client"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "Review the recorded result",
+      "party": "developer",
+      "reason": "Decides whether the example meets the needs of the intended integration."
+    }
+  ],
+  "authority": {
+    "reads": [
+      "Package exports, published quickstart and approved fixture",
+      "Public usage repository https://github.com/x12i-sdk/ai-dispatcher-client",
+      "npm package page https://www.npmjs.com/package/@x12i/ai-dispatcher-client"
+    ],
+    "changes": [
+      "Files in the disposable working directory used for this check"
+    ],
+    "mustNot": [
+      "Use production credentials, change production systems, or send private inputs to a provider",
+      "Clone or publish private product source; use only the public x12i-sdk usage repository"
+    ],
+    "ifUnlisted": "Review the file and diagnostic code printed by the example. For the full authoring and recovery procedure, use the Made Easy handbook.",
+    "ifUnlistedAsk": "developer"
+  },
+  "checks": [
+    {
+      "id": "quickstart-result",
+      "stage": "check",
+      "observable": "Command output or fixture result",
+      "passCondition": "The documented example command exits successfully and prints the expected assertion output.",
+      "evidenceSource": "Capture output with secrets removed.",
+      "establishedBy": "artifact"
+    }
+  ],
+  "stop": {
+    "who": "developer",
+    "how": "Stop the local command and keep the diagnostic output."
+  },
+  "returnSchema": {
+    "title": "Verify @x12i/ai-dispatcher-client using the public usage sample — return",
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "briefRevision": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verdict": {
+        "type": "string",
+        "enum": [
+          "usable",
+          "partial",
+          "invalid"
+        ]
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1
+      },
+      "checks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "check": {
+              "type": "string",
+              "enum": [
+                "quickstart-result"
+              ]
+            },
+            "outcome": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "missing",
+                "contradictory"
+              ]
+            },
+            "observation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "check",
+            "outcome",
+            "observation"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "completedActions": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "selfReported": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "text"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "decisionsTaken": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string",
+              "minLength": 1
+            },
+            "evidence": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "required": [
+            "decision"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "assumptions": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "deviations": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "what": {
+              "type": "string",
+              "minLength": 1
+            },
+            "why": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "what"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "gaps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "nextSteps": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "recovery": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "required": [
+      "briefRevision",
+      "verdict",
+      "summary",
+      "checks",
+      "completedActions",
+      "decisionsTaken",
+      "assumptions",
+      "deviations"
+    ],
+    "additionalProperties": false
+  }
+}

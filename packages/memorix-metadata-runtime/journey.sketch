@@ -1,0 +1,18 @@
+title Verify ＠x12i/memorix-metadata-runtime using the public usage sample
+subtitle Who does what, in the lane of whoever does it.
+dir right
+
+group lane-developer Developer - human
+group lane-assistant AI agent - AI agent
+
+s-1 1. Run the package quickstart (box) in lane-assistant ~ AI agent. Install @x12i/memorix-metadata-runtime, run its documented quickstart from the public usage repository, and capture the result without production credentials. Clone or open https://github.com/x12i-sdk/memorix-metadata-runtime. Follow README Run steps with npm install --ignore-scripts and npm start (or the documented example script). Effect: Writes local files.
+touch-1-1 Approved fixture or disposable working dire… (cylinder) ~ Touched by step 1.
+touch-1-2 https://github.com/x12i-sdk/memorix-metadat… (cylinder) ~ Touched by step 1.
+s-2 2. Review the recorded result (rounded) in lane-developer ~ Developer (human).
+
+s-1 -> s-2 hands to Developer
+s-1 --> touch-1-1
+s-1 --> touch-1-2
+
+step 1. Run the package quickstart: Install ＠x12i/memorix-metadata-runtime, run its documented quickstart from the public usage repository, and capture the… | s-1 touch-1-1 touch-1-2
+step 2. Review the recorded result: Developer does this step. | s-2
